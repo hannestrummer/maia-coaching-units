@@ -386,7 +386,7 @@ img{display:block;max-width:100%}
 .pl-time{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft);letter-spacing:.02em}
 .pl-nav{display:flex;align-items:center;gap:2px}
 
-/* Compact desktop laptop framing so "Film starten" fits cleanly above the fold on 1280x800 */
+/* Compact desktop laptop framing so "Interaktives Coaching starten" fits cleanly above the fold on 1280x800 */
 @media (min-width:481px) and (max-height:830px){
   .viewport{gap:6px;padding:8px}
   .phone{height:calc(100dvh - 52px);border-radius:30px}
@@ -863,7 +863,7 @@ img{display:block;max-width:100%}
       <div class="solo-foot">
         <button type="button" class="solo-btn primary" id="soloStartBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <span id="soloStartTxt">Film starten</span>
+          <span id="soloStartTxt">Interaktives Coaching starten</span>
         </button>
         <a class="solo-btn secondary" id="soloNextLink" href="unit-13.html" hidden>Weiter zu 13 · Deine Nase atmet</a>
         <div class="solo-note" id="soloNote">Ton einschalten für das volle Erlebnis.</div>
@@ -1001,13 +1001,13 @@ const COPY = {
       next: 'Nächste Szene', close: 'Schließen', lang: 'Sprache wechseln', cc: 'Untertitel umschalten',
       mute: 'Ton umschalten', more: 'Menü', cam: 'Foto', send: 'Senden',
     },
-    intro1: 'Willkommen zu deinem allerersten Impuls-Film! Hier testest du in 60 Sekunden ein freches Alltagsexperiment nach Vera Birkenbihl.',
+    intro1: 'Willkommen zu deinem allerersten Interaktives Coaching! Hier testest du in 60 Sekunden ein freches Alltagsexperiment nach Vera Birkenbihl.',
     intro2: 'Bevor du gleich zum ersten Mal Papier schneidest: Traust du dich durch die berühmte 17-Sekunden-Schwelle?',
-    cardBadge: (t) => `Impuls-Film · ${t} Min · 60-s-Experiment`,
-    cardDone: 'Gesehen · Dein Lächeln unterstützt dich',
+    cardBadge: (t) => `Interaktives Coaching · ${t} Min · 60-s-Experiment`,
+    cardDone: 'Erlebt · Dein Lächeln unterstützt dich',
     cardTitle: 'Dein Lächeln unterstützt dich',
     cardDesc: 'Vera Birkenbihls echtes 60-Sekunden-Experiment mit 17-Sekunden-Hinweis + Hannes’ ruhiger Lächel-Hörreise.',
-    cardBtn: 'Film starten', cardReplay: 'Nochmal ansehen',
+    cardBtn: 'Interaktives Coaching starten', cardReplay: 'Nochmal starten',
     cardShort: 'Kurzfassung im Chat', cardLater: 'Später unterwegs',
     short1: 'Die 30-Sekunden-Version für volle Hände:',
     short2: 'Du musst nicht warten, bis draußen etwas Schönes passiert. Zieh nach Vera Birkenbihl einfach eine ganze Minute die Mundwinkel hoch – auch wenn es sich erst völlig aufgesetzt anfühlt.',
@@ -1027,14 +1027,14 @@ const COPY = {
       ['Wenn es mal zäh wird', 'Genau dann wirkt die 60-Sekunden-Regel am überraschendsten.'],
     ],
     reflFreeReply: 'Herrlich beobachtet. Nimm genau dieses leichte Lächeln mit zum Papier.',
-    rateTitle: 'Wie nützlich war dieser Impuls-Film für dich?',
+    rateTitle: 'Wie nützlich war dieses Coaching für dich?',
     rateTitleShort: 'Wie nützlich war diese Kurzfassung für dich?',
     rateOpts: ['Weniger nützlich', 'Nützlich', 'Sehr nützlich'],
     rateAsk: 'Was kann ich verbessern?', rateSave: 'Speichern',
     rateThanks: 'Danke dir – das hilft mir, besser zu werden.', rateSaved: 'Feedback gespeichert',
     nextStep: 'Weiter zu Schritt 3: Schneide Papier',
     nextReply: 'Sehr gut – viel Freude bei deinem allerersten Papierschneiden!',
-    chatFallback: 'Danke dir. Starte oben den Film – oder erzähl mir, was dir heute schon ein Lächeln geschenkt hat.',
+    chatFallback: 'Danke dir. Starte oben das Coaching – oder erzähl mir, was dir heute schon ein Lächeln geschenkt hat.',
     chatFallbackAfter: 'Danke dir – tippe unten einfach auf den nächsten Schritt.',
     camReply: 'Hier brauchst du noch kein Foto – erst nach deinem ersten Papier-Schnitt.',
     deskTheme: (d) => d ? 'Hell' : 'Dunkel', mobTheme: (d) => d ? 'Hellmodus' : 'Dunkelmodus',
@@ -1092,13 +1092,13 @@ const COPY = {
       next: 'Next scene', close: 'Close', lang: 'Switch language', cc: 'Toggle captions',
       mute: 'Toggle sound', more: 'Menu', cam: 'Photo', send: 'Send',
     },
-    intro1: 'Welcome to your very first focus film! Try Vera Birkenbihl’s brilliantly playful 60-second smile experiment.',
+    intro1: 'Welcome to your interactive smile coaching! Try Vera Birkenbihl’s brilliantly playful 60-second smile experiment.',
     intro2: 'Before your very first paper cut: dare to stay with it right past the famous 17-second awkward mark?',
-    cardBadge: (t) => `Focus film · ${t} min · 60s experiment`,
-    cardDone: 'Watched · Your smile supports you',
+    cardBadge: (t) => `Interactive coaching · ${t} min · 60s experiment`,
+    cardDone: 'Completed · Your smile supports you',
     cardTitle: 'Your smile supports you',
     cardDesc: 'Vera Birkenbihl’s real 60-second smile timer with the 17-second cue + Hannes’s calm smile audio.',
-    cardBtn: 'Watch film', cardReplay: 'Watch again',
+    cardBtn: 'Start interactive coaching', cardReplay: 'Start again',
     cardShort: 'Quick read in chat', cardLater: 'Save for later',
     short1: 'The 30-second version for busy hands:',
     short2: 'You do not have to wait for something outside to lift your mood. Following Vera Birkenbihl, lift the corners of your mouth for one full minute – even if it feels totally fake at first.',
@@ -1118,14 +1118,14 @@ const COPY = {
       ['Whenever practice feels sticky', 'That is when the 60-second rule surprises you most.'],
     ],
     reflFreeReply: 'Wonderfully noticed. Carry that exact light smile right to the paper.',
-    rateTitle: 'How useful was this focus film for you?',
+    rateTitle: 'How useful was this coaching for you?',
     rateTitleShort: 'How useful was this quick read for you?',
     rateOpts: ['Less useful', 'Useful', 'Very useful'],
     rateAsk: 'What could I improve?', rateSave: 'Save',
     rateThanks: 'Thank you – that helps me get better.', rateSaved: 'Feedback saved',
     nextStep: 'Continue to Step 3: Cut paper',
     nextReply: 'Great – enjoy your very first paper cutting session!',
-    chatFallback: 'Thank you. Start the film above – or tell me one small thing that made you smile today.',
+    chatFallback: 'Thank you. Start the coaching above – or tell me one small thing that made you smile today.',
     chatFallbackAfter: 'Thank you – tap the next step below whenever you are ready.',
     camReply: 'No photo needed in this step yet – that comes after your first paper cut.',
     deskTheme: (d) => d ? 'Light' : 'Dark', mobTheme: (d) => d ? 'Light mode' : 'Dark mode',
@@ -3000,7 +3000,7 @@ renderChatFresh();
     de: {
       back: 'Alle Einheiten',
       badge: `MAIA · ${CFG.num}`,
-      doneBadge: `Gesehen · MAIA ${CFG.num}`,
+      doneBadge: `Erlebt · MAIA ${CFG.num}`,
       doneTitle: 'Schön gemacht.',
       doneDesc: (CFG.i18n.de && CFG.i18n.de.done_desc) || (CFG.has_compass
         ? 'Nimm deine gewählte Richtung gleich mit in dein nächstes Üben.'
@@ -3008,9 +3008,9 @@ renderChatFresh();
           ? 'Frag dich gleich nach dem Üben noch einmal: Wo stehe ich jetzt?'
           : 'Nimm genau diese Ruhe gleich mit in dein nächstes Üben.')),
       doneDescDefault: 'Nimm genau diese Ruhe gleich mit in dein nächstes Üben.',
-      meta: (t) => `Impuls-Film · ${t} Min · Ton`,
-      start: 'Film starten',
-      replay: 'Nochmal ansehen',
+      meta: (t) => `Interaktives Coaching · ${t} Min · Ton`,
+      start: 'Interaktives Coaching starten',
+      replay: 'Nochmal starten',
       note: 'Ton einschalten für das volle Erlebnis.',
       next: CFG.i18n.de.next_label,
       langAria: 'Sprache wechseln',
@@ -3023,7 +3023,7 @@ renderChatFresh();
     en: {
       back: 'All units',
       badge: `MAIA · ${CFG.num}`,
-      doneBadge: `Watched · MAIA ${CFG.num}`,
+      doneBadge: `Completed · MAIA ${CFG.num}`,
       doneTitle: 'Well done.',
       doneDesc: (CFG.i18n.en && CFG.i18n.en.done_desc) || (CFG.has_compass
         ? 'Carry your chosen direction straight into your next practice.'
@@ -3031,9 +3031,9 @@ renderChatFresh();
           ? 'Ask yourself again right after practice: where am I now?'
           : 'Carry that calm straight into your next practice.')),
       doneDescDefault: 'Carry that calm straight into your next practice.',
-      meta: (t) => `Focus film · ${t} min · Audio`,
-      start: 'Watch film',
-      replay: 'Watch again',
+      meta: (t) => `Interactive coaching · ${t} min · Audio`,
+      start: 'Start interactive coaching',
+      replay: 'Start again',
       note: 'Turn on sound for the full experience.',
       next: CFG.i18n.en.next_label,
       langAria: 'Switch language',

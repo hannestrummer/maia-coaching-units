@@ -386,7 +386,7 @@ img{display:block;max-width:100%}
 .pl-time{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft);letter-spacing:.02em}
 .pl-nav{display:flex;align-items:center;gap:2px}
 
-/* Compact desktop laptop framing so "Film starten" fits cleanly above the fold on 1280x800 */
+/* Compact desktop laptop framing so "Interaktives Coaching starten" fits cleanly above the fold on 1280x800 */
 @media (min-width:481px) and (max-height:830px){
   .viewport{gap:6px;padding:8px}
   .phone{height:calc(100dvh - 52px);border-radius:30px}
@@ -665,7 +665,7 @@ img{display:block;max-width:100%}
       <div class="solo-foot">
         <button type="button" class="solo-btn primary" id="soloStartBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <span id="soloStartTxt">Film starten</span>
+          <span id="soloStartTxt">Interaktives Coaching starten</span>
         </button>
         <a class="solo-btn secondary" id="soloNextLink" href="unit-03.html" hidden>Weiter zu 03 · Deine eigene Expertise</a>
         <div class="solo-note" id="soloNote">Ton einschalten für das volle Erlebnis.</div>
@@ -800,12 +800,12 @@ const COPY = {
     placeholder: 'Schreib Maia ...',
     intro1: 'Schön, dass du da bist. In diesem Abenteuer schaust du beim Schneiden genau zu und machst es einfach nach.',
     intro2: 'Bevor du den Kamm in die Hand nimmst: Magst du in gut zwei Minuten erleben, warum genau das deine stärkste Lernkraft ist?',
-    cardBadge: (t) => `Impuls-Film · ${t} Min · Ton`,
-    cardDone: 'Gesehen · Deine Superkraft',
+    cardBadge: (t) => `Interaktives Coaching · ${t} Min · Ton`,
+    cardDone: 'Erlebt · Deine Superkraft',
     cardTitle: 'Deine Superkraft',
     cardDesc: 'Warum Beobachten und Nachmachen alles leichter macht.',
-    cardBtn: 'Film starten',
-    cardReplay: 'Nochmal ansehen',
+    cardBtn: 'Interaktives Coaching starten',
+    cardReplay: 'Nochmal starten',
     cardShort: 'Kurzfassung im Chat',
     cardLater: 'Später unterwegs',
     short1: 'Die 30-Sekunden-Version für volle Hände:',
@@ -820,7 +820,7 @@ const COPY = {
       ['Erst ruhig zuschauen', 'Stark – schon beim ruhigen Beobachten arbeitet dein Gehirn mit. Genau so startest du gleich in den ersten Clip.'],
       ['Klein anfangen, größer werden', 'Genau in diesem Rhythmus wachsen sichere Handgriffe – erst klein, dann immer freier.'],
     ],
-    rateTitle: 'Wie nützlich war dieser Impuls-Film für dich?',
+    rateTitle: 'Wie nützlich war dieses Coaching für dich?',
     rateTitleShort: 'Wie nützlich war diese Kurzfassung für dich?',
     rateOpts: ['Weniger nützlich', 'Nützlich', 'Sehr nützlich'],
     rateAsk: 'Was können wir verbessern?',
@@ -829,7 +829,7 @@ const COPY = {
     rateSaved: 'Feedback gespeichert',
     nextStep: 'Weiter zu Schritt 3: Schneide Papier',
     nextReply: 'Super – hier geht dein Abenteuer nahtlos mit dem Aufwärmen auf Papier weiter.',
-    chatFallback: 'Danke dir. Wenn du magst, starte oben den kurzen Film – oder sag mir direkt, womit du gerade startest.',
+    chatFallback: 'Danke dir. Wenn du magst, starte oben das interaktive Coaching – oder sag mir direkt, womit du gerade startest.',
     chatFallbackAfter: 'Danke dir – wenn du bereit bist, tippe einfach unten auf den nächsten Schritt.',
     camReply: 'In diesem Schritt brauchst du noch kein Foto. Das kommt erst später beim Mentors Check.',
     deskTheme: (d) => d ? 'Hell' : 'Dunkel',
@@ -896,12 +896,12 @@ const COPY = {
     placeholder: 'Write to Maia ...',
     intro1: 'Good to see you. In this adventure you will watch closely how it is cut and simply follow along.',
     intro2: 'Before you pick up the comb: want to experience in two minutes why that is your strongest way to learn?',
-    cardBadge: (t) => `Focus Film · ${t} min · Audio`,
-    cardDone: 'Watched · Your Superpower',
+    cardBadge: (t) => `Interactive coaching · ${t} min · Audio`,
+    cardDone: 'Completed · Your Superpower',
     cardTitle: 'Your Superpower',
     cardDesc: 'Why watching and mirroring makes every move easier.',
-    cardBtn: 'Watch film',
-    cardReplay: 'Watch again',
+    cardBtn: 'Start interactive coaching',
+    cardReplay: 'Start again',
     cardShort: 'Quick text in chat',
     cardLater: 'Save for on the go',
     short1: 'The 30-second version for busy hands:',
@@ -916,7 +916,7 @@ const COPY = {
       ['Watch calmly first', 'Strong choice – just watching calmly gets your brain moving. Take that into the first clip.'],
       ['Start small, grow wider', 'That is how confident hands grow – small at first, then freer with every pass.'],
     ],
-    rateTitle: 'How useful was this focus film for you?',
+    rateTitle: 'How useful was this coaching for you?',
     rateTitleShort: 'How useful was this quick text for you?',
     rateOpts: ['Less useful', 'Useful', 'Very useful'],
     rateAsk: 'What could we improve?',
@@ -925,7 +925,7 @@ const COPY = {
     rateSaved: 'Feedback saved',
     nextStep: 'Continue to Step 3: Cut paper',
     nextReply: 'Great – your adventure continues smoothly with the paper warm-up.',
-    chatFallback: 'Thanks for sharing. Whenever you are ready, tap the film above – or tell me what you are starting with.',
+    chatFallback: 'Thanks for sharing. Whenever you are ready, tap the coaching above – or tell me what you are starting with.',
     chatFallbackAfter: 'Thanks for sharing – whenever you are ready, just tap the next step below.',
     camReply: 'No photo needed in this step yet. That comes later during the Mentors Check.',
     deskTheme: (d) => d ? 'Light' : 'Dark',
@@ -2975,7 +2975,7 @@ renderChatFresh();
     de: {
       back: 'Alle Einheiten',
       badge: `MAIA · ${CFG.num}`,
-      doneBadge: `Gesehen · MAIA ${CFG.num}`,
+      doneBadge: `Erlebt · MAIA ${CFG.num}`,
       doneTitle: 'Schön gemacht.',
       doneDesc: (CFG.i18n.de && CFG.i18n.de.done_desc) || (CFG.has_compass
         ? 'Nimm deine gewählte Richtung gleich mit in dein nächstes Üben.'
@@ -2983,9 +2983,9 @@ renderChatFresh();
           ? 'Frag dich gleich nach dem Üben noch einmal: Wo stehe ich jetzt?'
           : 'Nimm genau diese Ruhe gleich mit in dein nächstes Üben.')),
       doneDescDefault: 'Nimm genau diese Ruhe gleich mit in dein nächstes Üben.',
-      meta: (t) => `Impuls-Film · ${t} Min · Ton`,
-      start: 'Film starten',
-      replay: 'Nochmal ansehen',
+      meta: (t) => `Interaktives Coaching · ${t} Min · Ton`,
+      start: 'Interaktives Coaching starten',
+      replay: 'Nochmal starten',
       note: 'Ton einschalten für das volle Erlebnis.',
       next: CFG.i18n.de.next_label,
       langAria: 'Sprache wechseln',
@@ -2998,7 +2998,7 @@ renderChatFresh();
     en: {
       back: 'All units',
       badge: `MAIA · ${CFG.num}`,
-      doneBadge: `Watched · MAIA ${CFG.num}`,
+      doneBadge: `Completed · MAIA ${CFG.num}`,
       doneTitle: 'Well done.',
       doneDesc: (CFG.i18n.en && CFG.i18n.en.done_desc) || (CFG.has_compass
         ? 'Carry your chosen direction straight into your next practice.'
@@ -3006,9 +3006,9 @@ renderChatFresh();
           ? 'Ask yourself again right after practice: where am I now?'
           : 'Carry that calm straight into your next practice.')),
       doneDescDefault: 'Carry that calm straight into your next practice.',
-      meta: (t) => `Focus film · ${t} min · Audio`,
-      start: 'Watch film',
-      replay: 'Watch again',
+      meta: (t) => `Interactive coaching · ${t} min · Audio`,
+      start: 'Start interactive coaching',
+      replay: 'Start again',
       note: 'Turn on sound for the full experience.',
       next: CFG.i18n.en.next_label,
       langAria: 'Switch language',

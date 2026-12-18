@@ -386,7 +386,7 @@ img{display:block;max-width:100%}
 .pl-time{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft);letter-spacing:.02em}
 .pl-nav{display:flex;align-items:center;gap:2px}
 
-/* Compact desktop laptop framing so "Film starten" fits cleanly above the fold on 1280x800 */
+/* Compact desktop laptop framing so "Interaktives Coaching starten" fits cleanly above the fold on 1280x800 */
 @media (min-width:481px) and (max-height:830px){
   .viewport{gap:6px;padding:8px}
   .phone{height:calc(100dvh - 52px);border-radius:30px}
@@ -866,7 +866,7 @@ img{display:block;max-width:100%}
       <div class="solo-foot">
         <button type="button" class="solo-btn primary" id="soloStartBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <span id="soloStartTxt">Film starten</span>
+          <span id="soloStartTxt">Interaktives Coaching starten</span>
         </button>
         <a class="solo-btn secondary" id="soloNextLink" href="unit-08.html" hidden>Weiter zu 08 · The Missing Link</a>
         <div class="solo-note" id="soloNote">Ton einschalten für das volle Erlebnis.</div>
@@ -1006,11 +1006,11 @@ const COPY = {
     },
     intro1: 'Schön, dass du da bist. In diesem Abenteuer holst du dir eine echte Person als Vorbild auf die Schulter – inklusive kurzer Vorbild-Sourance.',
     intro2: 'Bevor du gleich ins Imitieren gehst: Magst du in gut drei Minuten ausprobieren, wie leicht es wird, kurz in dein Vorbild zu schlüpfen?',
-    cardBadge: (t) => `Impuls-Film · ${t} Min · Ton`,
-    cardDone: 'Gesehen · Sei dein Vorbild',
+    cardBadge: (t) => `Interaktives Coaching · ${t} Min · Ton`,
+    cardDone: 'Erlebt · Sei dein Vorbild',
     cardTitle: 'Sei dein Vorbild',
     cardDesc: 'Hartleys verblüffende Pointe, Elvis & reale Personen als Vorbild und deine ruhige Vorbild-Mini-Sourance.',
-    cardBtn: 'Film starten', cardReplay: 'Nochmal ansehen',
+    cardBtn: 'Interaktives Coaching starten', cardReplay: 'Nochmal starten',
     cardShort: 'Kurzfassung im Chat', cardLater: 'Später unterwegs',
     short1: 'Die 30-Sekunden-Version für volle Hände:',
     short2: 'In Robert Hartleys Versuch (1986) lösten Kinder knifflige Aufgaben so, als wären sie eine besonders kluge Person – und staunten: „Das war ich gar nicht, das hat die kluge Person gemacht!“',
@@ -1030,14 +1030,14 @@ const COPY = {
       ['Eine gedachte ruhige Meisterin', 'Stark – eine erfundene Figur trägt null alte Zweifel mit sich herum.'],
     ],
     reflFreeReply: 'Starkes Vorbild. Nimm genau diese Haltung gleich mit ins Imitieren.',
-    rateTitle: 'Wie nützlich war dieser Impuls-Film für dich?',
+    rateTitle: 'Wie nützlich war dieses Coaching für dich?',
     rateTitleShort: 'Wie nützlich war diese Kurzfassung für dich?',
     rateOpts: ['Weniger nützlich', 'Nützlich', 'Sehr nützlich'],
     rateAsk: 'Was kann ich verbessern?', rateSave: 'Speichern',
     rateThanks: 'Danke dir – das hilft mir, besser zu werden.', rateSaved: 'Feedback gespeichert',
     nextStep: 'Weiter zu Schritt 3: Imitiere dein Vorbild',
     nextReply: 'Sehr gut – hier geht dein Abenteuer direkt mit dem Imitieren weiter.',
-    chatFallback: 'Danke dir. Starte oben den Film – oder verrat mir, wen du dir als Vorbild auf die Schulter holst.',
+    chatFallback: 'Danke dir. Starte oben das Coaching – oder verrat mir, wen du dir als Vorbild auf die Schulter holst.',
     chatFallbackAfter: 'Danke dir – tippe unten einfach auf den nächsten Schritt.',
     camReply: 'Hier brauchst du noch kein Foto – erst nach deinem nächsten Praxisschritt.',
     deskTheme: (d) => d ? 'Hell' : 'Dunkel', mobTheme: (d) => d ? 'Hellmodus' : 'Dunkelmodus',
@@ -1096,11 +1096,11 @@ const COPY = {
     },
     intro1: 'Good to see you. In this adventure, you invite one concrete person onto your shoulder – including a calm role-model mini-sourance.',
     intro2: 'Before stepping into imitation next: want three calm minutes to try stepping right inside your role model’s stance?',
-    cardBadge: (t) => `Focus film · ${t} min · Audio`,
-    cardDone: 'Watched · Be your role model',
+    cardBadge: (t) => `Interactive coaching · ${t} min · Audio`,
+    cardDone: 'Completed · Be your role model',
     cardTitle: 'Be your role model',
     cardDesc: 'Hartley’s famous twist, Elvis & real people as role models, and your calm trance-voice mini-sourance.',
-    cardBtn: 'Watch film', cardReplay: 'Watch again',
+    cardBtn: 'Start interactive coaching', cardReplay: 'Start again',
     cardShort: 'Quick read in chat', cardLater: 'Save for later',
     short1: 'The 30-second version for busy hands:',
     short2: 'In Robert Hartley’s 1986 study, children solved tough tasks as if they were someone especially smart – and protested in awe: “That was not me, that clever person did it!”',
@@ -1120,14 +1120,14 @@ const COPY = {
       ['An imagined calm master', 'Strong – an invented character carries zero old self-doubt.'],
     ],
     reflFreeReply: 'Great choice of role model. Carry that exact posture straight into imitating.',
-    rateTitle: 'How useful was this focus film for you?',
+    rateTitle: 'How useful was this coaching for you?',
     rateTitleShort: 'How useful was this quick read for you?',
     rateOpts: ['Less useful', 'Useful', 'Very useful'],
     rateAsk: 'What could I improve?', rateSave: 'Save',
     rateThanks: 'Thank you – that helps me get better.', rateSaved: 'Feedback saved',
     nextStep: 'Continue to Step 3: Imitate your role model',
     nextReply: 'Great – your adventure continues right into imitating.',
-    chatFallback: 'Thank you. Start the film above – or tell me which person you pick as your role model.',
+    chatFallback: 'Thank you. Start the coaching above – or tell me which person you pick as your role model.',
     chatFallbackAfter: 'Thank you – tap the next step below whenever you are ready.',
     camReply: 'No photo needed in this step yet – that comes after your next hands-on practice.',
     deskTheme: (d) => d ? 'Light' : 'Dark', mobTheme: (d) => d ? 'Light mode' : 'Dark mode',
@@ -2990,7 +2990,7 @@ renderChatFresh();
     de: {
       back: 'Alle Einheiten',
       badge: `MAIA · ${CFG.num}`,
-      doneBadge: `Gesehen · MAIA ${CFG.num}`,
+      doneBadge: `Erlebt · MAIA ${CFG.num}`,
       doneTitle: 'Schön gemacht.',
       doneDesc: (CFG.i18n.de && CFG.i18n.de.done_desc) || (CFG.has_compass
         ? 'Nimm deine gewählte Richtung gleich mit in dein nächstes Üben.'
@@ -2998,9 +2998,9 @@ renderChatFresh();
           ? 'Frag dich gleich nach dem Üben noch einmal: Wo stehe ich jetzt?'
           : 'Nimm genau diese Ruhe gleich mit in dein nächstes Üben.')),
       doneDescDefault: 'Nimm genau diese Ruhe gleich mit in dein nächstes Üben.',
-      meta: (t) => `Impuls-Film · ${t} Min · Ton`,
-      start: 'Film starten',
-      replay: 'Nochmal ansehen',
+      meta: (t) => `Interaktives Coaching · ${t} Min · Ton`,
+      start: 'Interaktives Coaching starten',
+      replay: 'Nochmal starten',
       note: 'Ton einschalten für das volle Erlebnis.',
       next: CFG.i18n.de.next_label,
       langAria: 'Sprache wechseln',
@@ -3013,7 +3013,7 @@ renderChatFresh();
     en: {
       back: 'All units',
       badge: `MAIA · ${CFG.num}`,
-      doneBadge: `Watched · MAIA ${CFG.num}`,
+      doneBadge: `Completed · MAIA ${CFG.num}`,
       doneTitle: 'Well done.',
       doneDesc: (CFG.i18n.en && CFG.i18n.en.done_desc) || (CFG.has_compass
         ? 'Carry your chosen direction straight into your next practice.'
@@ -3021,9 +3021,9 @@ renderChatFresh();
           ? 'Ask yourself again right after practice: where am I now?'
           : 'Carry that calm straight into your next practice.')),
       doneDescDefault: 'Carry that calm straight into your next practice.',
-      meta: (t) => `Focus film · ${t} min · Audio`,
-      start: 'Watch film',
-      replay: 'Watch again',
+      meta: (t) => `Interactive coaching · ${t} min · Audio`,
+      start: 'Start interactive coaching',
+      replay: 'Start again',
       note: 'Turn on sound for the full experience.',
       next: CFG.i18n.en.next_label,
       langAria: 'Switch language',

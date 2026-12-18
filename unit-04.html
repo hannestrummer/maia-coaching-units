@@ -386,7 +386,7 @@ img{display:block;max-width:100%}
 .pl-time{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft);letter-spacing:.02em}
 .pl-nav{display:flex;align-items:center;gap:2px}
 
-/* Compact desktop laptop framing so "Film starten" fits cleanly above the fold on 1280x800 */
+/* Compact desktop laptop framing so "Interaktives Coaching starten" fits cleanly above the fold on 1280x800 */
 @media (min-width:481px) and (max-height:830px){
   .viewport{gap:6px;padding:8px}
   .phone{height:calc(100dvh - 52px);border-radius:30px}
@@ -859,7 +859,7 @@ img{display:block;max-width:100%}
       <div class="solo-foot">
         <button type="button" class="solo-btn primary" id="soloStartBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <span id="soloStartTxt">Film starten</span>
+          <span id="soloStartTxt">Interaktives Coaching starten</span>
         </button>
         <a class="solo-btn secondary" id="soloNextLink" href="unit-05.html" hidden>Weiter zu 05 · Was glaubst du?</a>
         <div class="solo-note" id="soloNote">Ton einschalten für das volle Erlebnis.</div>
@@ -999,11 +999,11 @@ const COPY = {
     },
     intro1: 'Schön, dass du da bist. In diesem Abenteuer entdeckst du, warum dein Wissensnetz beim Zuschauen im Salon plötzlich Dinge einfängt – und wie echte Innovation entsteht.',
     intro2: 'Bevor du gleich weiterföhnst: Magst du in drei Minuten erleben, wie deine eigene Welt dein Handwerk sofort leichter macht?',
-    cardBadge: (t) => `Impuls-Film · ${t} Min · Ton`,
-    cardDone: 'Gesehen · Verbinde dein Wissen',
+    cardBadge: (t) => `Interaktives Coaching · ${t} Min · Ton`,
+    cardDone: 'Erlebt · Verbinde dein Wissen',
     cardTitle: 'Verbinde dein Wissen',
     cardDesc: 'Grob- vs. engmaschiges Wissensnetz, Japanisch-Aha, Mikrowellen-Innovation und dein Welten-Verknüpfer.',
-    cardBtn: 'Film starten', cardReplay: 'Nochmal ansehen',
+    cardBtn: 'Interaktives Coaching starten', cardReplay: 'Nochmal starten',
     cardShort: 'Kurzfassung im Chat', cardLater: 'Später unterwegs',
     short1: 'Die 30-Sekunden-Version für volle Hände:',
     short2: 'Am Anfang ist dein Wissensnetz grobmaschig – neue Infos fallen durch wie fremde japanische Wörter. Mach eine Lektion vormittags und schau nachmittags im Salon zu: Du erkennst nur, was du schon kennst.',
@@ -1023,14 +1023,14 @@ const COPY = {
       ['Kreativ mit vertrauten Werkzeugen spielen', 'Herrlich – genau so entstehen die besten eigenen Ideen.'],
     ],
     reflFreeReply: 'Was für eine kluge Verbindung. Ich merke mir das für dein Üben.',
-    rateTitle: 'Wie nützlich war dieser Impuls-Film für dich?',
+    rateTitle: 'Wie nützlich war dieses Coaching für dich?',
     rateTitleShort: 'Wie nützlich war diese Kurzfassung für dich?',
     rateOpts: ['Weniger nützlich', 'Nützlich', 'Sehr nützlich'],
     rateAsk: 'Was kann ich verbessern?', rateSave: 'Speichern',
     rateThanks: 'Danke dir – das hilft mir, besser zu werden.', rateSaved: 'Feedback gespeichert',
     nextStep: 'Weiter zu Schritt 3: Föhne Haare',
     nextReply: 'Sehr gut – hier geht dein Abenteuer direkt mit dem Föhnen weiter.',
-    chatFallback: 'Danke dir. Starte oben den Film – oder nenn mir ein Hobby, das ich mit deinem nächsten Handgriff verbinden darf.',
+    chatFallback: 'Danke dir. Starte oben das Coaching – oder nenn mir ein Hobby, das ich mit deinem nächsten Handgriff verbinden darf.',
     chatFallbackAfter: 'Danke dir – tippe unten einfach auf den nächsten Schritt.',
     camReply: 'In diesem Schritt brauchst du noch kein Foto – erst nach deiner nächsten Praxispartie.',
     deskTheme: (d) => d ? 'Hell' : 'Dunkel', mobTheme: (d) => d ? 'Hellmodus' : 'Dunkelmodus',
@@ -1095,11 +1095,11 @@ const COPY = {
     },
     intro1: 'Good to see you. In this adventure, you discover why your web of knowledge suddenly catches salon details – and how real innovation sparks.',
     intro2: 'Before picking up the dryer: want three minutes to link your own everyday world straight to your craft?',
-    cardBadge: (t) => `Focus film · ${t} min · Audio`,
-    cardDone: 'Watched · Connect your knowledge',
+    cardBadge: (t) => `Interactive coaching · ${t} min · Audio`,
+    cardDone: 'Completed · Connect your knowledge',
     cardTitle: 'Connect your knowledge',
     cardDesc: 'Coarse vs. dense knowledge web, the Japanese aha, microwave innovation, and your world-linker.',
-    cardBtn: 'Watch film', cardReplay: 'Watch again',
+    cardBtn: 'Start interactive coaching', cardReplay: 'Start again',
     cardShort: 'Quick read in chat', cardLater: 'Save for later',
     short1: 'The 30-second version for busy hands:',
     short2: 'Early on, your knowledge web has wide gaps – new info falls through like unfamiliar Japanese words. Learn a tiny piece in the morning, watch in the salon in the afternoon: you only recognize what you already know.',
@@ -1119,14 +1119,14 @@ const COPY = {
       ['Play freely with familiar tools', 'Lovely – that is where the freshest ideas come from.'],
     ],
     reflFreeReply: 'What a clever connection. I will keep that in mind for your practice.',
-    rateTitle: 'How useful was this focus film for you?',
+    rateTitle: 'How useful was this coaching for you?',
     rateTitleShort: 'How useful was this quick read for you?',
     rateOpts: ['Less useful', 'Useful', 'Very useful'],
     rateAsk: 'What could I improve?', rateSave: 'Save',
     rateThanks: 'Thank you – that helps me get better.', rateSaved: 'Feedback saved',
     nextStep: 'Continue to Step 3: Blowdry hair',
     nextReply: 'Great – your adventure continues right into blowdrying.',
-    chatFallback: 'Thank you. Start the film above – or tell me a hobby I can connect to your next move.',
+    chatFallback: 'Thank you. Start the coaching above – or tell me a hobby I can connect to your next move.',
     chatFallbackAfter: 'Thank you – tap the next step below whenever you are ready.',
     camReply: 'No photo needed in this step yet – that comes after your next practice section.',
     deskTheme: (d) => d ? 'Light' : 'Dark', mobTheme: (d) => d ? 'Light mode' : 'Dark mode',
@@ -3047,7 +3047,7 @@ renderChatFresh();
     de: {
       back: 'Alle Einheiten',
       badge: `MAIA · ${CFG.num}`,
-      doneBadge: `Gesehen · MAIA ${CFG.num}`,
+      doneBadge: `Erlebt · MAIA ${CFG.num}`,
       doneTitle: 'Schön gemacht.',
       doneDesc: (CFG.i18n.de && CFG.i18n.de.done_desc) || (CFG.has_compass
         ? 'Nimm deine gewählte Richtung gleich mit in dein nächstes Üben.'
@@ -3055,9 +3055,9 @@ renderChatFresh();
           ? 'Frag dich gleich nach dem Üben noch einmal: Wo stehe ich jetzt?'
           : 'Nimm genau diese Ruhe gleich mit in dein nächstes Üben.')),
       doneDescDefault: 'Nimm genau diese Ruhe gleich mit in dein nächstes Üben.',
-      meta: (t) => `Impuls-Film · ${t} Min · Ton`,
-      start: 'Film starten',
-      replay: 'Nochmal ansehen',
+      meta: (t) => `Interaktives Coaching · ${t} Min · Ton`,
+      start: 'Interaktives Coaching starten',
+      replay: 'Nochmal starten',
       note: 'Ton einschalten für das volle Erlebnis.',
       next: CFG.i18n.de.next_label,
       langAria: 'Sprache wechseln',
@@ -3070,7 +3070,7 @@ renderChatFresh();
     en: {
       back: 'All units',
       badge: `MAIA · ${CFG.num}`,
-      doneBadge: `Watched · MAIA ${CFG.num}`,
+      doneBadge: `Completed · MAIA ${CFG.num}`,
       doneTitle: 'Well done.',
       doneDesc: (CFG.i18n.en && CFG.i18n.en.done_desc) || (CFG.has_compass
         ? 'Carry your chosen direction straight into your next practice.'
@@ -3078,9 +3078,9 @@ renderChatFresh();
           ? 'Ask yourself again right after practice: where am I now?'
           : 'Carry that calm straight into your next practice.')),
       doneDescDefault: 'Carry that calm straight into your next practice.',
-      meta: (t) => `Focus film · ${t} min · Audio`,
-      start: 'Watch film',
-      replay: 'Watch again',
+      meta: (t) => `Interactive coaching · ${t} min · Audio`,
+      start: 'Start interactive coaching',
+      replay: 'Start again',
       note: 'Turn on sound for the full experience.',
       next: CFG.i18n.en.next_label,
       langAria: 'Switch language',

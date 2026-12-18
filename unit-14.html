@@ -386,7 +386,7 @@ img{display:block;max-width:100%}
 .pl-time{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft);letter-spacing:.02em}
 .pl-nav{display:flex;align-items:center;gap:2px}
 
-/* Compact desktop laptop framing so "Film starten" fits cleanly above the fold on 1280x800 */
+/* Compact desktop laptop framing so "Interaktives Coaching starten" fits cleanly above the fold on 1280x800 */
 @media (min-width:481px) and (max-height:830px){
   .viewport{gap:6px;padding:8px}
   .phone{height:calc(100dvh - 52px);border-radius:30px}
@@ -743,7 +743,7 @@ img{display:block;max-width:100%}
       <div class="solo-foot">
         <button type="button" class="solo-btn primary" id="soloStartBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <span id="soloStartTxt">Film starten</span>
+          <span id="soloStartTxt">Interaktives Coaching starten</span>
         </button>
         <a class="solo-btn secondary" id="soloNextLink" href="unit-15.html" hidden>Weiter zu 15 · Deine Ergebnisse – GROW</a>
         <div class="solo-note" id="soloNote">Ton einschalten für das volle Erlebnis.</div>
@@ -904,12 +904,12 @@ const COPY = {
     },
     intro1: "Schön, dass du da bist. Wenn eine neue Schnitt-Übung groß wirkt, fehlt selten Talent – oft fehlt nur der allererste winzige Stein.",
     intro2: "Magst du in knapp drei Minuten spüren, wie ein kleiner Schritt sofort dein Momentum ins Rollen bringt?",
-    cardBadge: (t) => `Impuls-Film · ${t} Min · Ton`,
-    cardDone: "Gesehen · Dein Momentum",
+    cardBadge: (t) => `Interaktives Coaching · ${t} Min · Ton`,
+    cardDone: "Erlebt · Dein Momentum",
     cardTitle: "Dein Momentum",
     cardDesc: "Wie ein winziger erster Schritt deinen Blickwinkel dreht und Schwung aufbaut.",
-    cardBtn: "Film starten",
-    cardReplay: "Nochmal ansehen",
+    cardBtn: "Interaktives Coaching starten",
+    cardReplay: "Nochmal starten",
     cardShort: "Kurzfassung im Chat",
     cardLater: "Später unterwegs",
     short1: "Die 30-Sekunden-Version für volle Hände:",
@@ -925,7 +925,7 @@ const COPY = {
       ["Auf meinen eigenen ruhigen Rhythmus", "Wunderbar – sobald du rollst, wird aus Mühe schnell Rückenwind."],
     ],
     reflFreeReply: "Klasse auf den Punkt gebracht. Stoß genau diesen Stein gleich an.",
-    rateTitle: "Wie nützlich war dieser Impuls-Film für dich?",
+    rateTitle: "Wie nützlich war dieses Coaching für dich?",
     rateTitleShort: "Wie nützlich war diese Kurzfassung für dich?",
     rateOpts: ["Weniger nützlich", "Nützlich", "Sehr nützlich"],
     rateAsk: "Was kann ich verbessern?",
@@ -934,7 +934,7 @@ const COPY = {
     rateSaved: "Feedback gespeichert",
     nextStep: "Weiter zu Schritt 3: Schneide Haare",
     nextReply: "Sehr gut – dein Abenteuer rollt mit frischem Schwung weiter.",
-    chatFallback: "Danke dir. Starte gern oben den kurzen Film – oder schreib mir deinen kleinsten ersten Schritt für heute.",
+    chatFallback: "Danke dir. Starte gern oben das interaktive Coaching – oder schreib mir deinen kleinsten ersten Schritt für heute.",
     chatFallbackAfter: "Danke dir – wenn du bereit bist, tippe einfach unten auf den nächsten Schritt.",
     camReply: "In diesem Schritt brauchst du noch kein Foto. Das kommt erst später beim Foto-Check.",
     deskTheme: (d) => d ? "Hell" : "Dunkel",
@@ -1019,12 +1019,12 @@ const COPY = {
     },
     intro1: "Good to see you. When a fresh haircut exercise looks big, it is rarely skill that is missing – only the very first tiny tile.",
     intro2: "Want to spend under three minutes feeling how one small move sets your momentum rolling right away?",
-    cardBadge: (t) => `Focus film · ${t} min · Audio`,
-    cardDone: "Watched · Your momentum",
+    cardBadge: (t) => `Interactive coaching · ${t} min · Audio`,
+    cardDone: "Completed · Your momentum",
     cardTitle: "Your momentum",
     cardDesc: "How one tiny first step shifts your point of view and builds effortless momentum.",
-    cardBtn: "Watch film",
-    cardReplay: "Watch again",
+    cardBtn: "Start interactive coaching",
+    cardReplay: "Start again",
     cardShort: "Quick read in chat",
     cardLater: "Save for later",
     short1: "The 30-second version for busy hands:",
@@ -1040,7 +1040,7 @@ const COPY = {
       ["Finding my own steady rhythm", "Lovely – once you are moving, effort quickly turns into tailwind."],
     ],
     reflFreeReply: "Spot on. Go tip that exact first domino next.",
-    rateTitle: "How useful was this focus film for you?",
+    rateTitle: "How useful was this coaching for you?",
     rateTitleShort: "How useful was this quick read for you?",
     rateOpts: ["Less useful", "Useful", "Very useful"],
     rateAsk: "What could I improve?",
@@ -1049,7 +1049,7 @@ const COPY = {
     rateSaved: "Feedback saved",
     nextStep: "Continue to Step 3: Cut hair",
     nextReply: "Great – your adventure rolls forward with fresh momentum.",
-    chatFallback: "Thank you. Start the short film above whenever you like – or tell me your smallest first step today.",
+    chatFallback: "Thank you. Start the interactive coaching above whenever you like – or tell me your smallest first step today.",
     chatFallbackAfter: "Thank you – whenever you are ready, simply tap the next step below.",
     camReply: "No photo needed in this step yet. That comes later during the photo check.",
     deskTheme: (d) => d ? "Light" : "Dark",
@@ -3182,7 +3182,7 @@ renderChatFresh();
     de: {
       back: 'Alle Einheiten',
       badge: `MAIA · ${CFG.num}`,
-      doneBadge: `Gesehen · MAIA ${CFG.num}`,
+      doneBadge: `Erlebt · MAIA ${CFG.num}`,
       doneTitle: 'Schön gemacht.',
       doneDesc: (CFG.i18n.de && CFG.i18n.de.done_desc) || (CFG.has_compass
         ? 'Nimm deine gewählte Richtung gleich mit in dein nächstes Üben.'
@@ -3190,9 +3190,9 @@ renderChatFresh();
           ? 'Frag dich gleich nach dem Üben noch einmal: Wo stehe ich jetzt?'
           : 'Nimm genau diese Ruhe gleich mit in dein nächstes Üben.')),
       doneDescDefault: 'Nimm genau diese Ruhe gleich mit in dein nächstes Üben.',
-      meta: (t) => `Impuls-Film · ${t} Min · Ton`,
-      start: 'Film starten',
-      replay: 'Nochmal ansehen',
+      meta: (t) => `Interaktives Coaching · ${t} Min · Ton`,
+      start: 'Interaktives Coaching starten',
+      replay: 'Nochmal starten',
       note: 'Ton einschalten für das volle Erlebnis.',
       next: CFG.i18n.de.next_label,
       langAria: 'Sprache wechseln',
@@ -3205,7 +3205,7 @@ renderChatFresh();
     en: {
       back: 'All units',
       badge: `MAIA · ${CFG.num}`,
-      doneBadge: `Watched · MAIA ${CFG.num}`,
+      doneBadge: `Completed · MAIA ${CFG.num}`,
       doneTitle: 'Well done.',
       doneDesc: (CFG.i18n.en && CFG.i18n.en.done_desc) || (CFG.has_compass
         ? 'Carry your chosen direction straight into your next practice.'
@@ -3213,9 +3213,9 @@ renderChatFresh();
           ? 'Ask yourself again right after practice: where am I now?'
           : 'Carry that calm straight into your next practice.')),
       doneDescDefault: 'Carry that calm straight into your next practice.',
-      meta: (t) => `Focus film · ${t} min · Audio`,
-      start: 'Watch film',
-      replay: 'Watch again',
+      meta: (t) => `Interactive coaching · ${t} min · Audio`,
+      start: 'Start interactive coaching',
+      replay: 'Start again',
       note: 'Turn on sound for the full experience.',
       next: CFG.i18n.en.next_label,
       langAria: 'Switch language',

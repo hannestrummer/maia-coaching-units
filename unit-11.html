@@ -386,7 +386,7 @@ img{display:block;max-width:100%}
 .pl-time{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft);letter-spacing:.02em}
 .pl-nav{display:flex;align-items:center;gap:2px}
 
-/* Compact desktop laptop framing so "Film starten" fits cleanly above the fold on 1280x800 */
+/* Compact desktop laptop framing so "Interaktives Coaching starten" fits cleanly above the fold on 1280x800 */
 @media (min-width:481px) and (max-height:830px){
   .viewport{gap:6px;padding:8px}
   .phone{height:calc(100dvh - 52px);border-radius:30px}
@@ -857,7 +857,7 @@ img{display:block;max-width:100%}
       <div class="solo-foot">
         <button type="button" class="solo-btn primary" id="soloStartBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <span id="soloStartTxt">Film starten</span>
+          <span id="soloStartTxt">Interaktives Coaching starten</span>
         </button>
         <a class="solo-btn secondary" id="soloNextLink" href="unit-12.html" hidden>Weiter zu 12 · Dein Lächeln unterstützt dich</a>
         <div class="solo-note" id="soloNote">Ton einschalten für das volle Erlebnis.</div>
@@ -997,11 +997,11 @@ const COPY = {
     },
     intro1: 'Schön, dass du da bist. In diesem Abenteuer spürst du mit dem 2-Hände-Experiment sofort den Unterschied zwischen Tunnelblick und Open Focus.',
     intro2: 'Plus: Direkt in der Einheit wartet Hannes’ originale 15-Minuten-Open-Focus-Hörreise auf dich. Bereit zum Öffnen?',
-    cardBadge: (t) => `Impuls-Film · ${t} Min + 15-Min-Audio`,
-    cardDone: 'Gesehen · Open Focus',
+    cardBadge: (t) => `Interaktives Coaching · ${t} Min + 15-Min-Audio`,
+    cardDone: 'Erlebt · Open Focus',
     cardTitle: 'Open Focus',
     cardDesc: 'Vom engen „Konzentrier dich!“ ins 2-Hände-Raum-Experiment – plus Hannes’ 15-Min-Originalaufnahme.',
-    cardBtn: 'Film starten', cardReplay: 'Nochmal ansehen',
+    cardBtn: 'Interaktives Coaching starten', cardReplay: 'Nochmal starten',
     cardShort: 'Kurzfassung im Chat', cardLater: 'Später unterwegs',
     short1: 'Die 30-Sekunden-Version für volle Hände:',
     short2: 'Enges „Konzentrier dich!“ schnürt Augen, Nacken und Hände zu. Open Focus nach Les Fehmi hält beides zugleich: scharfes Detail und weiten Raum.',
@@ -1021,14 +1021,14 @@ const COPY = {
       ['Mit Hannes’ 15-Min-Audio abschalten', 'Herrlich – gespeichert und jederzeit wieder abrufbar.'],
     ],
     reflFreeReply: 'Wunderbar gespürt. Nimm genau diese offene Weite gleich mit an die Schere.',
-    rateTitle: 'Wie nützlich war dieser Impuls-Film für dich?',
+    rateTitle: 'Wie nützlich war dieses Coaching für dich?',
     rateTitleShort: 'Wie nützlich war diese Kurzfassung für dich?',
     rateOpts: ['Weniger nützlich', 'Nützlich', 'Sehr nützlich'],
     rateAsk: 'Was kann ich verbessern?', rateSave: 'Speichern',
     rateThanks: 'Danke dir – das hilft mir, besser zu werden.', rateSaved: 'Feedback gespeichert',
     nextStep: 'Weiter zu Schritt 3: Schneide Papier',
     nextReply: 'Sehr gut – hier geht dein Abenteuer direkt mit dem Papierschneiden weiter.',
-    chatFallback: 'Danke dir. Starte oben den Film – oder schreib mir, wobei dein Blick beim Üben am schnellsten eng wird.',
+    chatFallback: 'Danke dir. Starte oben das Coaching – oder schreib mir, wobei dein Blick beim Üben am schnellsten eng wird.',
     chatFallbackAfter: 'Danke dir – tippe unten einfach auf den nächsten Schritt.',
     camReply: 'Hier brauchst du noch kein Foto – erst nach deinem nächsten Papierschnitt.',
     deskTheme: (d) => d ? 'Hell' : 'Dunkel', mobTheme: (d) => d ? 'Hellmodus' : 'Dunkelmodus',
@@ -1088,11 +1088,11 @@ const COPY = {
     },
     intro1: 'Good to see you. In this adventure, the 2-hands space experiment lets you feel the shift from tunnel vision to Open Focus in seconds.',
     intro2: 'Plus: Hannes’s full 15-minute Open Focus session is tucked right inside. Ready to widen your view?',
-    cardBadge: (t) => `Focus film · ${t} min + 15-min audio`,
-    cardDone: 'Watched · Open Focus',
+    cardBadge: (t) => `Interactive coaching · ${t} min + 15-min audio`,
+    cardDone: 'Completed · Open Focus',
     cardTitle: 'Open Focus',
     cardDesc: 'From tight tunnel vision into the 2-hands space experiment – plus Hannes’s 15-min original session.',
-    cardBtn: 'Watch film', cardReplay: 'Watch again',
+    cardBtn: 'Start interactive coaching', cardReplay: 'Start again',
     cardShort: 'Quick read in chat', cardLater: 'Save for later',
     short1: 'The 30-second version for busy hands:',
     short2: 'Hard “concentrate!” pulls your eyes, neck, and hands tight. Les Fehmi’s Open Focus holds both at once: sharp detail and wide space.',
@@ -1112,14 +1112,14 @@ const COPY = {
       ['Unwind with the 15-min audio later', 'Great – saved and ready whenever you want it.'],
     ],
     reflFreeReply: 'Wonderfully felt. Carry that exact open space right into cutting paper.',
-    rateTitle: 'How useful was this focus film for you?',
+    rateTitle: 'How useful was this coaching for you?',
     rateTitleShort: 'How useful was this quick read for you?',
     rateOpts: ['Less useful', 'Useful', 'Very useful'],
     rateAsk: 'What could I improve?', rateSave: 'Save',
     rateThanks: 'Thank you – that helps me get better.', rateSaved: 'Feedback saved',
     nextStep: 'Continue to Step 3: Cut paper',
     nextReply: 'Great – your adventure continues straight into cutting paper.',
-    chatFallback: 'Thank you. Start the film above – or tell me when your view narrows fastest.',
+    chatFallback: 'Thank you. Start the coaching above – or tell me when your view narrows fastest.',
     chatFallbackAfter: 'Thank you – tap the next step below whenever you are ready.',
     camReply: 'No photo needed in this step yet – that comes after your next paper cut.',
     deskTheme: (d) => d ? 'Light' : 'Dark', mobTheme: (d) => d ? 'Light mode' : 'Dark mode',
@@ -2985,7 +2985,7 @@ renderChatFresh();
     de: {
       back: 'Alle Einheiten',
       badge: `MAIA · ${CFG.num}`,
-      doneBadge: `Gesehen · MAIA ${CFG.num}`,
+      doneBadge: `Erlebt · MAIA ${CFG.num}`,
       doneTitle: 'Schön gemacht.',
       doneDesc: (CFG.i18n.de && CFG.i18n.de.done_desc) || (CFG.has_compass
         ? 'Nimm deine gewählte Richtung gleich mit in dein nächstes Üben.'
@@ -2993,9 +2993,9 @@ renderChatFresh();
           ? 'Frag dich gleich nach dem Üben noch einmal: Wo stehe ich jetzt?'
           : 'Nimm genau diese Ruhe gleich mit in dein nächstes Üben.')),
       doneDescDefault: 'Nimm genau diese Ruhe gleich mit in dein nächstes Üben.',
-      meta: (t) => `Impuls-Film · ${t} Min · Ton`,
-      start: 'Film starten',
-      replay: 'Nochmal ansehen',
+      meta: (t) => `Interaktives Coaching · ${t} Min · Ton`,
+      start: 'Interaktives Coaching starten',
+      replay: 'Nochmal starten',
       note: 'Ton einschalten für das volle Erlebnis.',
       next: CFG.i18n.de.next_label,
       langAria: 'Sprache wechseln',
@@ -3008,7 +3008,7 @@ renderChatFresh();
     en: {
       back: 'All units',
       badge: `MAIA · ${CFG.num}`,
-      doneBadge: `Watched · MAIA ${CFG.num}`,
+      doneBadge: `Completed · MAIA ${CFG.num}`,
       doneTitle: 'Well done.',
       doneDesc: (CFG.i18n.en && CFG.i18n.en.done_desc) || (CFG.has_compass
         ? 'Carry your chosen direction straight into your next practice.'
@@ -3016,9 +3016,9 @@ renderChatFresh();
           ? 'Ask yourself again right after practice: where am I now?'
           : 'Carry that calm straight into your next practice.')),
       doneDescDefault: 'Carry that calm straight into your next practice.',
-      meta: (t) => `Focus film · ${t} min · Audio`,
-      start: 'Watch film',
-      replay: 'Watch again',
+      meta: (t) => `Interactive coaching · ${t} min · Audio`,
+      start: 'Start interactive coaching',
+      replay: 'Start again',
       note: 'Turn on sound for the full experience.',
       next: CFG.i18n.en.next_label,
       langAria: 'Switch language',

@@ -386,7 +386,7 @@ img{display:block;max-width:100%}
 .pl-time{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft);letter-spacing:.02em}
 .pl-nav{display:flex;align-items:center;gap:2px}
 
-/* Compact desktop laptop framing so "Film starten" fits cleanly above the fold on 1280x800 */
+/* Compact desktop laptop framing so "Interaktives Coaching starten" fits cleanly above the fold on 1280x800 */
 @media (min-width:481px) and (max-height:830px){
   .viewport{gap:6px;padding:8px}
   .phone{height:calc(100dvh - 52px);border-radius:30px}
@@ -865,7 +865,7 @@ img{display:block;max-width:100%}
       <div class="solo-foot">
         <button type="button" class="solo-btn primary" id="soloStartBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <span id="soloStartTxt">Film starten</span>
+          <span id="soloStartTxt">Interaktives Coaching starten</span>
         </button>
         <a class="solo-btn secondary" id="soloNextLink" href="unit-06.html" hidden>Weiter zu 06 · Mit allen Sinnen</a>
         <div class="solo-note" id="soloNote">Ton einschalten für das volle Erlebnis.</div>
@@ -1007,11 +1007,11 @@ const COPY = {
     },
     intro1: 'Schön, dass du da bist. In diesem Abenteuer prüfst du einen schweren Lerngedanken Schritt für Schritt mit Byron Katies vier Fragen.',
     intro2: 'Bevor du gleich zur Schere greifst: Magst du in gut drei Minuten testen, wie viel leichter ein schwerer Satz werden kann?',
-    cardBadge: (t) => `Impuls-Film · ${t} Min · Ton`,
-    cardDone: 'Gesehen · Was glaubst du?',
+    cardBadge: (t) => `Interaktives Coaching · ${t} Min · Ton`,
+    cardDone: 'Erlebt · Was glaubst du?',
     cardTitle: 'Was glaubst du?',
     cardDesc: 'Alle 4 Fragen nach Byron Katie inkl. Vorher/Nachher-Skala, Umkehrung und echtem Lebens-Beweis.',
-    cardBtn: 'Film starten', cardReplay: 'Nochmal ansehen',
+    cardBtn: 'Interaktives Coaching starten', cardReplay: 'Nochmal starten',
     cardShort: 'Kurzfassung im Chat', cardLater: 'Später unterwegs',
     short1: 'Die 30-Sekunden-Version von The Work für volle Hände:',
     short2: 'Nimm einen schweren Lerngedanken und prüf ihn mit 4 Fragen: 1. Ist es wahr? 2. 100 % sicher? 3. Wie reagierst du im Körper? 4. Wer wärst du ohne diesen Satz?',
@@ -1031,14 +1031,14 @@ const COPY = {
       ['Echte Gegenbeweise sammeln', 'Stark – genau das macht dein Tagebuch der Stärken so wertvoll.'],
     ],
     reflFreeReply: 'Stark auf den Punkt gebracht. Nimm genau diese Klarheit gleich mit an die Schere.',
-    rateTitle: 'Wie nützlich war dieser Impuls-Film für dich?',
+    rateTitle: 'Wie nützlich war dieses Coaching für dich?',
     rateTitleShort: 'Wie nützlich war diese Kurzfassung für dich?',
     rateOpts: ['Weniger nützlich', 'Nützlich', 'Sehr nützlich'],
     rateAsk: 'Was kann ich verbessern?', rateSave: 'Speichern',
     rateThanks: 'Danke dir – das hilft mir, besser zu werden.', rateSaved: 'Feedback gespeichert',
     nextStep: 'Weiter zu Schritt 3: Schneide Haare',
     nextReply: 'Sehr gut – hier geht dein Abenteuer direkt mit dem Schneiden weiter.',
-    chatFallback: 'Danke dir. Starte oben den Film – oder schreib mir einen Satz, der dich beim Üben gerade bremst.',
+    chatFallback: 'Danke dir. Starte oben das Coaching – oder schreib mir einen Satz, der dich beim Üben gerade bremst.',
     chatFallbackAfter: 'Danke dir – tippe unten einfach auf den nächsten Schritt, wenn du bereit bist.',
     camReply: 'Hier brauchst du noch kein Foto – erst nach dem nächsten Schnittschritt.',
     deskTheme: (d) => d ? 'Hell' : 'Dunkel', mobTheme: (d) => d ? 'Hellmodus' : 'Dunkelmodus',
@@ -1119,11 +1119,11 @@ const COPY = {
     },
     intro1: 'Good to see you. In this adventure, you walk one heavy learning thought through all four of Byron Katie’s questions.',
     intro2: 'Before picking up the scissors: want three calm minutes to test how much lighter a tough thought can get?',
-    cardBadge: (t) => `Focus film · ${t} min · Audio`,
-    cardDone: 'Watched · What do you think?',
+    cardBadge: (t) => `Interactive coaching · ${t} min · Audio`,
+    cardDone: 'Completed · What do you think?',
     cardTitle: 'What do you think?',
     cardDesc: 'All 4 Byron Katie questions with a live 1–10 before/after scale, turnaround, and real-life proof.',
-    cardBtn: 'Watch film', cardReplay: 'Watch again',
+    cardBtn: 'Start interactive coaching', cardReplay: 'Start again',
     cardShort: 'Quick read in chat', cardLater: 'Save for later',
     short1: 'The 30-second version of The Work for busy hands:',
     short2: 'Take one heavy thought and ask 4 questions: 1. Is it true? 2. 100% sure? 3. How do you react in your body? 4. Who are you without it?',
@@ -1143,14 +1143,14 @@ const COPY = {
       ['Collecting real counter-examples', 'Strong – that is exactly what makes a strength journal powerful.'],
     ],
     reflFreeReply: 'Well put. Bring that exact clarity straight to your next cut.',
-    rateTitle: 'How useful was this focus film for you?',
+    rateTitle: 'How useful was this coaching for you?',
     rateTitleShort: 'How useful was this quick read for you?',
     rateOpts: ['Less useful', 'Useful', 'Very useful'],
     rateAsk: 'What could I improve?', rateSave: 'Save',
     rateThanks: 'Thank you – that helps me get better.', rateSaved: 'Feedback saved',
     nextStep: 'Continue to Step 3: Cut hair',
     nextReply: 'Great – your adventure continues straight into cutting hair.',
-    chatFallback: 'Thank you. Start the film above – or tell me one thought that feels heavy while practicing.',
+    chatFallback: 'Thank you. Start the coaching above – or tell me one thought that feels heavy while practicing.',
     chatFallbackAfter: 'Thank you – tap the next step below whenever you are ready.',
     camReply: 'No photo needed in this step yet – that comes right after cutting.',
     deskTheme: (d) => d ? 'Light' : 'Dark', mobTheme: (d) => d ? 'Light mode' : 'Dark mode',
@@ -3175,7 +3175,7 @@ renderChatFresh();
     de: {
       back: 'Alle Einheiten',
       badge: `MAIA · ${CFG.num}`,
-      doneBadge: `Gesehen · MAIA ${CFG.num}`,
+      doneBadge: `Erlebt · MAIA ${CFG.num}`,
       doneTitle: 'Schön gemacht.',
       doneDesc: (CFG.i18n.de && CFG.i18n.de.done_desc) || (CFG.has_compass
         ? 'Nimm deine gewählte Richtung gleich mit in dein nächstes Üben.'
@@ -3183,9 +3183,9 @@ renderChatFresh();
           ? 'Frag dich gleich nach dem Üben noch einmal: Wo stehe ich jetzt?'
           : 'Nimm genau diese Ruhe gleich mit in dein nächstes Üben.')),
       doneDescDefault: 'Nimm genau diese Ruhe gleich mit in dein nächstes Üben.',
-      meta: (t) => `Impuls-Film · ${t} Min · Ton`,
-      start: 'Film starten',
-      replay: 'Nochmal ansehen',
+      meta: (t) => `Interaktives Coaching · ${t} Min · Ton`,
+      start: 'Interaktives Coaching starten',
+      replay: 'Nochmal starten',
       note: 'Ton einschalten für das volle Erlebnis.',
       next: CFG.i18n.de.next_label,
       langAria: 'Sprache wechseln',
@@ -3198,7 +3198,7 @@ renderChatFresh();
     en: {
       back: 'All units',
       badge: `MAIA · ${CFG.num}`,
-      doneBadge: `Watched · MAIA ${CFG.num}`,
+      doneBadge: `Completed · MAIA ${CFG.num}`,
       doneTitle: 'Well done.',
       doneDesc: (CFG.i18n.en && CFG.i18n.en.done_desc) || (CFG.has_compass
         ? 'Carry your chosen direction straight into your next practice.'
@@ -3206,9 +3206,9 @@ renderChatFresh();
           ? 'Ask yourself again right after practice: where am I now?'
           : 'Carry that calm straight into your next practice.')),
       doneDescDefault: 'Carry that calm straight into your next practice.',
-      meta: (t) => `Focus film · ${t} min · Audio`,
-      start: 'Watch film',
-      replay: 'Watch again',
+      meta: (t) => `Interactive coaching · ${t} min · Audio`,
+      start: 'Start interactive coaching',
+      replay: 'Start again',
       note: 'Turn on sound for the full experience.',
       next: CFG.i18n.en.next_label,
       langAria: 'Switch language',
