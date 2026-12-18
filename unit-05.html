@@ -442,7 +442,7 @@ img{display:block;max-width:100%}
 :root[data-thema=dunkel] .story-badge{background:rgb(22 25 27 / 0.92);color:#f0f4f5}
 
 /* Tactile overlay card & controls */
-.w1-ui{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:338px}
+.w1-ui{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:min(410px, 100%)}
 .w1-card{
   width:100%;background:rgb(255 255 255 / 0.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border:1px solid var(--line);border-radius:18px;padding:10px 13px;box-shadow:var(--shadow-card);
@@ -478,14 +478,14 @@ img{display:block;max-width:100%}
 .w1-chip .w1-x{font-size:14px;line-height:1;opacity:.88;margin-left:2px}
 
 .w1-custom{
-  display:flex;align-items:center;gap:6px;width:100%;max-width:316px;
+  display:flex;align-items:center;gap:6px;width:100%;max-width:100%;
   background:rgb(255 255 255 / 0.96);border:1.5px solid var(--maia-tint-strong);
   border-radius:999px;padding:3px 4px 3px 13px;box-shadow:var(--shadow-bubble);
 }
 :root[data-thema=dunkel] .w1-custom{background:rgb(31 34 36 / 0.96)}
 .w1-custom:focus-within{border-color:var(--maia-action)}
-.w1-custom input{flex:1;min-width:0;height:33px;border:none;background:transparent;font-size:14px;color:var(--ink);outline:none;user-select:text;-webkit-user-select:text}
-.w1-custom input::placeholder{color:var(--soft);font-size:12.4px}
+.w1-custom input{flex:1;min-width:0;height:36px;border:none;background:transparent;font-size:16px;color:var(--ink);outline:none;user-select:text;-webkit-user-select:text}
+.w1-custom input::placeholder{color:var(--soft);font-size:13px}
 .w1-custom button{
   width:33px;height:33px;border-radius:999px;flex-shrink:0;
   background:var(--maia-action);color:#fff;font-size:16px;font-weight:700;display:grid;place-items:center;
@@ -584,17 +584,67 @@ img{display:block;max-width:100%}
 .w1-col.mint .w1-col-k{color:var(--green-text)}
 .w1-col-t{font-size:12px;line-height:1.32;font-weight:600;color:var(--ink)}
 
-/* Compact mobile safety (360x740 & short viewports) */
+/* Responsive full-screen mobile, safe-area & flow-stage layout (zero overlap on iPhone Safari / Landscape) */
+.pl-top{padding:max(12px, env(safe-area-inset-top)) 14px 6px}
+.pl-foot{padding:0 14px max(12px, env(safe-area-inset-bottom))}
+.pl-sub{max-width:min(410px, calc(100% - 8px))}
+#compIn{font-size:16px}
+.pl-stage.stage-flow{
+  justify-content:flex-start;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  padding:4px 12px 10px;
+  gap:8px;
+}
+.pl-stage.stage-flow #scHeadWrap{
+  order:1;flex:0 0 auto;width:100%;position:relative;z-index:10;
+}
+.pl-stage.stage-flow .sc-head{
+  position:static;top:auto;left:auto;right:auto;padding:2px 4px 0;
+}
+.pl-stage.stage-flow .pl-rig{
+  order:2;position:relative;inset:auto;flex:0 0 auto;width:100%;min-height:0;padding:2px 0;
+}
+.pl-stage.stage-flow:not(.has-visual):not(.has-canvas) .pl-rig{display:none}
+.pl-stage.stage-flow.has-canvas:not(.has-visual) .pl-rig{
+  display:block;min-height:clamp(106px, 24dvh, 178px);pointer-events:none;
+}
+.pl-stage.stage-flow .story-frame{margin-top:2px!important}
+.pl-stage.stage-flow .figs{margin-top:0!important;height:clamp(80px, 15dvh, 120px)!important}
+.pl-stage.stage-flow .sc-overlay{
+  order:3;flex:0 0 auto;width:100%;margin-top:auto;margin-bottom:0;min-height:0;padding:0;
+}
+@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:960px), (max-height:540px){
+  body{background:var(--ground)}
+  .viewport{padding:0;gap:0;height:100dvh}
+  .phone{width:100%;max-width:100%;height:100dvh;border-radius:0;box-shadow:none}
+}
 @media (max-height:760px){
-  .story-frame{width:min(238px, 78vw);margin-top:26px;border-radius:16px}
-  .story-frame.compact{width:min(208px, 72vw);margin-top:20px}
-  .story-frame.mini{width:min(182px, 64vw);margin-top:12px}
+  .story-frame{width:min(238px, 78vw);margin-top:24px;border-radius:16px}
+  .story-frame.compact{width:min(204px, 70vw);margin-top:16px}
+  .story-frame.mini{width:min(176px, 60vw);margin-top:10px}
   .w1-card{padding:8px 11px;gap:5px}
   .w1-chip{min-height:32px;padding:5px 10px;font-size:11.8px}
   .sc-head{top:10px}
-  .sc-title{font-size:19.5px}
+  .sc-title{font-size:clamp(19px, 5.2vw, 21.5px)}
   .sc-lead{font-size:12.8px;margin-top:4px}
   .w1-btn{height:41px;font-size:13.6px}
+}
+@media (max-height:680px){
+  .pl-top{gap:6px;padding:max(8px, env(safe-area-inset-top)) 12px 4px}
+  .pl-foot{gap:6px;padding:0 12px max(8px, env(safe-area-inset-bottom))}
+  .story-frame{width:min(224px, 68vw)}
+  .story-frame.compact{width:min(216px, 64vw)}
+  .story-frame.mini{width:min(176px, 54vw)}
+  .story-badge{font-size:10px;padding:3px 9px}
+  .pl-stage.stage-flow.has-canvas:not(.has-visual) .pl-rig{min-height:clamp(84px, 20dvh, 134px)}
+}
+@media (max-height:500px){
+  .pl-stage.stage-flow .story-frame{width:min(164px, 38vw)}
+  .pl-stage.stage-flow .figs{height:72px!important}
+  .pl-stage.stage-flow.has-canvas:not(.has-visual) .pl-rig{min-height:72px}
 }
 
 
@@ -609,11 +659,16 @@ img{display:block;max-width:100%}
 
 /* ==================== SOLO-MODUS (OHNE CHAT) ==================== */
 .desk-bar,.kopf,.strom,.composer,.bnav,.pop-menu{display:none!important}
-.viewport{padding:16px;gap:0}
-.phone{height:min(844px, calc(100dvh - 32px))}
-@media (max-width:480px){
-  .viewport{padding:0}
-  .phone{height:100dvh;width:100%;border-radius:0;box-shadow:none}
+.viewport{padding:16px;gap:0;height:100dvh}
+.phone{width:min(450px, calc(100vw - 32px));max-width:100%;height:min(860px, calc(100dvh - 32px))}
+.pl-top{padding:max(12px, env(safe-area-inset-top)) 14px 6px}
+.pl-foot{padding:0 14px max(12px, env(safe-area-inset-bottom))}
+input,textarea{font-size:max(16px, 1rem)}
+.solo-cover[aria-hidden="true"]{display:none!important}
+@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:960px), (max-height:540px){
+  body{background:var(--stage)}
+  .viewport{padding:0;gap:0;height:100dvh}
+  .phone{height:100dvh;width:100%;max-width:100%;border-radius:0;box-shadow:none}
 }
 .solo-cover{
   position:absolute;inset:0;z-index:40;background:var(--stage);
@@ -728,8 +783,20 @@ img{display:block;max-width:100%}
 }
 .solo-toast.show{opacity:1;transform:translate(-50%, 0)}
 @media (max-height:700px){
-  .solo-art{width:min(232px, 100%);margin-bottom:12px;border-radius:18px}
-  .solo-title{font-size:24px}
+  .solo-art{width:min(220px, 68vw);margin-bottom:10px;border-radius:18px}
+  .solo-title{font-size:23px}
+  .solo-desc{margin-top:8px;font-size:14.5px}
+  .solo-meta{margin-top:10px}
+}
+@media (max-height:520px){
+  .solo-cover{padding:max(8px, env(safe-area-inset-top)) 16px max(10px, env(safe-area-inset-bottom))}
+  .solo-mid{padding:6px 4px}
+  .solo-art{width:min(168px, 34vw);margin-bottom:8px;border-radius:14px}
+  .solo-badge{margin-bottom:6px;padding:4px 10px;font-size:11px}
+  .solo-title{font-size:20px}
+  .solo-desc{margin-top:4px;font-size:13.5px;max-width:460px}
+  .solo-meta{margin-top:6px}
+  .solo-btn{min-height:44px}
 }
 
 </style>
@@ -2953,6 +3020,9 @@ function loadScene(idx, preserveState = false) {
   $('scHeadWrap').replaceChildren();
   $('scVisual').replaceChildren();
   $('scOverlay').replaceChildren();
+  const stEl = $('plStage');
+  stEl.classList.remove('stage-flow', 'has-visual', 'has-canvas');
+  stEl.scrollTop = 0;
 
   const cv = $('fxCanvas');
   delete cv._draw;
@@ -2962,6 +3032,13 @@ function loadScene(idx, preserveState = false) {
   ctx.clearRect(0, 0, w, h);
 
   unitLoadScene(pScene, preserveState);
+  const hasCardUI = !!$('scOverlay').querySelector('.w1-ui') || !!$('scVisual').querySelector('.story-frame');
+  if (hasCardUI) {
+    stEl.classList.add('stage-flow');
+    if ($('scVisual').childElementCount > 0) stEl.classList.add('has-visual');
+    if (typeof cv._draw === 'function') stEl.classList.add('has-canvas');
+    cv.style.zIndex = '2';
+  }
   if (wasPaused) AUDIO.setPaused(true);
 }
 
@@ -3048,12 +3125,12 @@ function closePlayer(completed = false) {
   }
 }
 
-/* Stage parallax */
+/* Stage parallax (Scene 0 only — never fights vertical touch scroll on interactive cards) */
 (() => {
   const st = $('plStage');
   let drag = false, sx = 0, sy = 0;
   st.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button,input,form,label,.w1-audio-bar') || $('fxCanvas').classList.contains('interactive')) return;
+    if (pScene !== 0 || e.target.closest('button,input,form,label,.w1-audio-bar') || $('fxCanvas').classList.contains('interactive')) return;
     drag = true; sx = e.clientX; sy = e.clientY;
   });
   window.addEventListener('pointermove', (e) => {
@@ -3162,6 +3239,9 @@ window.addEventListener('keydown', (e) => {
 });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && pOpen && !pPaused) $('plPlay').click();
+});
+window.addEventListener('resize', () => {
+  if (pOpen) sizeCanvas($('fxCanvas'));
 });
 $('plSegs').innerHTML = Array.from({ length: SCENE_COUNT }, (_, i) => `<div class="pl-seg" data-i="${i}"><i></i></div>`).join('');
 renderChatFresh();

@@ -487,11 +487,16 @@ img{display:block;max-width:100%}
 
 /* ==================== SOLO-MODUS (OHNE CHAT) ==================== */
 .desk-bar,.kopf,.strom,.composer,.bnav,.pop-menu{display:none!important}
-.viewport{padding:16px;gap:0}
-.phone{height:min(844px, calc(100dvh - 32px))}
-@media (max-width:480px){
-  .viewport{padding:0}
-  .phone{height:100dvh;width:100%;border-radius:0;box-shadow:none}
+.viewport{padding:16px;gap:0;height:100dvh}
+.phone{width:min(450px, calc(100vw - 32px));max-width:100%;height:min(860px, calc(100dvh - 32px))}
+.pl-top{padding:max(12px, env(safe-area-inset-top)) 14px 6px}
+.pl-foot{padding:0 14px max(12px, env(safe-area-inset-bottom))}
+input,textarea{font-size:max(16px, 1rem)}
+.solo-cover[aria-hidden="true"]{display:none!important}
+@media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:960px), (max-height:540px){
+  body{background:var(--stage)}
+  .viewport{padding:0;gap:0;height:100dvh}
+  .phone{height:100dvh;width:100%;max-width:100%;border-radius:0;box-shadow:none}
 }
 .solo-cover{
   position:absolute;inset:0;z-index:40;background:var(--stage);
@@ -606,8 +611,20 @@ img{display:block;max-width:100%}
 }
 .solo-toast.show{opacity:1;transform:translate(-50%, 0)}
 @media (max-height:700px){
-  .solo-art{width:min(232px, 100%);margin-bottom:12px;border-radius:18px}
-  .solo-title{font-size:24px}
+  .solo-art{width:min(220px, 68vw);margin-bottom:10px;border-radius:18px}
+  .solo-title{font-size:23px}
+  .solo-desc{margin-top:8px;font-size:14.5px}
+  .solo-meta{margin-top:10px}
+}
+@media (max-height:520px){
+  .solo-cover{padding:max(8px, env(safe-area-inset-top)) 16px max(10px, env(safe-area-inset-bottom))}
+  .solo-mid{padding:6px 4px}
+  .solo-art{width:min(168px, 34vw);margin-bottom:8px;border-radius:14px}
+  .solo-badge{margin-bottom:6px;padding:4px 10px;font-size:11px}
+  .solo-title{font-size:20px}
+  .solo-desc{margin-top:4px;font-size:13.5px;max-width:460px}
+  .solo-meta{margin-top:6px}
+  .solo-btn{min-height:44px}
 }
 
 </style>
