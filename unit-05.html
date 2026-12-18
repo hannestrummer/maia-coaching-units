@@ -386,7 +386,7 @@ img{display:block;max-width:100%}
 .pl-time{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft);letter-spacing:.02em}
 .pl-nav{display:flex;align-items:center;gap:2px}
 
-/* Compact desktop laptop framing so "Interaktives Coaching starten" fits cleanly above the fold on 1280x800 */
+/* Compact desktop laptop framing so "Coaching starten" fits cleanly above the fold on 1280x800 */
 @media (min-width:481px) and (max-height:830px){
   .viewport{gap:6px;padding:8px}
   .phone{height:calc(100dvh - 52px);border-radius:30px}
@@ -408,7 +408,21 @@ img{display:block;max-width:100%}
 }
 
 
-/* ==================== WAVE-1 BESPOKE COACHING COMPONENTS ==================== */
+/* ==================== WAVE-1 HIGH-CONTRAST CI & BESPOKE COMPONENTS ==================== */
+:root{
+  --soft:#353e42;
+  --line:#cbd4d8;
+  --maia-action:#b82a58;
+  --maia-text:#a8204d;
+  --salma-text:#066342;
+  --green-text:#066342;
+}
+:root[data-thema=dunkel]{
+  --soft:#c4cdd2;
+  --line:#454c52;
+  --maia-action:#d9467a;
+}
+.pl-sub{background:rgb(18 21 24 / 0.94)}
 .btn-primary[hidden],.skip-link[hidden],.pill-row[hidden],.w1-chips[hidden],.w1-card[hidden],.w1-row[hidden],.w1-ai[hidden],.w1-custom[hidden],.w1-audio[hidden],.w1-ba[hidden],.w1-pill[hidden],.mc-links[hidden]{display:none!important}
 .skip-link{border-radius:999px;min-height:32px;display:inline-flex;align-items:center}
 .sm-pill.glow{box-shadow:0 0 0 4px var(--maia-tint-strong), var(--shadow-action)}
@@ -444,11 +458,11 @@ img{display:block;max-width:100%}
 /* Tactile overlay card & controls */
 .w1-ui{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:min(410px, 100%)}
 .w1-card{
-  width:100%;background:rgb(255 255 255 / 0.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1px solid var(--line);border-radius:18px;padding:10px 13px;box-shadow:var(--shadow-card);
+  width:100%;background:rgb(255 255 255 / 0.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1.5px solid var(--line);border-radius:18px;padding:10px 13px;box-shadow:var(--shadow-card);
   display:flex;flex-direction:column;gap:7px;
 }
-:root[data-thema=dunkel] .w1-card{background:rgb(31 34 36 / 0.93)}
+:root[data-thema=dunkel] .w1-card{background:rgb(31 34 36 / 0.96)}
 .w1-card-k{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--maia-text)}
 .w1-card-k.mint{color:var(--green-text)}
 :root[data-thema=dunkel] .w1-card-k{color:var(--maia-hi)}
@@ -473,7 +487,8 @@ img{display:block;max-width:100%}
 :root[data-thema=dunkel] .w1-chip{background:rgb(31 34 36 / 0.92)}
 .w1-chip:hover{border-color:var(--maia-tint-strong);color:var(--maia-text)}
 .w1-chip.on{background:var(--maia-action);border-color:var(--maia-action);color:#fff;box-shadow:var(--shadow-action)}
-.w1-chip.mint.on{background:var(--salma);border-color:var(--salma);color:#fff}
+.w1-chip.mint.on{background:#08724d;border-color:#08724d;color:#fff;box-shadow:0 4px 12px rgb(8 114 77 / 0.28)}
+:root[data-thema=dunkel] .w1-chip.mint.on{background:#0f8c60;border-color:#0f8c60;color:#fff}
 .w1-chip.add{border-style:dashed;color:var(--soft)}
 .w1-chip .w1-x{font-size:14px;line-height:1;opacity:.88;margin-left:2px}
 
@@ -577,6 +592,15 @@ img{display:block;max-width:100%}
 .w1-pill.mint .w1-dot{background:var(--salma)}
 
 .w1-btn{height:44px;max-width:254px;font-size:14.2px}
+.w1-act-row{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.w1-act-row .w1-btn{flex:1;max-width:236px}
+.w1-back-pill{
+  height:42px;padding:0 13px;border-radius:999px;font-size:12.4px;font-weight:700;
+  color:var(--soft);background:var(--surface);border:1.5px solid var(--line);
+  display:inline-flex;align-items:center;gap:4px;flex-shrink:0;
+  transition:transform .16s var(--ease), border-color .16s;
+}
+.w1-back-pill:active{transform:scale(.97)}
 .w1-two{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
 .w1-col{padding:8px 10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-align:left}
 .w1-col.mint{border-color:var(--tint-strong);background:var(--tint)}
@@ -609,7 +633,7 @@ img{display:block;max-width:100%}
 }
 .pl-stage.stage-flow:not(.has-visual):not(.has-canvas) .pl-rig{display:none}
 .pl-stage.stage-flow.has-canvas:not(.has-visual) .pl-rig{
-  display:block;min-height:clamp(106px, 24dvh, 178px);pointer-events:none;
+  display:block;flex:1 1 56px;min-height:44px;pointer-events:none;
 }
 .pl-stage.stage-flow .story-frame{margin-top:2px!important}
 .pl-stage.stage-flow .figs{margin-top:0!important;height:clamp(80px, 15dvh, 120px)!important}
@@ -631,15 +655,27 @@ img{display:block;max-width:100%}
   .sc-title{font-size:clamp(19px, 5.2vw, 21.5px)}
   .sc-lead{font-size:12.8px;margin-top:4px}
   .w1-btn{height:41px;font-size:13.6px}
+  .w1-back-pill{height:41px}
 }
 @media (max-height:680px){
   .pl-top{gap:6px;padding:max(8px, env(safe-area-inset-top)) 12px 4px}
   .pl-foot{gap:6px;padding:0 12px max(8px, env(safe-area-inset-bottom))}
+  .pl-stage.stage-flow{gap:5px;padding:2px 12px 6px}
+  .pl-stage.stage-flow .figs{height:clamp(58px, 10dvh, 80px)!important}
   .story-frame{width:min(224px, 68vw)}
-  .story-frame.compact{width:min(216px, 64vw)}
-  .story-frame.mini{width:min(176px, 54vw)}
+  .story-frame.compact{width:min(212px, 62vw)}
+  .story-frame.mini{width:min(172px, 52vw)}
   .story-badge{font-size:10px;padding:3px 9px}
-  .pl-stage.stage-flow.has-canvas:not(.has-visual) .pl-rig{min-height:clamp(84px, 20dvh, 134px)}
+  .pl-stage.stage-flow.has-canvas:not(.has-visual) .pl-rig{min-height:36px}
+  .w1-ui{gap:6px}
+  .w1-card{padding:7px 10px;gap:4px}
+  .w1-chips{gap:5px}
+  .w1-chip{min-height:30px;padding:4px 9px;font-size:11.5px}
+  .w1-quote-chip{padding:6px 10px;font-size:12.2px}
+  .w1-ai{padding:6px 10px;font-size:11.6px;line-height:1.32}
+  .w1-custom{height:36px}
+  .w1-btn{height:39px;font-size:13.4px}
+  .w1-back-pill{height:39px;padding:0 11px;font-size:12px}
 }
 @media (max-height:500px){
   .pl-stage.stage-flow .story-frame{width:min(164px, 38vw)}
@@ -658,6 +694,18 @@ img{display:block;max-width:100%}
 
 
 /* ==================== SOLO-MODUS (OHNE CHAT) ==================== */
+:root{
+  --soft:#353e42;
+  --line:#cbd4d8;
+  --maia-action:#b82a58;
+  --maia-text:#a8204d;
+  --salma-text:#066342;
+}
+:root[data-thema=dunkel]{
+  --soft:#c4cdd2;
+  --line:#454c52;
+  --maia-action:#d9467a;
+}
 .desk-bar,.kopf,.strom,.composer,.bnav,.pop-menu{display:none!important}
 .viewport{padding:16px;gap:0;height:100dvh}
 .phone{width:min(450px, calc(100vw - 32px));max-width:100%;height:min(860px, calc(100dvh - 32px))}
@@ -1118,6 +1166,7 @@ const COPY = {
     s2Kicker: 'Start · Dein Gedanke', s2Title: 'Welcher Satz drückt?',
     s2Lead: 'Wähle einen Satz oder schreib deinen eigenen – und schätz die Belastung.',
     s2Presets: ['Das schaffe ich nie.', 'Ich habe zwei linke Hände.', 'Das ist viel zu schwer.'],
+    s2Add: '+ Eigener Satz',
     s2CustomPh: 'Oder eigener Satz (max. 9 Wörter) ...',
     s2ScaleK: 'Wie sehr belastet dich dieser Satz gerade?',
     s2Min: '1 · Stört kaum', s2Max: '10 · Sehr schwer',
@@ -1148,12 +1197,16 @@ const COPY = {
       'Ich darf schwer aussehende Dinge in Ruhe zerlegen.',
     ],
     s5TurnPh: 'Oder eigene Umkehrung ...',
-    s5ProofK: '1 echtes Beispiel aus deinem Leben, wo das schon gestimmt hat:',
+    s5AddTurn: '+ Eigene Umkehrung',
+    s5ToProof: 'Weiter zum Lebens-Beweis',
+    s5Back: '← Zurück',
+    s5ProofK: '1 echtes Beispiel aus deinem Leben:',
     s5Proofs: [
-      'Etwas, das anfangs fremd war und heute klappt',
-      'Ein ruhiger Griff beim letzten Üben',
-      'Etwas, das ich mir selbst beigebracht habe',
+      'Anfangs fremd, heute leicht',
+      'Ein ruhiger Griff letztens',
+      'Selbst beigebracht',
     ],
+    s5AddProof: '+ Eigenes',
     s5ProofPh: 'Oder dein eigenes echtes Beispiel ...',
     s5AiLabel: 'Maia spiegelt deinen Beweis',
     s5AiFallback: (turn, proof) => `Stark – „${turn}“ ist kein leerer Spruch, weil „${proof}“ dir schon bewiesen hat, dass deine Hände genau so lernen.`,
@@ -1230,6 +1283,7 @@ const COPY = {
     s2Kicker: 'Start · Your thought', s2Title: 'Which line weighs on you?',
     s2Lead: 'Pick a thought or write your own – and slide how heavy it feels right now.',
     s2Presets: ['I will never get this.', 'My hands are too clumsy.', 'This is way too hard.'],
+    s2Add: '+ Own thought',
     s2CustomPh: 'Or type your own thought (max 9 words) ...',
     s2ScaleK: 'How heavy does this thought feel right now?',
     s2Min: '1 · Barely bothers', s2Max: '10 · Very heavy',
@@ -1260,12 +1314,16 @@ const COPY = {
       'I can break tricky moves into calm pieces.',
     ],
     s5TurnPh: 'Or write your own turnaround ...',
-    s5ProofK: '1 real example from your life where this was already true:',
+    s5AddTurn: '+ Own turnaround',
+    s5ToProof: 'Continue to real-life proof',
+    s5Back: '← Back',
+    s5ProofK: '1 real example from your life:',
     s5Proofs: [
-      'Something that felt awkward at first and works now',
-      'One calm move during my last practice',
-      'A skill I taught myself from scratch',
+      'Strange at first, easy now',
+      'One calm move recently',
+      'Taught myself before',
     ],
+    s5AddProof: '+ Own',
     s5ProofPh: 'Or your own real-life proof ...',
     s5AiLabel: 'Maia mirrors your proof',
     s5AiFallback: (turn, proof) => `Strong – “${turn}” is backed by real life, because “${proof}” already proved how steadily your hands learn.`,
@@ -2177,6 +2235,7 @@ let u05AfterTouched = false;
 let u05Q1 = -1; // 0=yes, 1=no
 let u05Q2 = -1; // 0=100%, 1=not really
 let u05S3Sub = 'q3'; // 'q3' | 'q4'
+let u05S4Sub = 0; // 0=Turnaround, 1=Real-life proof + aiSlot
 let u05BodyTags = new Set();
 let u05TurnIdx = 0;
 let u05TurnCustom = '';
@@ -2263,25 +2322,35 @@ function unitLoadScene(idx, preserveState) {
     const ui = el('div', 'w1-ui');
     const card = el('div', 'w1-card');
     const chips = el('div', 'w1-chips');
-    const renderPresets = () => {
-      chips.replaceChildren();
-      T().s2Presets.forEach((lbl, i) => {
-        const b = el('button', 'w1-chip' + (u05ThoughtIdx === i ? ' on' : ''), lbl); b.type = 'button';
-        b.onclick = () => { u05ThoughtIdx = i; u05ThoughtCustom = ''; cIn.value = ''; SFX.pluck(i); renderPresets(); };
-        chips.append(b);
-      });
-    };
-    const cForm = el('form', 'w1-custom');
+    const cForm = el('form', 'w1-custom'); cForm.hidden = true;
     const cIn = el('input'); cIn.type = 'text'; cIn.maxLength = 56; cIn.placeholder = c.s2CustomPh;
     if (u05ThoughtCustom) cIn.value = u05ThoughtCustom;
     const cAdd = el('button', ''); cAdd.type = 'submit'; cAdd.disabled = !cIn.value.trim(); cAdd.setAttribute('aria-label', 'OK');
     cAdd.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
     cIn.oninput = () => { cAdd.disabled = !cIn.value.trim(); };
+    const renderPresets = () => {
+      const cur = T();
+      chips.replaceChildren();
+      cur.s2Presets.forEach((lbl, i) => {
+        const b = el('button', 'w1-chip' + (u05ThoughtIdx === i ? ' on' : ''), lbl); b.type = 'button';
+        b.onclick = () => { u05ThoughtIdx = i; u05ThoughtCustom = ''; cIn.value = ''; cForm.hidden = true; SFX.pluck(i); renderPresets(); };
+        chips.append(b);
+      });
+      if (u05ThoughtCustom) {
+        const b = el('button', 'w1-chip' + (u05ThoughtIdx === -1 ? ' on' : ''), u05ThoughtCustom); b.type = 'button';
+        b.onclick = () => { u05ThoughtIdx = -1; renderPresets(); };
+        chips.append(b);
+      } else {
+        const add = el('button', 'w1-chip add', cur.s2Add); add.type = 'button'; add.id = 'u05AddThought';
+        add.onclick = () => { cForm.hidden = !cForm.hidden; if (!cForm.hidden) cIn.focus(); };
+        chips.append(add);
+      }
+    };
     cForm.onsubmit = (e) => {
       e.preventDefault();
       const raw = cIn.value.trim().slice(0, 56);
       if (!raw) return;
-      u05ThoughtCustom = raw; u05ThoughtIdx = -1; SFX.pluck(2); renderPresets();
+      u05ThoughtCustom = raw; u05ThoughtIdx = -1; cForm.hidden = true; SFX.pluck(2); renderPresets();
     };
     cForm.append(cIn, cAdd);
     renderPresets();
@@ -2442,88 +2511,137 @@ function unitLoadScene(idx, preserveState) {
     return;
   }
 
-  /* SZENE 4: Umkehrung + ECHTES Lebens-Gegenbeispiel + aiSlot Pilot #1 */
+  /* SZENE 4: Umkehrung -> ECHTES Lebens-Gegenbeispiel + aiSlot (Zero-Scroll 2-Schritt-Dialog!) */
   if (idx === 4) {
     $('floorDisc').style.opacity = '0';
+    if (!preserveState) u05S4Sub = 0;
     setHead(c.s5Kicker, c.s5Title, c.s5Lead);
     setSub('');
     const ui = el('div', 'w1-ui');
-    const card = el('div', 'w1-card');
-
-    const tRow = el('div', 'w1-chips');
-    const tForm = el('form', 'w1-custom');
-    const tIn = el('input'); tIn.type = 'text'; tIn.maxLength = 54; tIn.placeholder = c.s5TurnPh;
-    if (u05TurnCustom) tIn.value = u05TurnCustom;
-    const tAdd = el('button', ''); tAdd.type = 'submit'; tAdd.disabled = !tIn.value.trim(); tAdd.setAttribute('aria-label', 'OK');
-    tAdd.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
-    tIn.oninput = () => { tAdd.disabled = !tIn.value.trim(); };
-    tForm.append(tIn, tAdd);
-
-    const pRow = el('div', 'w1-chips');
-    const pForm = el('form', 'w1-custom');
-    const pIn = el('input'); pIn.type = 'text'; pIn.maxLength = 54; pIn.placeholder = c.s5ProofPh;
-    if (u05ProofCustom) pIn.value = u05ProofCustom;
-    const pAdd = el('button', '', '+'); pAdd.type = 'submit'; pAdd.disabled = !pIn.value.trim();
-    pIn.oninput = () => { pAdd.disabled = !pIn.value.trim(); };
-    pForm.append(pIn, pAdd);
-
-    const aiBox = el('div', 'w1-ai'); aiBox.hidden = !u05AiReply;
-    const aiHead = el('div', 'w1-ai-head'); aiHead.append(el('span', 'w1-ai-dot'), el('span', '', c.s5AiLabel));
-    const aiTxt = el('div', '', u05AiReply);
-    aiBox.append(aiHead, aiTxt);
-
-    const runProofAi = async (proofText, playVoice = true) => {
-      const cur = T();
-      const turn = getTurnaround();
-      const res = await callAiSlot({
-        slot: 'u05_turnaround_proof',
-        input: proofText,
-        extra: { thought: getThought(), turnaround: turn, before: u05Before },
-        fallback: cur.s5AiFallback(turn, proofText),
-      });
-      if (!res || res.stale) return;
-      u05AiReply = res.reply;
-      aiTxt.textContent = res.reply;
-      aiBox.hidden = false;
-      if (playVoice) { AUDIO.unlock(); AUDIO.playNow('s05_proof_' + lang); }
-    };
-
-    const renderTurns = () => {
-      tRow.replaceChildren();
-      T().s5Turns.forEach((lbl, i) => {
-        const b = el('button', 'w1-chip mint' + (u05TurnIdx === i ? ' on' : ''), lbl); b.type = 'button';
-        b.onclick = () => { u05TurnIdx = i; u05TurnCustom = ''; tIn.value = ''; SFX.pluck(i); renderTurns(); };
-        tRow.append(b);
-      });
-    };
-    const renderProofs = () => {
-      pRow.replaceChildren();
-      T().s5Proofs.forEach((lbl, i) => {
-        const b = el('button', 'w1-chip' + (u05ProofIdx === i ? ' on' : ''), lbl); b.type = 'button';
-        b.onclick = () => { u05ProofIdx = i; u05ProofCustom = ''; pIn.value = ''; SFX.swoosh(2); renderProofs(); runProofAi(lbl); };
-        pRow.append(b);
-      });
-    };
-    tForm.onsubmit = (e) => {
-      e.preventDefault();
-      const raw = tIn.value.trim().slice(0, 54);
-      if (!raw) return;
-      u05TurnCustom = raw; u05TurnIdx = -1; SFX.pluck(2); renderTurns();
-    };
-    pForm.onsubmit = (e) => {
-      e.preventDefault();
-      const raw = pIn.value.trim().slice(0, 54);
-      if (!raw) return;
-      u05ProofCustom = raw; u05ProofIdx = -1; SFX.swoosh(2); renderProofs(); runProofAi(raw);
-    };
-    renderTurns(); renderProofs();
-    card.append(tRow, tForm, el('div', 'w1-card-k', c.s5ProofK), pRow, pForm, aiBox);
-
-    const nextBtn = el('button', 'btn-primary w1-btn', c.s5Next);
-    nextBtn.type = 'button'; nextBtn.id = 'u05S4Next';
-    nextBtn.onclick = () => loadScene(5);
-    ui.append(card, nextBtn);
     $('scOverlay').append(ui);
+
+    const renderS4 = () => {
+      const cur = T();
+      ui.replaceChildren();
+      const card = el('div', 'w1-card');
+
+      /* Schritt A: Umkehrung waehlen (1 Screen, 0 Scroll!) */
+      if (u05S4Sub === 0) {
+        const tRow = el('div', 'w1-chips');
+        const tForm = el('form', 'w1-custom'); tForm.hidden = true;
+        const tIn = el('input'); tIn.type = 'text'; tIn.maxLength = 54; tIn.placeholder = cur.s5TurnPh;
+        if (u05TurnCustom) tIn.value = u05TurnCustom;
+        const tAdd = el('button', ''); tAdd.type = 'submit'; tAdd.disabled = !tIn.value.trim(); tAdd.setAttribute('aria-label', 'OK');
+        tAdd.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+        tIn.oninput = () => { tAdd.disabled = !tIn.value.trim(); };
+        tForm.append(tIn, tAdd);
+
+        const renderTurns = () => {
+          const nowC = T();
+          tRow.replaceChildren();
+          nowC.s5Turns.forEach((lbl, i) => {
+            const b = el('button', 'w1-chip mint' + (u05TurnIdx === i ? ' on' : ''), lbl); b.type = 'button';
+            b.onclick = () => { u05TurnIdx = i; u05TurnCustom = ''; tIn.value = ''; tForm.hidden = true; SFX.pluck(i); renderTurns(); };
+            tRow.append(b);
+          });
+          if (u05TurnCustom) {
+            const b = el('button', 'w1-chip mint' + (u05TurnIdx === -1 ? ' on' : ''), u05TurnCustom); b.type = 'button';
+            b.onclick = () => { u05TurnIdx = -1; renderTurns(); };
+            tRow.append(b);
+          } else {
+            const add = el('button', 'w1-chip add', nowC.s5AddTurn); add.type = 'button';
+            add.onclick = () => { tForm.hidden = !tForm.hidden; if (!tForm.hidden) tIn.focus(); };
+            tRow.append(add);
+          }
+        };
+        tForm.onsubmit = (e) => {
+          e.preventDefault();
+          const raw = tIn.value.trim().slice(0, 54);
+          if (!raw) return;
+          u05TurnCustom = raw; u05TurnIdx = -1; tForm.hidden = true; SFX.pluck(2); renderTurns();
+        };
+        renderTurns();
+        card.append(tRow, tForm);
+        const toProofBtn = el('button', 'btn-primary w1-btn', cur.s5ToProof);
+        toProofBtn.type = 'button'; toProofBtn.id = 'u05ToProofBtn';
+        toProofBtn.onclick = () => { u05S4Sub = 1; SFX.swoosh(2); renderS4(); };
+        ui.append(card, toProofBtn);
+        return;
+      }
+
+      /* Schritt B: 1 echtes Lebens-Gegenbeispiel + aiSlot (1 Screen, 0 Scroll!) */
+      card.append(el('div', 'w1-quote-chip mint', cur.quoteOpen + getTurnaround() + cur.quoteClose));
+      card.append(el('div', 'w1-card-k', cur.s5ProofK));
+      const pRow = el('div', 'w1-chips');
+      const pForm = el('form', 'w1-custom'); pForm.hidden = true;
+      const pIn = el('input'); pIn.type = 'text'; pIn.maxLength = 54; pIn.placeholder = cur.s5ProofPh;
+      if (u05ProofCustom) pIn.value = u05ProofCustom;
+      const pAdd = el('button', '', '+'); pAdd.type = 'submit'; pAdd.disabled = !pIn.value.trim();
+      pIn.oninput = () => { pAdd.disabled = !pIn.value.trim(); };
+      pForm.append(pIn, pAdd);
+
+      const aiBox = el('div', 'w1-ai'); aiBox.hidden = !u05AiReply;
+      const aiHead = el('div', 'w1-ai-head'); aiHead.append(el('span', 'w1-ai-dot'), el('span', '', cur.s5AiLabel));
+      const aiTxt = el('div', '', u05AiReply);
+      aiBox.append(aiHead, aiTxt);
+
+      const runProofAi = async (proofText, playVoice = true) => {
+        const nowC = T();
+        const turn = getTurnaround();
+        const res = await callAiSlot({
+          slot: 'u05_turnaround_proof',
+          input: proofText,
+          extra: { thought: getThought(), turnaround: turn, before: u05Before },
+          fallback: nowC.s5AiFallback(turn, proofText),
+        });
+        if (!res || res.stale || !pForm.hidden || u05S4Sub !== 1) return;
+        u05AiReply = res.reply;
+        aiTxt.textContent = res.reply;
+        aiBox.hidden = false;
+        if (playVoice) { AUDIO.unlock(); AUDIO.playNow('s05_proof_' + lang); }
+      };
+
+      const renderProofs = () => {
+        const nowC = T();
+        pRow.replaceChildren();
+        nowC.s5Proofs.forEach((lbl, i) => {
+          const b = el('button', 'w1-chip' + (u05ProofIdx === i ? ' on' : ''), lbl); b.type = 'button';
+          b.onclick = () => { u05ProofIdx = i; u05ProofCustom = ''; pIn.value = ''; pForm.hidden = true; SFX.swoosh(2); renderProofs(); runProofAi(lbl); };
+          pRow.append(b);
+        });
+        if (u05ProofCustom) {
+          const b = el('button', 'w1-chip' + (u05ProofIdx === -1 ? ' on' : ''), u05ProofCustom); b.type = 'button';
+          b.onclick = () => { u05ProofIdx = -1; renderProofs(); runProofAi(u05ProofCustom); };
+          pRow.append(b);
+        } else {
+          const add = el('button', 'w1-chip add', nowC.s5AddProof); add.type = 'button'; add.id = 'u05AddProof';
+          add.onclick = () => {
+            pForm.hidden = !pForm.hidden;
+            if (!pForm.hidden) { cancelAiSlot(); aiBox.hidden = true; pIn.focus(); }
+            else if (u05AiReply) { aiBox.hidden = false; }
+          };
+          pRow.append(add);
+        }
+      };
+      pForm.onsubmit = (e) => {
+        e.preventDefault();
+        const raw = pIn.value.trim().slice(0, 54);
+        if (!raw) return;
+        u05ProofCustom = raw; u05ProofIdx = -1; pForm.hidden = true; SFX.swoosh(2); renderProofs(); runProofAi(raw);
+      };
+      renderProofs();
+      card.append(pRow, pForm, aiBox);
+
+      const nextBtn = el('button', 'btn-primary w1-btn', cur.s5Next);
+      nextBtn.type = 'button'; nextBtn.id = 'u05S4Next';
+      nextBtn.onclick = () => loadScene(5);
+      const backL = el('button', 'w1-back-pill', cur.s5Back); backL.type = 'button';
+      backL.onclick = () => { cancelAiSlot(); u05S4Sub = 0; renderS4(); };
+      const actRow = el('div', 'w1-act-row');
+      actRow.append(backL, nextBtn);
+      ui.append(card, actRow);
+    };
+    renderS4();
     if (!preserveState) AUDIO.schedule([{ cid: 's05_turn_' + lang, delay: 0.35 }]);
     return;
   }
@@ -2848,10 +2966,11 @@ function makeFig(key, cls, x, y, scale = 1, roleText = '', roleTone = '') {
   return w;
 }
 
-function makeStoryCard(badgeText = '', cls = '') {
-  if (!IMG.story) return null;
+function makeStoryCard(badgeText = '', cls = '', imgKey = 'story') {
+  const src = IMG[imgKey] || IMG.story;
+  if (!src) return null;
   const fr = el('div', 'story-frame ' + cls);
-  const im = el('img'); im.src = IMG.story; im.alt = '';
+  const im = el('img'); im.src = src; im.alt = '';
   fr.append(im);
   if (badgeText) fr.append(el('span', 'story-badge', badgeText));
   return fr;
