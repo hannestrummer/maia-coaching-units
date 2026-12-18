@@ -420,7 +420,7 @@ img{display:block;max-width:100%}
 :root[data-thema=dunkel]{
   --soft:#c4cdd2;
   --line:#454c52;
-  --maia-action:#d9467a;
+  --maia-action:#c22d60;
 }
 .pl-sub{background:rgb(18 21 24 / 0.94)}
 .btn-primary[hidden],.skip-link[hidden],.pill-row[hidden],.w1-chips[hidden],.w1-card[hidden],.w1-row[hidden],.w1-ai[hidden],.w1-custom[hidden],.w1-audio[hidden],.w1-ba[hidden],.w1-pill[hidden],.mc-links[hidden]{display:none!important}
@@ -568,8 +568,9 @@ img{display:block;max-width:100%}
 .w1-audio-top{display:flex;align-items:center;gap:10px}
 .w1-audio-btn{
   width:44px;height:44px;border-radius:999px;flex-shrink:0;
-  background:var(--salma);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgb(22 198 137 / 0.28);
+  background:#08724d;color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgb(8 114 77 / 0.30);
 }
+:root[data-thema=dunkel] .w1-audio-btn{background:#0b855a}
 .w1-audio-info{flex:1;min-width:0;text-align:left}
 .w1-audio-title{font-size:13.2px;font-weight:800;color:var(--ink);line-height:1.2}
 .w1-audio-sub{font-size:11.4px;font-weight:600;color:var(--soft);margin-top:2px}
@@ -636,10 +637,14 @@ img{display:block;max-width:100%}
   display:block;flex:1 1 56px;min-height:44px;pointer-events:none;
 }
 .pl-stage.stage-flow .story-frame{margin-top:2px!important}
+.pl-stage.stage-flow.has-visual:not(.has-overlay) .pl-rig{flex:1 1 auto;display:grid;place-items:center}
+.pl-stage.stage-flow.has-visual:not(.has-overlay) .story-frame{width:min(312px, 86vw)!important;border-radius:22px}
 .pl-stage.stage-flow .figs{margin-top:0!important;height:clamp(80px, 15dvh, 120px)!important}
+.pl-stage.stage-flow .figs .ripple{width:108px;height:108px}
 .pl-stage.stage-flow .sc-overlay{
   order:3;flex:0 0 auto;width:100%;margin-top:auto;margin-bottom:0;min-height:0;padding:0;
 }
+.pl-stage.stage-flow:not(.has-overlay) .sc-overlay{display:none}
 @media (max-width:640px), (hover:none) and (pointer:coarse) and (max-width:960px), (max-height:540px){
   body{background:var(--ground)}
   .viewport{padding:0;gap:0;height:100dvh}
@@ -712,13 +717,17 @@ img{display:block;max-width:100%}
   --line:#cbd4d8;
   --maia-action:#b82a58;
   --maia-text:#a8204d;
+  --salma-lo:#08724d;
   --salma-text:#066342;
 }
 :root[data-thema=dunkel]{
   --soft:#c4cdd2;
   --line:#454c52;
-  --maia-action:#d9467a;
+  --maia-action:#c22d60;
+  --salma-lo:#087a52;
 }
+:root[data-thema=dunkel] .ux-chip.guide,:root[data-thema=dunkel] .ux-chip:hover{color:#fb8fb3;border-color:#6b3f50}
+:root[data-thema=dunkel] .ux-chip.on{color:#fff}
 .desk-bar,.kopf,.strom,.composer,.bnav,.pop-menu{display:none!important}
 .viewport{padding:16px;gap:0;height:100dvh}
 .phone{width:min(450px, calc(100vw - 32px));max-width:100%;height:min(860px, calc(100dvh - 32px))}
@@ -3426,7 +3435,7 @@ function loadScene(idx, preserveState = false) {
   $('scVisual').replaceChildren();
   $('scOverlay').replaceChildren();
   const stEl = $('plStage');
-  stEl.classList.remove('stage-flow', 'has-visual', 'has-canvas');
+  stEl.classList.remove('stage-flow', 'has-visual', 'has-canvas', 'has-overlay');
   stEl.scrollTop = 0;
 
   const cv = $('fxCanvas');
@@ -3441,6 +3450,7 @@ function loadScene(idx, preserveState = false) {
   if (hasCardUI) {
     stEl.classList.add('stage-flow');
     if ($('scVisual').childElementCount > 0) stEl.classList.add('has-visual');
+    if ($('scOverlay').childElementCount > 0) stEl.classList.add('has-overlay');
     if (typeof cv._draw === 'function') stEl.classList.add('has-canvas');
     cv.style.zIndex = '2';
   }
