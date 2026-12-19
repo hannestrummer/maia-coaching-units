@@ -923,9 +923,7 @@ input,textarea{font-size:max(16px, 1rem)}
           </button>
         </div>
       </div>
-      <div class="prog-bars" id="progBars" aria-hidden="true">
-        <span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span><span></span>
-      </div>
+      <div class="prog-bars" id="progBars" aria-hidden="true"><span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span><span></span></div>
     </header>
 
     <div class="pop-menu" id="popMenu" hidden>
@@ -1157,10 +1155,16 @@ const COPY = {
     short2: 'Wie bei einer Blume wachsen beim Lernen erst still die Wurzeln. Und du kennst echtes Sicherheitsgefühl (8–10) längst aus deinem Alltag.',
     short3: 'Frag dich vor und nach dem Üben: Wo stehe ich von 1 bis 10? Bei 1–3 nagle ich nichts fest – du schaust nur auf den allerkleinsten Schritt +1.',
     laterReply: 'Alles klar – ich habe dir „Deine eigene Expertise“ für unterwegs gemerkt. Dann startest du hier direkt weiter.',
-    afterOpenPicked: (s) => `Schön gemacht. Bei „${s.thema}“ startest du heute bei ${s.skala_vorher} von 10 – mit Blick auf ${s.naechste_stufe} von 10. Woran merkst du gleich beim nächsten Föhnen diesen kleinen Schritt?`,
+    afterOpenPicked: (s) => s.skala_vorher >= 10
+      ? `Schön gemacht. Bei „${s.thema}“ fühlst du dich heute schon bei 10 von 10 – starkes Fundament! Welchen kleinen Feinschliff genießt du gleich beim Üben?`
+      : `Schön gemacht. Bei „${s.thema}“ startest du heute bei ${s.skala_vorher} von 10 – mit Blick auf ${s.naechste_stufe} von 10. Woran merkst du gleich beim Üben diesen kleinen Schritt?`,
     afterOpenDefault: 'Schön gemacht. Wobei möchtest du heute vor und nach dem Üben kurz die 1–10-Frage ausprobieren?',
     afterOpenShort: 'Wobei möchtest du heute vor und nach dem Üben kurz die 1–10-Frage ausprobieren?',
-    reflChipsPicked: [
+    reflChipsPicked: (s) => (s && s.skala_vorher >= 10) ? [
+      ['Ich vergleiche mein Foto vorher & nachher', 'Perfekt – genau dieser ehrliche Vergleich hält deinen Blick scharf.'],
+      ['Ich genieße einen ruhigen, freien Rhythmus', 'Wunderbar – genau darin zeigt sich ein echtes 10/10-Fundament.'],
+      ['Ich spüre bewusst auf ein feines Detail', 'Stark – gerade im Feinschliff macht das Handwerk am meisten Freude.'],
+    ] : [
       ['Ich vergleiche mein Foto vorher & nachher', 'Perfekt – genau dieser ehrliche Vergleich zeigt dir schwarz auf weiß, was wächst.'],
       ['Ich achte nur auf meinen +1-Schritt', 'Richtig klug – so bleibt dein Üben leicht und sofort machbar.'],
       ['Ich bleibe freundlich mit meiner Startzahl', 'Stark – eine ehrliche Startzahl ist dein Sprungbrett, niemals ein Urteil.'],
@@ -1192,10 +1196,11 @@ const COPY = {
     s2Lead: 'Lange bevor oben ein Spross auftaucht, wächst unten schon enorm viel.',
     s2Badge: 'Stilles Wachstum unter der Erde',
     s2LabelRoots: 'Im Stillen', s2LabelSprout: 'Erster Spross',
+    s2SproutCue: ['spross', 0, 10.4],
     /* Szene 2: Positiver Kompetenz-Beweis */
     s3Kicker: 'Dein 8–10-Beweis', s3Title: 'Worin bist du sicher?',
     s3Lead: 'Bevor du aufs Üben schaust: Wobei spürst du im Alltag längst Ruhe?',
-    s3Presets: ['Kochen', 'Autofahren', 'Ein Hobby', 'Menschen zuhören'],
+    s3Presets: ['Kochen', 'Autofahren', 'Fahrradfahren', 'Menschen zuhören'],
     s3Add: '+ Eigenes', s3Ph: 'Worin bist du schon sicher?',
     s3DoneKicker: 'Genau dieses Gefühl', s3DoneTitle: 'Du kennst es schon.',
     s3DoneLead: (w) => `Bei „${w}“ spürst du Sicherheit von innen – genau diesen Blick nimmst du mit.`,
@@ -1214,8 +1219,9 @@ const COPY = {
     s5LowMoodQ: 'Kurz ehrlich zu dir:',
     s5LowMoods: [
       ['Bin gerade streng mit mir', 'Verständlich – oft ist man härter zu sich als zu jeder anderen Person. Deine Basis trägt schon mehr, als du denkst.'],
-      ['Starte hier ganz frisch', 'Perfekt – frisch anfangen heißt null alte Gewohnheiten. Jeder erste Griff zählt sofort.'],
+      ['Starte hier ganz frisch', 'Wunderbar – frisch anfangen heißt null alte Gewohnheiten. Jeder erste ruhige Griff zählt sofort.'],
     ],
+    s5LowMoreZero: (v) => `Warum ${v} schon mehr ist als 0: Du bist da und schaust ehrlich hin.`,
     s5LowWhyLabel: (v) => `Dein kleinster Schritt (${v} → ${Math.min(10, v + 1)}):`,
     s5LowChips: ['1 Strähne in Ruhe', 'Langsamer starten', 'Locker trocken testen'],
     s5MidKicker: 'Wurzeln tragen schon', s5MidTitle: 'Dein Schritt +1.',
@@ -1223,24 +1229,30 @@ const COPY = {
     s5MidChips: ['Gleichmäßiger Zug', 'Kurz Abstand nehmen', 'Schultern weich lassen'],
     s5HighKicker: 'Starkes Fundament', s5HighTitle: 'Feinschliff spüren.',
     s5HighLead: (v) => `Starkes Gefühl bei ${v} / 10. Welches feine Detail willst du heute spüren?`,
+    s5HighCardHdr: (topic, v, nv) => v >= 10 ? `${topic} · 10 / 10 · Feinschliff` : `${topic} · ${v} → ${nv} / 10`,
     s5HighChips: ['Weichere Übergänge', 'Ruhigen Rhythmus halten', 'Ganze Form im Blick'],
+    s5SkipKicker: 'Ohne Zahl, direkt in den Schritt', s5SkipTitle: 'Dein nächster Schritt.',
+    s5SkipLead: (topic) => `Auch ohne Zahl auf der Skala: Welcher kleine Schritt tut dir bei „${topic}“ heute gut?`,
+    s5SkipChips: ['1 Strähne in Ruhe', 'Langsamer starten', 'Schultern weich lassen'],
     s5CustomPh: 'Dein eigener kleiner Schritt ...',
     s5AddStep: '+ Eigener',
-    s5ToStep: (v, nv) => `Weiter zu ${v} → ${nv}`,
+    s5ToStep: (v, nv) => `Jetzt +1-Schritt wählen (${v} → ${nv})`,
     s5Back: '← Zurück',
     s5AiLabel: 'Maia spiegelt dir',
-    s5AiFallbackLow: (topic, v, nv, step) => `Stark – bei „${topic}“ geht es heute nicht um eine perfekte 10, sondern nur um ${v} → ${nv}: „${step}“ ist sofort machbar.`,
+    s5AiFallbackLow: (topic, v, nv, step) => `Genau richtig – bei „${topic}“ geht es heute nicht um eine perfekte 10, sondern nur um ${v} → ${nv}: „${step}“ ist sofort machbar.`,
     s5AiFallbackMid: (topic, v, nv, step) => `Genau der richtige Hebel für „${topic}“: Mit „${step}“ spürst du den Sprung von ${v} auf ${nv} schon im ersten Versuch.`,
     s5AiFallbackHigh: (topic, v, step) => `Schöner Feinschliff auf deinem starken ${v}/10-Fundament bei „${topic}“ – genieß genau „${step}“.`,
+    s5AiFallbackSkip: (topic, step) => `Genau richtig – auch ganz ohne Zahl ist „${step}“ bei „${topic}“ ein sofort machbarer nächster Schritt.`,
     s5Next: 'Schritt mitnehmen',
     /* Szene 5: Finale */
     s6Kicker: 'Vorher · Nächster Schritt · Foto', s6Title: 'Dein eigener Blick.',
     s6Lead: 'Föhne eine Partie, mach dein Foto und schätz dich selbst zuerst ein.',
     s6Before: 'Start heute', s6After: 'Nächster Schritt',
     s6BeforeEmpty: '– / 10', s6BeforeEmptySub: 'Ehrlicher Start',
+    s6TopVal: 'Feinschliff',
     s6AfterDefault: 'Schritt +1', s6PhotoHint: 'Tipp: Nach dem Föhnen Foto machen & selbst vergleichen',
     s6Btn: 'Fertig',
-    soloFmt: (topic, v, nv) => `${topic}: ${v} → ${nv} / 10`,
+    soloFmt: (topic, v, nv) => v >= 10 ? `${topic}: 10 / 10 · Feinschliff` : `${topic}: ${v} → ${nv} / 10`,
   },
   en: {
     langCode: 'EN', nextLangLabel: 'DE', nextLangFull: 'Deutsch (DE)',
@@ -1272,10 +1284,16 @@ const COPY = {
     short2: 'Just like a flower, real skill grows quietly in the roots first. And you already know what an 8–10 sense of steadiness feels like from everyday life.',
     short3: 'Ask before and after practice: where am I from 1 to 10? If it is 1–3, never lock it down – look only at the next tiny +1 step.',
     laterReply: 'Got it – I saved “Become your own expert” for later. Continue whenever you are ready.',
-    afterOpenPicked: (s) => `Nicely done. For “${s.thema}” you start at ${s.skala_vorher} of 10 today – aiming gently for ${s.naechste_stufe} of 10. How will you spot that small step in your next blowdry?`,
+    afterOpenPicked: (s) => s.skala_vorher >= 10
+      ? `Nicely done. For “${s.thema}” you already feel at 10 of 10 today – solid ground! Which subtle detail do you want to savor in your next practice?`
+      : `Nicely done. For “${s.thema}” you start at ${s.skala_vorher} of 10 today – aiming gently for ${s.naechste_stufe} of 10. How will you spot that small step in your next practice?`,
     afterOpenDefault: 'Nicely done. Where would you like to try the 1-to-10 check-in before and after practice today?',
     afterOpenShort: 'Where would you like to try the 1-to-10 check-in before and after practice today?',
-    reflChipsPicked: [
+    reflChipsPicked: (s) => (s && s.skala_vorher >= 10) ? [
+      ['Compare my own photo before & after', 'Perfect – that honest comparison keeps your eye sharp.'],
+      ['Savor a calm, unhurried rhythm', 'Lovely – that is where a true 10/10 foundation shines.'],
+      ['Tune into one subtle detail', 'Strong – fine details are where craft feels most rewarding.'],
+    ] : [
       ['Compare my own photo before & after', 'Perfect – that honest comparison shows real growth right before your eyes.'],
       ['Focus only on my tiny +1 step', 'Smart move – that keeps practice light and immediately doable.'],
       ['Stay kind with my starting number', 'Strong – an honest starting spot is a launchpad, never a verdict.'],
@@ -1307,19 +1325,20 @@ const COPY = {
     s2Lead: 'Long before a single sprout appears, deep roots are already growing.',
     s2Badge: 'Quiet growth beneath the soil',
     s2LabelRoots: 'Growing quietly', s2LabelSprout: 'First sprout',
+    s2SproutCue: ['sprout', 0, 10.2],
     /* Scene 2 */
     s3Kicker: 'Your 8–10 proof', s3Title: 'Where do you feel steady?',
     s3Lead: 'Before rating practice: what in everyday life already feels easy for you?',
-    s3Presets: ['Cooking', 'Driving', 'A hobby', 'Listening well'],
-    s3Add: '+ Own', s3Ph: 'What do you already feel steady at?',
+    s3Presets: ['Cooking', 'Driving', 'Cycling', 'Listening well'],
+    s3Add: '+ My own', s3Ph: 'What do you already feel steady at?',
     s3DoneKicker: 'That exact feeling', s3DoneTitle: 'You already know it.',
     s3DoneLead: (w) => `With “${w}”, you feel steadiness from inside – carry that exact eye into practice.`,
     s3Next: 'On to the scale', s3Skip: 'Continue',
     /* Scene 3 */
     s4Kicker: 'Your 1–10 scale', s4Title: 'Where am I today?',
     s4Lead: 'Pick a practice focus and slide honestly to your starting spot.',
-    s4Topics: ['Blowdrying', 'Cutting hair', 'Calm practice'],
-    s4AddTopic: '+ Own focus', s4CustomPh: 'Your own focus ...',
+    s4Topics: ['Blowdrying', 'Cutting hair', 'Practicing without rush'],
+    s4AddTopic: '+ My own', s4CustomPh: 'Your own focus ...',
     s4Min: '1 · Fresh start', s4Max: '10 · Better than I imagined',
     s4Zones: ['Just starting', 'Growing steadily', 'Steady & sure'],
     s4Confirm: 'Continue from here', s4Skip: 'Skip',
@@ -1329,8 +1348,9 @@ const COPY = {
     s5LowMoodQ: 'Quick honest check:',
     s5LowMoods: [
       ['Being hard on myself', 'So common – people often judge themselves harsher than anyone else. Your roots already hold more than you think.'],
-      ['Starting completely fresh', 'Great – starting fresh means zero rigid habits. Every calm move counts right away.'],
+      ['Starting completely fresh', 'Wonderful – starting fresh means zero rigid habits. Every calm move counts right away.'],
     ],
+    s5LowMoreZero: (v) => `Why ${v} is already more than 0: you showed up and looked honestly.`,
     s5LowWhyLabel: (v) => `Your tiny +1 step (${v} → ${Math.min(10, v + 1)}):`,
     s5LowChips: ['1 calm section', 'Start slower', 'Dry-run with ease'],
     s5MidKicker: 'Roots are holding', s5MidTitle: 'Your +1 step.',
@@ -1338,24 +1358,30 @@ const COPY = {
     s5MidChips: ['Smoother tension', 'Soften my gaze', 'Drop my shoulders'],
     s5HighKicker: 'Strong foundation', s5HighTitle: 'Enjoy the fine detail.',
     s5HighLead: (v) => `Steady ground at ${v} / 10. Which subtle detail do you want to feel next?`,
-    s5HighChips: ['Softer transitions', 'Calm steady rhythm', 'Watch whole shape'],
+    s5HighCardHdr: (topic, v, nv) => v >= 10 ? `${topic} · 10 / 10 · Fine-tuning` : `${topic} · ${v} → ${nv} / 10`,
+    s5HighChips: ['Softer transitions', 'Calm steady rhythm', 'See the whole shape'],
+    s5SkipKicker: 'No number needed', s5SkipTitle: 'Your next tiny step.',
+    s5SkipLead: (topic) => `Even without a number: which small step feels good for “${topic}” today?`,
+    s5SkipChips: ['1 calm section', 'Start slower', 'Drop my shoulders'],
     s5CustomPh: 'Your own tiny next step ...',
-    s5AddStep: '+ Own',
-    s5ToStep: (v, nv) => `Continue to ${v} → ${nv}`,
+    s5AddStep: '+ My own',
+    s5ToStep: (v, nv) => `Pick your +1 step (${v} → ${nv})`,
     s5Back: '← Back',
     s5AiLabel: 'Maia reflects back',
-    s5AiFallbackLow: (topic, v, nv, step) => `Strong – for “${topic}”, today is never about a perfect 10, only ${v} → ${nv}: “${step}” is immediately doable.`,
+    s5AiFallbackLow: (topic, v, nv, step) => `Spot on – for “${topic}”, today is never about a perfect 10, only ${v} → ${nv}: “${step}” is immediately doable.`,
     s5AiFallbackMid: (topic, v, nv, step) => `Spot-on lever for “${topic}”: trying “${step}” lets you feel the shift from ${v} to ${nv} right away.`,
     s5AiFallbackHigh: (topic, v, step) => `Lovely refinement on your solid ${v}/10 base in “${topic}” – savor “${step}” next.`,
+    s5AiFallbackSkip: (topic, step) => `Spot on – even without a number, “${step}” is an immediately doable next step for “${topic}”.`,
     s5Next: 'Take this step with me',
     /* Scene 5 */
     s6Kicker: 'Start · Next step · Photo', s6Title: 'Your own eye.',
     s6Lead: 'Blowdry one section, take your photo, and rate yourself first.',
     s6Before: 'Today’s start', s6After: 'Next step',
     s6BeforeEmpty: '– / 10', s6BeforeEmptySub: 'Honest start',
-    s6AfterDefault: 'Step +1', s6PhotoHint: 'Tip: Snap a photo after blowdrying & compare yourself',
+    s6TopVal: 'Fine detail',
+    s6AfterDefault: 'Step +1', s6PhotoHint: 'Tip: Snap a photo after blowdrying & rate it yourself',
     s6Btn: 'Done',
-    soloFmt: (topic, v, nv) => `${topic}: ${v} → ${nv} / 10`,
+    soloFmt: (topic, v, nv) => v >= 10 ? `${topic}: 10 / 10 · Fine-tuning` : `${topic}: ${v} → ${nv} / 10`,
   },
 };
 
@@ -2086,7 +2112,14 @@ function showAfterFlow() {
   addMsg('maia', openMsg);
   const chips = el('div', 'chips');
   activeChipsEl = chips;
-  const list = (summary && watched && c.reflChipsPicked) ? c.reflChipsPicked : c.reflChipsDefault;
+function resolveReflList(cur, sum) {
+  if (sum && watched && cur.reflChipsPicked) {
+    return typeof cur.reflChipsPicked === 'function' ? cur.reflChipsPicked(sum) : cur.reflChipsPicked;
+  }
+  return cur.reflChipsDefault;
+}
+
+  const list = resolveReflList(c, summary);
   list.forEach(([label], idx) => {
     const b = el('button', 'chip', label); b.type = 'button';
     b.onclick = () => {
@@ -2099,7 +2132,7 @@ function showAfterFlow() {
       setTimeout(() => {
         if (g !== chatGen) return;
         const curSum = (typeof getUnitSummary === 'function') ? getUnitSummary() : null;
-        const curList = (curSum && watched && T().reflChipsPicked) ? T().reflChipsPicked : T().reflChipsDefault;
+        const curList = resolveReflList(T(), curSum);
         const rep = (curList[idx] && curList[idx][1]) ? curList[idx][1] : T().reflFreeReply;
         addMsg('maia', rep);
         setTimeout(() => { if (g === chatGen) addRatingCard(); }, 340);
@@ -2285,6 +2318,7 @@ function getExpertLabel(l = lang) {
 function getStepLabel(l = lang) {
   if (u03StepIdx === -1 && u03StepCustom) return u03StepCustom;
   const c = COPY[l] || COPY[LANGS[0]];
+  if (u03ScaleSkipped) return u03StepIdx >= 0 ? (c.s5SkipChips[u03StepIdx] || '') : '';
   const bi = scaleBandIdx(u03ScaleVal);
   const list = bi === 0 ? c.s5LowChips : (bi === 1 ? c.s5MidChips : c.s5HighChips);
   return u03StepIdx >= 0 ? (list[u03StepIdx] || '') : '';
@@ -2575,8 +2609,8 @@ function unitLoadScene(idx, preserveState) {
       const rm = prefersReducedMotion();
       const st = AUDIO.getCaptionState();
       const vt = (st && st.cid === cid) ? (0.35 + st.t) : t;
-      const rootP = rm ? 1 : Math.min(1, Math.max(0.18, 0.18 + Math.max(0, vt - 0.4) / Math.max(4.5, Math.min(clipDur - 3.0, 9.0)) * 0.82));
-      const sproutStart = Math.max(3.6, clipDur * 0.36);
+      const rootP = rm ? 1 : Math.min(1, Math.max(0.18, 0.18 + Math.max(0, vt - 0.4) / Math.max(4.5, Math.min(clipDur - 3.0, 9.5)) * 0.82));
+      const sproutStart = Math.max(3.6, cueTime(cid, T().s2SproutCue, 0.35) - 0.3);
       const sproutP = rm ? 0.96 : Math.min(0.98, Math.max(0, (vt - sproutStart) / 3.2));
       const bloomP = rm ? 0.92 : Math.min(0.96, Math.max(0, (vt - (sproutStart + 1.8)) / 2.4));
 
@@ -2709,12 +2743,20 @@ function unitLoadScene(idx, preserveState) {
       topicsEl.replaceChildren();
       cur.s4Topics.forEach((lbl, i) => {
         const b = el('button', 'w1-chip' + (u03TopicIdx === i ? ' on' : ''), lbl); b.type = 'button';
-        b.onclick = () => { AUDIO.unlock(); u03TopicIdx = i; customForm.hidden = true; SFX.pluck(i); renderTopics(); };
+        b.onclick = () => {
+          AUDIO.unlock();
+          if (u03TopicIdx !== i) { u03AiReply = ''; u03StepIdx = -1; u03StepCustom = ''; }
+          u03TopicIdx = i; customForm.hidden = true; SFX.pluck(i); renderTopics();
+        };
         topicsEl.append(b);
       });
       if (u03TopicCustom) {
         const b = el('button', 'w1-chip' + (u03TopicIdx === -1 ? ' on' : ''), u03TopicCustom + ' ×'); b.type = 'button';
-        b.onclick = () => { if (u03TopicIdx === -1) { u03TopicCustom = ''; u03TopicIdx = 0; } else u03TopicIdx = -1; renderTopics(); };
+        b.onclick = () => {
+          u03AiReply = ''; u03StepIdx = -1; u03StepCustom = '';
+          if (u03TopicIdx === -1) { u03TopicCustom = ''; u03TopicIdx = 0; } else u03TopicIdx = -1;
+          renderTopics();
+        };
         topicsEl.append(b);
       } else {
         const add = el('button', 'w1-chip add', cur.s4AddTopic); add.type = 'button';
@@ -2726,7 +2768,8 @@ function unitLoadScene(idx, preserveState) {
       e.preventDefault();
       const raw = customIn.value.trim().slice(0, 22);
       if (!raw) return;
-      u03TopicCustom = raw; u03TopicIdx = -1; customIn.value = ''; customAdd.disabled = true; customForm.hidden = true;
+      u03TopicCustom = raw; u03TopicIdx = -1; u03AiReply = ''; u03StepIdx = -1; u03StepCustom = '';
+      customIn.value = ''; customAdd.disabled = true; customForm.hidden = true;
       SFX.pluck(2); renderTopics();
     };
     renderTopics();
@@ -2753,7 +2796,12 @@ function unitLoadScene(idx, preserveState) {
     };
     syncSlider(u03ScaleVal);
     slider.addEventListener('input', () => {
+      const prevBi = scaleBandIdx(u03ScaleVal);
       const v = Math.max(1, Math.min(10, parseInt(slider.value, 10) || 5));
+      if (v !== u03ScaleVal) u03AiReply = '';
+      if (scaleBandIdx(v) !== prevBi || u03ScaleSkipped) {
+        u03AiReply = ''; u03StepIdx = -1; u03StepCustom = ''; u03LowMoodIdx = -1;
+      }
       u03ScaleVal = v; u03ScaleTouched = true; u03ScaleSkipped = false;
       syncSlider(v); AUDIO.unlock(); SFX.pluck(v - 1); queueBand(scaleBandKey(v));
     });
@@ -2761,12 +2809,19 @@ function unitLoadScene(idx, preserveState) {
     const confirmBtn = el('button', 'btn-primary w1-btn', c.s4Confirm);
     confirmBtn.type = 'button'; confirmBtn.id = 'u03ConfirmScale';
     confirmBtn.onclick = () => {
+      if (!customForm.hidden && customIn.value.trim()) {
+        u03TopicCustom = customIn.value.trim().slice(0, 22); u03TopicIdx = -1;
+      }
       u03ScaleTouched = true; u03ScaleSkipped = false;
       emitAppEvent('skala_gewaehlt', getUnitSummary() || {});
       SFX.swoosh(2); loadScene(4);
     };
     const skipBtn = el('button', 'w1-back-pill', c.s4Skip); skipBtn.type = 'button';
-    skipBtn.onclick = () => { u03ScaleTouched = false; u03ScaleSkipped = true; loadScene(4); };
+    skipBtn.onclick = () => {
+      u03ScaleTouched = false; u03ScaleSkipped = true;
+      u03AiReply = ''; u03StepIdx = -1; u03StepCustom = ''; u03LowMoodIdx = -1;
+      loadScene(4);
+    };
     const actRow = el('div', 'w1-act-row');
     actRow.append(confirmBtn, skipBtn);
     ui.append(topicsEl, customForm, card, actRow);
@@ -2795,18 +2850,19 @@ function unitLoadScene(idx, preserveState) {
   /* SZENE 4: Psychologisches Auffangen (1-3 -> 2->3!) im Zero-Scroll 2-Schritt-Dialog + aiSlot! */
   if (idx === 4) {
     $('floorDisc').style.opacity = '0';
+    const skipped = !u03ScaleTouched || !!u03ScaleSkipped;
     const val = Math.max(1, Math.min(10, Math.round(u03ScaleVal)));
     const nextVal = Math.min(10, val + 1);
     const bi = scaleBandIdx(val); // 0=low(1-3), 1=mid(4-7), 2=high(8-10)
     const topic = getActiveTopicLabel();
-    if (!preserveState) u03CatchSub = bi === 0 ? 0 : 1;
+    if (!preserveState) u03CatchSub = (!skipped && bi === 0) ? 0 : 1;
     setHead(
-      bi === 0 ? c.s5LowKicker : (bi === 1 ? c.s5MidKicker : c.s5HighKicker),
-      bi === 0 ? c.s5LowTitle : (bi === 1 ? c.s5MidTitle : c.s5HighTitle),
-      bi === 0 ? c.s5LowLead(val, nextVal) : (bi === 1 ? c.s5MidLead(val, nextVal) : c.s5HighLead(val))
+      skipped ? c.s5SkipKicker : (bi === 0 ? c.s5LowKicker : (bi === 1 ? c.s5MidKicker : c.s5HighKicker)),
+      skipped ? c.s5SkipTitle : (bi === 0 ? c.s5LowTitle : (bi === 1 ? c.s5MidTitle : c.s5HighTitle)),
+      skipped ? c.s5SkipLead(topic) : (bi === 0 ? c.s5LowLead(val, nextVal) : (bi === 1 ? c.s5MidLead(val, nextVal) : c.s5HighLead(val)))
     );
     setSub('');
-    const clipKey = (bi === 0 ? 's05_low_' : (bi === 1 ? 's05_mid_' : 's05_high_')) + lang;
+    const clipKey = (skipped ? 's05_mid_' : (bi === 0 ? 's05_low_' : (bi === 1 ? 's05_mid_' : 's05_high_'))) + lang;
     if (!preserveState) AUDIO.schedule([{ cid: clipKey, delay: 0.35 }]);
 
     const ui = el('div', 'w1-ui');
@@ -2818,8 +2874,9 @@ function unitLoadScene(idx, preserveState) {
       const card = el('div', 'w1-card');
 
       /* Schritt A (nur bei 1-3): Liebevoll auffangen auf EINEM Screen ohne Scroll! */
-      if (bi === 0 && u03CatchSub === 0) {
+      if (!skipped && bi === 0 && u03CatchSub === 0) {
         card.append(el('div', 'w1-card-k', cur.s5LowMoodQ));
+        card.append(el('p', 'w1-card-sub', cur.s5LowMoreZero(val)));
         const mRow = el('div', 'w1-chips');
         const mMsg = el('p', 'w1-card-p', u03LowMoodIdx >= 0 ? cur.s5LowMoods[u03LowMoodIdx][1] : '');
         mMsg.hidden = u03LowMoodIdx < 0;
@@ -2840,9 +2897,10 @@ function unitLoadScene(idx, preserveState) {
         return;
       }
 
-      /* Schritt B (oder direkt bei 4-10): +1-Schritt waehlen + aiSlot auf EINEM Screen ohne Scroll! */
-      card.append(el('div', 'w1-card-k mint', bi === 0 ? cur.s5LowWhyLabel(val) : `${topic} · ${val} → ${nextVal} / 10`));
-      const stepList = bi === 0 ? cur.s5LowChips : (bi === 1 ? cur.s5MidChips : cur.s5HighChips);
+      /* Schritt B (oder direkt bei 4-10 / uebersprungen): +1-Schritt waehlen + aiSlot auf EINEM Screen ohne Scroll! */
+      const hdrTxt = skipped ? topic : (bi === 0 ? cur.s5LowWhyLabel(val) : cur.s5HighCardHdr(topic, val, nextVal));
+      card.append(el('div', 'w1-card-k mint', hdrTxt));
+      const stepList = skipped ? cur.s5SkipChips : (bi === 0 ? cur.s5LowChips : (bi === 1 ? cur.s5MidChips : cur.s5HighChips));
       const sRow = el('div', 'w1-chips');
       const cForm = el('form', 'w1-custom'); cForm.hidden = true;
       const cIn = el('input'); cIn.type = 'text'; cIn.maxLength = 48; cIn.placeholder = cur.s5CustomPh;
@@ -2858,11 +2916,12 @@ function unitLoadScene(idx, preserveState) {
 
       const triggerStepAi = async (stepText) => {
         const nowC = T();
-        const fb = bi === 0
-          ? nowC.s5AiFallbackLow(topic, val, nextVal, stepText)
-          : (bi === 1 ? nowC.s5AiFallbackMid(topic, val, nextVal, stepText) : nowC.s5AiFallbackHigh(topic, val, stepText));
-        const slotName = bi === 0 ? 'u03_catch_low' : (bi === 1 ? 'u03_next_step' : 'u03_refine');
-        const res = await callAiSlot({ slot: slotName, input: stepText, extra: { topic, val, nextVal, mood: u03LowMoodIdx }, fallback: fb });
+        const fb = skipped
+          ? nowC.s5AiFallbackSkip(topic, stepText)
+          : (bi === 0 ? nowC.s5AiFallbackLow(topic, val, nextVal, stepText)
+            : (bi === 1 ? nowC.s5AiFallbackMid(topic, val, nextVal, stepText) : nowC.s5AiFallbackHigh(topic, val, stepText)));
+        const slotName = skipped ? 'u03_next_step' : (bi === 0 ? 'u03_catch_low' : (bi === 1 ? 'u03_next_step' : 'u03_refine'));
+        const res = await callAiSlot({ slot: slotName, input: stepText, extra: { topic, val: skipped ? null : val, nextVal: skipped ? null : nextVal, mood: u03LowMoodIdx }, fallback: fb });
         if (!res || res.stale || !cForm.hidden || u03CatchSub !== 1) return;
         u03AiReply = res.reply;
         aiTxt.textContent = res.reply;
@@ -2903,8 +2962,13 @@ function unitLoadScene(idx, preserveState) {
 
       const nextBtn = el('button', 'btn-primary w1-btn', cur.s5Next);
       nextBtn.type = 'button'; nextBtn.id = 'u03S4Next';
-      nextBtn.onclick = () => { SFX.swoosh(3); loadScene(5); };
-      if (bi === 0) {
+      nextBtn.onclick = () => {
+        if (!cForm.hidden && cIn.value.trim()) {
+          u03StepCustom = cIn.value.trim().slice(0, 48); u03StepIdx = -1;
+        }
+        SFX.swoosh(3); loadScene(5);
+      };
+      if (!skipped && bi === 0) {
         const backL = el('button', 'w1-back-pill', cur.s5Back); backL.type = 'button';
         backL.onclick = () => { cancelAiSlot(); u03CatchSub = 0; renderSub(); };
         const actRow = el('div', 'w1-act-row');
@@ -2916,7 +2980,7 @@ function unitLoadScene(idx, preserveState) {
     };
     renderSub();
 
-    // Visual upward step bridge val -> nextVal (NEVER static low anchor!)
+    // Visual upward step bridge val -> nextVal (NEVER static low anchor or 10 -> 10!)
     cv._draw = (t) => {
       const { ctx, w } = sizeCanvas(cv);
       ctx.clearRect(0, 0, w, cv.height);
@@ -2935,7 +2999,9 @@ function unitLoadScene(idx, preserveState) {
       ctx.strokeStyle = grad; ctx.lineWidth = 4; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(x1, cy + 6); ctx.quadraticCurveTo(w * 0.5, cy - 18, x2, cy - 8); ctx.stroke();
       const pulse = rm ? 1 : (0.9 + 0.14 * Math.sin(t * 2.6));
-      [[x1, cy + 6, String(val), '#d83b72'], [x2, cy - 8, String(nextVal), '#08724d']].forEach(([px, py, txt, col], i) => {
+      const leftTxt = skipped ? '•' : String(val);
+      const rightTxt = skipped ? '+1' : (val >= 10 ? '✦' : String(nextVal));
+      [[x1, cy + 6, leftTxt, '#d83b72'], [x2, cy - 8, rightTxt, '#08724d']].forEach(([px, py, txt, col], i) => {
         ctx.fillStyle = col;
         ctx.beginPath(); ctx.arc(px, py, (i === 1 ? 19 * pulse : 16), 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.font = '800 13px "DM Sans", sans-serif';
@@ -2961,7 +3027,8 @@ function unitLoadScene(idx, preserveState) {
     const cB = el('div', 'w1-ba-card');
     cB.append(el('span', 'w1-ba-k', c.s6Before), el('span', 'w1-ba-v', sum ? `${sum.value} / 10` : c.s6BeforeEmpty), el('span', 'w1-ba-s', sum ? sum.label : c.s6BeforeEmptySub));
     const cA = el('div', 'w1-ba-card after');
-    cA.append(el('span', 'w1-ba-k', c.s6After), el('span', 'w1-ba-v', sum ? `${sum.nextVal} / 10` : '+1'), el('span', 'w1-ba-s', stepTxt));
+    const afterValTxt = sum ? (sum.value >= 10 ? c.s6TopVal : `${sum.nextVal} / 10`) : '+1';
+    cA.append(el('span', 'w1-ba-k', c.s6After), el('span', 'w1-ba-v', afterValTxt), el('span', 'w1-ba-s', stepTxt));
     ba.append(cB, el('span', 'w1-ba-arr', '→'), cA);
 
     const pHint = el('div', 'w1-pill mint'); pHint.append(el('span', 'w1-dot'), el('span', '', c.s6PhotoHint));
@@ -3130,13 +3197,16 @@ let pRaf = 0;
 let pLast = 0;
 let pCleanup = null;
 let activeLongAudio = null;
+let activeLongAudioBtn = null;
 let userTilted = false;
 let tiltX = 0, tiltY = 0, tgtX = 0, tgtY = 0;
 
 function stopLongAudio() {
   if (activeLongAudio) {
     try { activeLongAudio.pause(); activeLongAudio.currentTime = 0; } catch (e) {}
+    if (activeLongAudioBtn) activeLongAudioBtn.innerHTML = iconPlay(true);
     activeLongAudio = null;
+    activeLongAudioBtn = null;
   }
 }
 
@@ -3202,8 +3272,10 @@ function buildLongAudioCard({ src, srcs, title, sub, durLabel }) {
     } else {
       stopLongAudio();
       AUDIO.stopVoice();
+      setSub('');
       AUDIO.setFrozen(true);
       activeLongAudio = a;
+      activeLongAudioBtn = btn;
       btn.innerHTML = iconPlay(false);
       const pr = a.play();
       if (pr && pr.catch) pr.catch(() => { btn.innerHTML = iconPlay(true); AUDIO.setFrozen(false); });
@@ -3470,6 +3542,8 @@ function loop(now) {
     if (pScene === 0 && cap.cid === 's01_' + lang && cap.t < s0QuoteEndT - 0.14) setSub('');
     else if (typeof unitSuppressSub === 'function' && unitSuppressSub()) setSub('');
     else renderKineticSub(cap.cid, cap.t);
+  } else if (!AUDIO.isVoiceBusy()) {
+    setSub('');
   }
 
   tiltX += (tgtX - tiltX) * 0.12;
@@ -3561,9 +3635,25 @@ function closePlayer(completed = false) {
   window.addEventListener('pointerup', () => { drag = false; tgtX = 0; tgtY = 0; });
 })();
 
+function unpausePlayer() {
+  if (!pPaused) return;
+  pPaused = false;
+  AUDIO.setPaused(false);
+  const pb = $('plPlay');
+  if (pb) {
+    pb.innerHTML = iconPlay(false);
+    pb.setAttribute('aria-label', T().aria.pause);
+  }
+}
+
 $('plPlay').onclick = () => {
   AUDIO.unlock(); pPaused = !pPaused;
   AUDIO.setPaused(pPaused);
+  if (pPaused && activeLongAudio && !activeLongAudio.paused) {
+    try { activeLongAudio.pause(); } catch (e) {}
+    if (activeLongAudioBtn) activeLongAudioBtn.innerHTML = iconPlay(true);
+    AUDIO.setFrozen(false);
+  }
   $('plPlay').innerHTML = iconPlay(pPaused);
   $('plPlay').setAttribute('aria-label', pPaused ? T().aria.play : T().aria.pause);
 };

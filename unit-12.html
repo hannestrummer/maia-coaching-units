@@ -121,7 +121,7 @@ img{display:block;max-width:100%}
 .k-more{width:32px;height:32px;border-radius:999px;display:grid;place-items:center;color:var(--soft)}
 .k-more:hover{background:var(--field)}
 
-.prog-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:9px}
+.prog-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:9px}
 .prog-bars span{height:4px;border-radius:999px;background:var(--line);transition:background .35s}
 .prog-bars span.done{background:var(--salma)}
 .prog-bars span.now{background:var(--maia)}
@@ -908,9 +908,7 @@ input,textarea{font-size:max(16px, 1rem)}
           </button>
         </div>
       </div>
-      <div class="prog-bars" id="progBars" aria-hidden="true">
-        <span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span><span></span>
-      </div>
+      <div class="prog-bars" id="progBars" aria-hidden="true"><span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span></div>
     </header>
 
     <div class="pop-menu" id="popMenu" hidden>
@@ -1125,7 +1123,7 @@ const COPY = {
       next: 'Nächste Szene', close: 'Schließen', lang: 'Sprache wechseln', cc: 'Untertitel umschalten',
       mute: 'Ton umschalten', more: 'Menü', cam: 'Foto', send: 'Senden',
     },
-    intro1: 'Willkommen zu deinem allerersten Interaktives Coaching! Hier testest du in 60 Sekunden ein freches Alltagsexperiment nach Vera Birkenbihl.',
+    intro1: 'Willkommen zu deinem allerersten interaktiven Coaching! Hier testest du in 60 Sekunden ein freches Alltagsexperiment nach Vera Birkenbihl.',
     intro2: 'Bevor du gleich zum ersten Mal Papier schneidest: Traust du dich durch die berühmte 17-Sekunden-Schwelle?',
     cardBadge: (t) => `Interaktives Coaching · ${t} Min · 60-s-Experiment`,
     cardDone: 'Erlebt · Dein Lächeln unterstützt dich',
@@ -1137,17 +1135,22 @@ const COPY = {
     short2: 'Du musst nicht warten, bis draußen etwas Schönes passiert. Zieh nach Vera Birkenbihl einfach eine ganze Minute die Mundwinkel hoch – auch wenn es sich erst völlig aufgesetzt anfühlt.',
     short3: 'Der Trick: Genau zwischen Sekunde 15 und 20 kommt man sich kurz blöd vor. Wer genau dann dranbleibt, spürt danach oft echte Leichtigkeit.',
     laterReply: 'Alles klar – ich habe dir „Dein Lächeln unterstützt dich“ für unterwegs gemerkt.',
-    afterOpenPicked: (s) => `Schön gemacht. Du bist nach den 60 Sekunden bei „${s.nachher}“ gelandet. Nimmst du diesen leichten Trick mit ins erste Papierschneiden?`,
-    afterOpenDefault: 'Schön gemacht. Wie war der Moment rund um Sekunde 17 für dich?',
+    afterOpenPicked: (s) => {
+      const durTxt = s.sekunden >= 58 ? '60 Sekunden' : `${s.sekunden} Sekunden`;
+      if (!s.nachher) return `Schön gemacht. Du hast das Experiment ${durTxt} getestet – wann möchtest du diesen 60-Sekunden-Trick als Nächstes nutzen?`;
+      if (s.nachher_idx === 3) return `Schön gemacht – ganz ehrlich und völlig normal, wenn sich ${durTxt} beim ersten Mal noch ungewohnt anfühlen. Beim zweiten Anlauf taut das Gesicht meist schneller auf. Wann probierst du es als Nächstes kurz aus?`;
+      return `Schön gemacht. Von „${s.vorher}“ bist du nach ${durTxt} bei „${s.nachher}“ gelandet. Wann möchtest du diesen leichten 60-Sekunden-Trick als Nächstes nutzen?`;
+    },
+    afterOpenDefault: 'Schön gemacht. Wann möchtest du diesen 60-Sekunden-Trick als Nächstes ausprobieren?',
     afterOpenShort: 'Wann möchtest du das 60-Sekunden-Lächeln heute einmal testen?',
     reflChipsPicked: [
-      ['Bei Sekunde 17 musste ich wirklich schmunzeln', 'Herrlich – genau dort passiert der schönste Umschwung!'],
-      ['Mein Gesicht ist spürbar weicher geworden', 'Genau diese entspannte Leichtigkeit macht den ersten Schnitt viel ruhiger.'],
-      ['Ich merke mir den Trick für graue Tage', 'Perfekt – in 60 Sekunden jederzeit abrufbar, ganz ohne Grund von außen.'],
+      ['Direkt vor dem Papierschneiden gleich', 'Super Einstieg – so starten deine Hände von Anfang an locker.'],
+      ['Sobald mein Gesicht ernst oder fest wird', 'Sehr aufmerksam – genau in diesem Moment bewirkt das Lächeln am meisten.'],
+      ['Noch ungewohnt – ich teste es nochmal in Ruhe', 'Ganz ehrlich und klug – beim zweiten Mal merkst du den Unterschied oft viel schneller.'],
     ],
     reflChipsDefault: [
       ['Direkt vor dem Papierschneiden gleich', 'Super Einstieg – so starten deine Hände von Anfang an locker.'],
-      ['Morgens vor dem Salon', 'Stark – so bringst du die warme Stimmung selbst mit zur Tür herein.'],
+      ['Morgens vor dem Üben', 'Stark – so bringst du die warme Stimmung selbst mit in den Tag.'],
       ['Wenn es mal zäh wird', 'Genau dann wirkt die 60-Sekunden-Regel am überraschendsten.'],
     ],
     reflFreeReply: 'Herrlich beobachtet. Nimm genau dieses leichte Lächeln mit zum Papier.',
@@ -1167,8 +1170,8 @@ const COPY = {
     s1Cite: 'hairdressing.school',
     s1QuoteWords: ['Lächelt','dein','Atmen','oder','atmet','dein','Lächeln?'],
     s1QuoteKeys: ['lächelt','lächeln'],
-    /* Szene 1: 1 vs. 5 Stimmungskontrast + 3D story-12.jpg */
-    s2Kicker: '1 gegen 5 · Stimmung', s2Title: 'Du darfst anfangen.',
+    /* Szene 1: Stimmungskontrast + 3D story-12.jpg */
+    s2Kicker: 'Von innen nach außen', s2Title: 'Du darfst anfangen.',
     s2Lead: 'Auch an grauen Tagen kannst du den ersten kleinen Impuls selbst setzen.',
     s2Badge: 'Vom Grau ins Lächeln',
     /* Szene 2: Aussen vs. Innen */
@@ -1189,9 +1192,11 @@ const COPY = {
     s5Cue17: '15–20 s Schwelle · Kommst dir kurz blöd vor? Genau jetzt dranbleiben!',
     s5Cue38: '38–60 s · Schultern fallen lassen, Augen weich werden lassen ...',
     s5Cue60: '60 Sekunden geschafft! Lass langsam los und spür nach.',
+    s5CueEarly: (sec) => `Stark für unterwegs (${sec} s)! Lass langsam los und spür nach.`,
+    s5Paused: 'Pausiert · zum Weiterzählen Play tippen',
     s5EarlyBtn: 'Früher fertig (für unterwegs)',
     s5AfterQ: 'Wie fühlt sich dein Gesicht jetzt an?',
-    s5AfterOpts: ['Spürbar weicher', 'Musste selbst lachen', 'Erst komisch, dann leichter'],
+    s5AfterOpts: ['Spürbar weicher', 'Musste selbst lachen', 'Erst komisch, dann leichter', 'Noch ungewohnt / neutral'],
     s5Next: 'Weiter zum Abschluss',
     /* Szene 5: Finale + Hannes' SDE_Laecheln (4:36) */
     s6Kicker: 'Bereit für dein erstes Üben', s6Title: 'Mit Lächeln starten.',
@@ -1199,7 +1204,7 @@ const COPY = {
     s6AudioTitle: 'Stimm dich ein · Dein Lächeln (DE)',
     s6AudioSub: 'Originalaufnahme von Hannes · 4:36 Min · ruhig ankommen',
     s6Btn: 'Fertig',
-    soloFmt: (m) => `60 s Lächeln · ${m}`,
+    soloFmt: (sec, m) => m ? `${sec} s Lächeln · ${m}` : `${sec} s Lächeln`,
   },
   en: {
     langCode: 'EN', nextLangLabel: 'DE', nextLangFull: 'Deutsch (DE)',
@@ -1216,29 +1221,34 @@ const COPY = {
       next: 'Next scene', close: 'Close', lang: 'Switch language', cc: 'Toggle captions',
       mute: 'Toggle sound', more: 'Menu', cam: 'Photo', send: 'Send',
     },
-    intro1: 'Welcome to your interactive smile coaching! Try Vera Birkenbihl’s brilliantly playful 60-second smile experiment.',
+    intro1: 'Welcome to your very first interactive coaching! Try Vera Birkenbihl’s brilliantly playful 60-second smile experiment.',
     intro2: 'Before your very first paper cut: dare to stay with it right past the famous 17-second awkward mark?',
     cardBadge: (t) => `Interactive coaching · ${t} min · 60s experiment`,
     cardDone: 'Completed · Your smile supports you',
     cardTitle: 'Your smile supports you',
-    cardDesc: 'Vera Birkenbihl’s real 60-second smile timer with the 17-second cue + Hannes’s calm smile audio.',
+    cardDesc: 'Vera Birkenbihl’s real 60-second smile timer with the 17-second cue + Hannes’s calm smile audio (German original).',
     cardBtn: 'Start interactive coaching', cardReplay: 'Start again',
     cardShort: 'Quick read in chat', cardLater: 'Save for later',
     short1: 'The 30-second version for busy hands:',
     short2: 'You do not have to wait for something outside to lift your mood. Following Vera Birkenbihl, lift the corners of your mouth for one full minute – even if it feels totally fake at first.',
     short3: 'The trick: right around seconds 15–20 you feel silly. Stay right past that mark and watch what softens.',
     laterReply: 'Got it – I saved “Your smile supports you” for later.',
-    afterOpenPicked: (s) => `Nicely done. After those 60 seconds you landed at “${s.nachher}”. Ready to bring that lightness into cutting paper?`,
-    afterOpenDefault: 'Nicely done. How did the moment around second 17 feel for you?',
+    afterOpenPicked: (s) => {
+      const durTxt = s.sekunden >= 58 ? '60 seconds' : `${s.sekunden} seconds`;
+      if (!s.nachher) return `Nicely done. You tried the smile experiment for ${durTxt} – when do you want to use this 60-second trick next?`;
+      if (s.nachher_idx === 3) return `Nicely done – totally honest and normal if ${durTxt} still felt neutral the first time. On a second try, things usually soften much faster. When do you want to give it another quick try?`;
+      return `Nicely done. From “${s.vorher}” you landed at “${s.nachher}” after ${durTxt}. When do you want to use this light 60-second trick next?`;
+    },
+    afterOpenDefault: 'Nicely done. When do you want to try this 60-second trick next?',
     afterOpenShort: 'When would you like to try the 60-second smile experiment today?',
     reflChipsPicked: [
-      ['Right around second 17 I actually chuckled', 'Love it – that is right where the best turnaround happens!'],
-      ['My face feels noticeably softer', 'That exact relaxed ease makes your very first cut much steadier.'],
-      ['Keeping this trick for gray days', 'Perfect – 60 seconds anytime, no outside reason required.'],
+      ['Right before cutting paper next', 'Awesome start – your hands begin loose right from cut one.'],
+      ['Whenever my face gets tense or serious', 'Very observant – that is right when a gentle smile shifts things fastest.'],
+      ['Still neutral – I will try it again calmly', 'Honest and smart – on the second round, most people feel the shift much quicker.'],
     ],
     reflChipsDefault: [
       ['Right before cutting paper next', 'Awesome start – your hands begin loose right from cut one.'],
-      ['In the morning before the salon', 'Strong – you bring the warm mood through the door yourself.'],
+      ['In the morning before practice', 'Strong – you bring the warm mood into your day yourself.'],
       ['Whenever practice feels sticky', 'That is when the 60-second rule surprises you most.'],
     ],
     reflFreeReply: 'Wonderfully noticed. Carry that exact light smile right to the paper.',
@@ -1259,7 +1269,7 @@ const COPY = {
     s1QuoteWords: ['Does','your','breath','smile,','or','does','your','smile','breathe?'],
     s1QuoteKeys: ['smile'],
     /* Scene 1 */
-    s2Kicker: '1 vs. 5 · Mood', s2Title: 'You can go first.',
+    s2Kicker: 'From inside out', s2Title: 'You can go first.',
     s2Lead: 'Even on gray days, you can spark the very first gentle shift yourself.',
     s2Badge: 'From gray to a smile',
     /* Scene 2 */
@@ -1280,17 +1290,19 @@ const COPY = {
     s5Cue17: '15–20 s mark · Feeling a bit silly? Stay right past it now!',
     s5Cue38: '38–60 s · Drop your shoulders, let your eyes soften ...',
     s5Cue60: '60 seconds done! Slowly relax your cheeks and notice.',
+    s5CueEarly: (sec) => `Great quick round (${sec} s)! Slowly relax your cheeks and notice.`,
+    s5Paused: 'Paused · tap Play to keep counting',
     s5EarlyBtn: 'Finish early (on the go)',
     s5AfterQ: 'How does your face feel now?',
-    s5AfterOpts: ['Noticeably softer', 'Made myself laugh', 'Weird first, lighter now'],
+    s5AfterOpts: ['Noticeably softer', 'Made myself laugh', 'Weird first, lighter now', 'Still neutral / unfamiliar'],
     s5Next: 'Continue to finish',
     /* Scene 5 */
     s6Kicker: 'Ready for your first practice', s6Title: 'Begin with a smile.',
-    s6Lead: 'Bring this lightness right into cutting – or enjoy Hannes’s calm smile audio.',
+    s6Lead: 'Bring this lightness right into cutting – or enjoy Hannes’s optional German smile audio.',
     s6AudioTitle: 'Tune in · Your Smile (German Original)',
-    s6AudioSub: 'Recorded by Hannes · 4:36 min · calm arrival',
+    s6AudioSub: 'Spoken in German by Hannes · 4:36 min · calm arrival',
     s6Btn: 'Done',
-    soloFmt: (m) => `60s smile · ${m}`,
+    soloFmt: (sec, m) => m ? `${sec}s smile · ${m}` : `${sec}s smile`,
   },
 };
 
@@ -2021,7 +2033,14 @@ function showAfterFlow() {
   addMsg('maia', openMsg);
   const chips = el('div', 'chips');
   activeChipsEl = chips;
-  const list = (summary && watched && c.reflChipsPicked) ? c.reflChipsPicked : c.reflChipsDefault;
+function resolveReflList(cur, sum) {
+  if (sum && watched && cur.reflChipsPicked) {
+    return typeof cur.reflChipsPicked === 'function' ? cur.reflChipsPicked(sum) : cur.reflChipsPicked;
+  }
+  return cur.reflChipsDefault;
+}
+
+  const list = resolveReflList(c, summary);
   list.forEach(([label], idx) => {
     const b = el('button', 'chip', label); b.type = 'button';
     b.onclick = () => {
@@ -2034,7 +2053,7 @@ function showAfterFlow() {
       setTimeout(() => {
         if (g !== chatGen) return;
         const curSum = (typeof getUnitSummary === 'function') ? getUnitSummary() : null;
-        const curList = (curSum && watched && T().reflChipsPicked) ? T().reflChipsPicked : T().reflChipsDefault;
+        const curList = resolveReflList(T(), curSum);
         const rep = (curList[idx] && curList[idx][1]) ? curList[idx][1] : T().reflFreeReply;
         addMsg('maia', rep);
         setTimeout(() => { if (g === chatGen) addRatingCard(); }, 340);
@@ -2186,25 +2205,30 @@ let u12S2Choice = -1;
 let u12MoodBefore = 1;
 let u12TimerClock = 0;
 let u12TimerState = 'run'; // 'run' | 'done'
+let u12EndedEarly = false;
 let u12CueFired = 0; // 0=none, 1=0s, 2=17s, 3=38s, 4=60s
 let u12AfterIdx = -1;
 
 function getUnitSummary(l = lang) {
   const c = COPY[l] || COPY[LANGS[0]];
+  const secs = Math.max(1, Math.min(60, Math.round(u12TimerClock)));
+  if (u12TimerState !== 'done' && u12AfterIdx < 0) return null;
   return {
     vorher: c.s4Moods[u12MoodBefore] || c.s4Moods[1],
-    nachher: u12AfterIdx >= 0 ? c.s5AfterOpts[u12AfterIdx] : c.s5AfterOpts[0],
-    sekunden: Math.round(u12TimerClock),
+    nachher: u12AfterIdx >= 0 ? c.s5AfterOpts[u12AfterIdx] : '',
+    nachher_idx: u12AfterIdx,
+    sekunden: u12EndedEarly ? secs : 60,
   };
 }
 function getSoloSummaryPills(l = lang) {
   const c = COPY[l] || COPY[LANGS[0]];
-  const lbl = u12AfterIdx >= 0 ? c.s5AfterOpts[u12AfterIdx] : c.s5AfterOpts[0];
-  return [{ text: c.soloFmt(lbl), mint: true }];
+  const secs = u12EndedEarly ? Math.max(1, Math.min(60, Math.round(u12TimerClock))) : 60;
+  const lbl = u12AfterIdx >= 0 ? c.s5AfterOpts[u12AfterIdx] : '';
+  return [{ text: c.soloFmt(secs, lbl), mint: true }];
 }
 function unitResetState() {
   u12S2Choice = -1; u12MoodBefore = 1;
-  u12TimerClock = 0; u12TimerState = 'run'; u12CueFired = 0; u12AfterIdx = -1;
+  u12TimerClock = 0; u12TimerState = 'run'; u12EndedEarly = false; u12CueFired = 0; u12AfterIdx = -1;
 }
 function getDurs(l = lang) {
   const m = AUDIO_META.clips;
@@ -2214,7 +2238,7 @@ function getDurs(l = lang) {
     Math.ceil(0.35 + d('s02_' + l, 14.5) + 1.5),
     Math.max(20, Math.ceil(0.35 + d('s03_' + l, 12.0) + d('s03_a_' + l, 9.0))),
     Math.max(20, Math.ceil(0.35 + d('s04_' + l, 16.5) + 4.0)),
-    64,
+    68,
     Math.ceil(0.35 + d('s06_' + l, 13.5) + 1.6),
   ];
 }
@@ -2254,8 +2278,8 @@ function unitLoadScene(idx, preserveState) {
 
     const ui = el('div', 'w1-ui');
     const row = el('div', 'pill-row');
-    const bA = el('button', 'sm-pill', c.s3OptA); bA.type = 'button';
-    const bB = el('button', 'sm-pill solid', c.s3OptB); bB.type = 'button';
+    const bA = el('button', 'sm-pill' + (u12S2Choice === 0 ? ' solid' : ''), c.s3OptA); bA.type = 'button';
+    const bB = el('button', 'sm-pill' + (u12S2Choice === 1 ? ' solid' : ''), c.s3OptB); bB.type = 'button';
     row.append(bA, bB);
     const nextBtn = el('button', 'btn-primary w1-btn', c.s3Next); nextBtn.type = 'button'; nextBtn.id = 'u12S2Next';
     nextBtn.hidden = u12S2Choice < 0;
@@ -2264,13 +2288,17 @@ function unitLoadScene(idx, preserveState) {
     skipBtn.onclick = () => loadScene(3);
 
     const pick = (i) => {
-      u12S2Choice = i; row.hidden = true; skipBtn.hidden = true; nextBtn.hidden = false;
+      unpausePlayer();
+      u12S2Choice = i;
+      bA.classList.toggle('solid', i === 0);
+      bB.classList.toggle('solid', i === 1);
+      skipBtn.hidden = true; nextBtn.hidden = false;
       AUDIO.unlock(); SFX.swoosh(2);
       AUDIO.playNow((i === 0 ? 's03_a_' : 's03_b_') + lang);
     };
     bA.onclick = () => pick(0);
     bB.onclick = () => pick(1);
-    if (u12S2Choice >= 0) { row.hidden = true; skipBtn.hidden = true; }
+    if (u12S2Choice >= 0) skipBtn.hidden = true;
     ui.append(row, nextBtn, skipBtn);
     $('scOverlay').append(ui);
     if (!preserveState) AUDIO.schedule([{ cid: 's03_' + lang, delay: 0.35 }]);
@@ -2302,7 +2330,7 @@ function unitLoadScene(idx, preserveState) {
     const startBtn = el('button', 'btn-primary w1-btn', c.s4StartBtn);
     startBtn.type = 'button'; startBtn.id = 'u12Start60';
     startBtn.onclick = () => {
-      u12TimerClock = 0; u12TimerState = 'run'; u12CueFired = 0;
+      u12TimerClock = 0; u12TimerState = 'run'; u12EndedEarly = false; u12CueFired = 0;
       SFX.swoosh(2); loadScene(4);
     };
     ui.append(card, startBtn);
@@ -2316,15 +2344,16 @@ function unitLoadScene(idx, preserveState) {
     $('floorDisc').style.opacity = '0';
     setHead(c.s5Kicker, c.s5Title, c.s5Lead);
     setSub('');
-    if (!preserveState) { u12TimerClock = 0; u12TimerState = 'run'; u12CueFired = 0; }
+    if (!preserveState) { u12TimerClock = 0; u12TimerState = 'run'; u12EndedEarly = false; u12CueFired = 0; }
 
     const ui = el('div', 'w1-ui');
     const cueEl = el('div', 'u12-cue-pill', c.s5Cue0); cueEl.id = 'u12CuePill';
     const earlyBtn = el('button', 'skip-link', c.s5EarlyBtn); earlyBtn.type = 'button'; earlyBtn.id = 'u12EarlyBtn';
-    earlyBtn.hidden = u12TimerState === 'done' || u12TimerClock < 25;
+    earlyBtn.hidden = u12TimerState === 'done' || u12TimerClock < 28;
     earlyBtn.onclick = () => {
-      u12TimerState = 'done'; u12CueFired = 4;
-      SFX.swoosh(3); AUDIO.playNow('s05_60_' + lang);
+      unpausePlayer();
+      u12TimerState = 'done'; u12EndedEarly = true; u12CueFired = 4;
+      AUDIO.stopVoice(); setSub(''); SFX.synapseEcho();
       loadScene(4, true);
     };
 
@@ -2346,7 +2375,9 @@ function unitLoadScene(idx, preserveState) {
     nextBtn.hidden = u12TimerState !== 'done';
     nextBtn.onclick = () => loadScene(5);
 
-    if (u12TimerState === 'done') cueEl.textContent = c.s5Cue60;
+    const shownSecs = Math.max(1, Math.min(60, Math.round(u12TimerClock)));
+    if (u12TimerState === 'done') cueEl.textContent = u12EndedEarly ? c.s5CueEarly(shownSecs) : c.s5Cue60;
+    else if (pPaused) cueEl.textContent = c.s5Paused;
     else if (u12TimerClock >= 38) cueEl.textContent = c.s5Cue38;
     else if (u12TimerClock >= 17) cueEl.textContent = c.s5Cue17;
 
@@ -2369,7 +2400,7 @@ function unitLoadScene(idx, preserveState) {
       const avail = Math.max(106, botY - topY);
       const cx = w * 0.5, cy = topY + avail * 0.5;
       const R = Math.max(48, Math.min(78, avail * 0.44));
-      const frac = u12TimerState === 'done' ? 1 : Math.min(1, u12TimerClock / 60.0);
+      const frac = (u12TimerState === 'done' && !u12EndedEarly) ? 1 : Math.min(1, u12TimerClock / 60.0);
       const secLeft = u12TimerState === 'done' ? 0 : Math.max(0, Math.ceil(60.0 - u12TimerClock));
 
       ctx.save();
@@ -2395,9 +2426,10 @@ function unitLoadScene(idx, preserveState) {
       }
 
       // Countdown number + upward golden smile curve!
+      const doneSecTxt = u12EndedEarly ? `${Math.max(1, Math.min(60, Math.round(u12TimerClock)))} s` : '60 s';
       ctx.fillStyle = dark ? '#eef1f2' : '#1a1d1f';
       ctx.font = '800 24px "Syne", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(u12TimerState === 'done' ? '60 s' : `${secLeft} s`, cx, cy - 8);
+      ctx.fillText(u12TimerState === 'done' ? doneSecTxt : `${secLeft} s`, cx, cy - 8);
 
       ctx.strokeStyle = frac >= 17 / 60 ? '#16c689' : '#f4b955';
       ctx.lineWidth = 3.8; ctx.lineCap = 'round';
@@ -2441,27 +2473,35 @@ function unitLoadScene(idx, preserveState) {
 function unitTickScene({ dt, durs, canAutoNext }) {
   if (pScene === 0 && canAutoNext(durs[0], 's01_' + lang)) loadScene(1);
   else if (pScene === 1 && canAutoNext(durs[1], 's02_' + lang)) loadScene(2);
-  else if (pScene === 4 && u12TimerState === 'run' && !pPaused) {
-    u12TimerClock += dt;
+  else if (pScene === 4 && u12TimerState === 'run') {
     const cueEl = $('u12CuePill');
+    if (pPaused) {
+      if (cueEl) cueEl.textContent = T().s5Paused;
+      return;
+    }
+    u12TimerClock += dt;
+    if (cueEl) {
+      if (u12TimerClock >= 38.0) cueEl.textContent = T().s5Cue38;
+      else if (u12TimerClock >= 17.0) cueEl.textContent = T().s5Cue17;
+      else cueEl.textContent = T().s5Cue0;
+    }
     const eb = $('u12EarlyBtn');
-    if (eb && u12TimerClock >= 25) eb.hidden = false;
+    if (eb && u12TimerClock >= 28) eb.hidden = false;
     if (u12CueFired < 2 && u12TimerClock >= 17.0) {
       u12CueFired = 2;
-      if (cueEl) cueEl.textContent = T().s5Cue17;
       SFX.pluck(2);
       AUDIO.playNow('s05_17_' + lang);
     } else if (u12CueFired < 3 && u12TimerClock >= 38.0) {
       u12CueFired = 3;
-      if (cueEl) cueEl.textContent = T().s5Cue38;
       SFX.pluck(3);
       AUDIO.playNow('s05_38_' + lang);
     } else if (u12CueFired < 4 && u12TimerClock >= 60.0) {
       u12CueFired = 4;
       u12TimerState = 'done';
+      u12EndedEarly = false;
       SFX.swoosh(3);
-      AUDIO.playNow('s05_60_' + lang);
       loadScene(4, true);
+      AUDIO.playNow('s05_60_' + lang);
     }
   }
 }
@@ -2599,13 +2639,16 @@ let pRaf = 0;
 let pLast = 0;
 let pCleanup = null;
 let activeLongAudio = null;
+let activeLongAudioBtn = null;
 let userTilted = false;
 let tiltX = 0, tiltY = 0, tgtX = 0, tgtY = 0;
 
 function stopLongAudio() {
   if (activeLongAudio) {
     try { activeLongAudio.pause(); activeLongAudio.currentTime = 0; } catch (e) {}
+    if (activeLongAudioBtn) activeLongAudioBtn.innerHTML = iconPlay(true);
     activeLongAudio = null;
+    activeLongAudioBtn = null;
   }
 }
 
@@ -2671,8 +2714,10 @@ function buildLongAudioCard({ src, srcs, title, sub, durLabel }) {
     } else {
       stopLongAudio();
       AUDIO.stopVoice();
+      setSub('');
       AUDIO.setFrozen(true);
       activeLongAudio = a;
+      activeLongAudioBtn = btn;
       btn.innerHTML = iconPlay(false);
       const pr = a.play();
       if (pr && pr.catch) pr.catch(() => { btn.innerHTML = iconPlay(true); AUDIO.setFrozen(false); });
@@ -2939,6 +2984,8 @@ function loop(now) {
     if (pScene === 0 && cap.cid === 's01_' + lang && cap.t < s0QuoteEndT - 0.14) setSub('');
     else if (typeof unitSuppressSub === 'function' && unitSuppressSub()) setSub('');
     else renderKineticSub(cap.cid, cap.t);
+  } else if (!AUDIO.isVoiceBusy()) {
+    setSub('');
   }
 
   tiltX += (tgtX - tiltX) * 0.12;
@@ -3030,9 +3077,25 @@ function closePlayer(completed = false) {
   window.addEventListener('pointerup', () => { drag = false; tgtX = 0; tgtY = 0; });
 })();
 
+function unpausePlayer() {
+  if (!pPaused) return;
+  pPaused = false;
+  AUDIO.setPaused(false);
+  const pb = $('plPlay');
+  if (pb) {
+    pb.innerHTML = iconPlay(false);
+    pb.setAttribute('aria-label', T().aria.pause);
+  }
+}
+
 $('plPlay').onclick = () => {
   AUDIO.unlock(); pPaused = !pPaused;
   AUDIO.setPaused(pPaused);
+  if (pPaused && activeLongAudio && !activeLongAudio.paused) {
+    try { activeLongAudio.pause(); } catch (e) {}
+    if (activeLongAudioBtn) activeLongAudioBtn.innerHTML = iconPlay(true);
+    AUDIO.setFrozen(false);
+  }
   $('plPlay').innerHTML = iconPlay(pPaused);
   $('plPlay').setAttribute('aria-label', pPaused ? T().aria.play : T().aria.pause);
 };

@@ -936,7 +936,7 @@ const COPY = {
       s6Hero: ["Gefühl.", 0, 11.2],
     },
     intro1: "Schön, dass du da bist. Viele glauben, gutes Lernen bräuchte verkrampfte Anstrengung – dabei bremst Druck die Hände oft aus.",
-    intro2: "Magst du in knapp drei Minuten die fehlende Brücke entdecken: hellwach und gleichzeitig ganz entspannt?",
+    intro2: "Magst du in knapp drei Minuten „The Missing Link“ – das fehlende Bindeglied – entdecken: hellwach und gleichzeitig ganz entspannt?",
     cardBadge: (t) => `Interaktives Coaching · ${t} Min · Ton`,
     cardDone: "Erlebt · The Missing Link",
     cardTitle: "The Missing Link",
@@ -949,7 +949,7 @@ const COPY = {
     short2: "Wenn du beim Üben jeden Millimeter streng kontrollierst, stockt die Bewegung. Wach und entspannt zugleich ist dein natürlicher Lern-Flow.",
     short3: "Diesen Rhythmus kennst du längst aus dem Alltag – beim Spazieren oder Kämmen. Vertrau deinen Händen gleich wieder ein Stück davon an.",
     laterReply: "Alles klar – ich habe dir „The Missing Link“ für den Unterwegs-Modus gemerkt. Starte hier einfach weiter.",
-    afterOpenPicked: (list) => `Schön gemacht. Du kennst diesen Flow schon beim „${list}“. Woran merkst du gleich beim Üben, dass du locker bleibst?`,
+    afterOpenPicked: (list) => `Schön gemacht. Du kennst diesen Flow schon aus „${list}“. Woran merkst du gleich beim Üben, dass du locker bleibst?`,
     afterOpenDefault: "Schön gemacht. Woran merkst du gleich beim Üben, dass du wach und locker bleibst?",
     afterOpenShort: "Woran merkst du heute beim Üben, dass du wach und gleichzeitig entspannt bist?",
     reflChips: [
@@ -967,7 +967,7 @@ const COPY = {
     rateSaved: "Feedback gespeichert",
     nextStep: "Weiter zu Schritt 3: Imitiere dein Vorbild",
     nextReply: "Sehr gut – dein Abenteuer geht wach und locker im Fluss weiter.",
-    chatFallback: "Danke dir. Starte gern oben das interaktive Coaching – oder erzähl mir, wo du diesen entspannten Flow schon kennst.",
+    chatFallback: "Danke dir. Starte gern oben das kurze Coaching – oder erzähl mir, wo du diesen entspannten Flow schon kennst.",
     chatFallbackAfter: "Danke dir – wenn du bereit bist, tippe einfach unten auf den nächsten Schritt.",
     camReply: "In diesem Schritt brauchst du noch kein Foto. Das kommt erst später beim Foto-Check.",
     deskTheme: (d) => d ? "Hell" : "Dunkel",
@@ -1008,7 +1008,7 @@ const COPY = {
     s5LeadWatch: "Erst kurz zuhören – dann ruhig mitmachen.",
     s5LeadHold: "Jetzt du – lass dir ruhig Zeit.",
     s5LeadDone: "Wach und gelöst zugleich – genau hier entsteht Flow.",
-    s5PillWatch: "Erst zuhören & schauen ...",
+    s5PillWatch: "Erst kurz zuhören ...",
     s5PillHold: (sec) => `Ruhig spüren · ${sec} s`,
     s5BtnDone: "Im Fluss",
     s5Skip: "Überspringen",
@@ -1082,7 +1082,7 @@ const COPY = {
     rateSaved: "Feedback saved",
     nextStep: "Continue to Step 3: Imitate your role model",
     nextReply: "Great – your adventure continues awake and smoothly in flow.",
-    chatFallback: "Thank you. Start the interactive coaching above whenever you like – or share where you already feel relaxed flow.",
+    chatFallback: "Thank you. Start the coaching above whenever you like – or share where you already feel relaxed flow.",
     chatFallbackAfter: "Thank you – whenever you are ready, simply tap the next step below.",
     camReply: "No photo needed in this step yet. That comes later during the photo check.",
     deskTheme: (d) => d ? "Light" : "Dark",
@@ -1123,7 +1123,7 @@ const COPY = {
     s5LeadWatch: "Listen first – then join in calmly.",
     s5LeadHold: "Your turn – take your time.",
     s5LeadDone: "Awake and easy at once – right where flow lives.",
-    s5PillWatch: "Listen & watch first ...",
+    s5PillWatch: "Listen first ...",
     s5PillHold: (sec) => `Feel it calmly · ${sec} s`,
     s5BtnDone: "In flow",
     s5Skip: "Skip",
@@ -2547,7 +2547,7 @@ function loadScene(idx, preserveState = false) {
     setHead(c.s3KickerA, c.s3TitleA, c.s3LeadA);
     const row = el('div', 'choice-row');
     const bA = el('button', 'sm-pill', c.s3OptA); bA.type = 'button'; bA.id = 's2OptA';
-    const bB = el('button', 'sm-pill mint', c.s3OptB); bB.type = 'button'; bB.id = 's2OptB';
+    const bB = el('button', 'sm-pill', c.s3OptB); bB.type = 'button'; bB.id = 's2OptB';
     const skip = el('button', 'skip-link', c.s3Skip); skip.type = 'button';
     s2ChoiceRow = row;
 
@@ -2718,6 +2718,7 @@ function loadScene(idx, preserveState = false) {
         metaEl.classList.toggle('full', pickedIdx.size === cur.s4Items.length);
       }
       nextBtn.hidden = (pickedIdx.size === 0 && !s3CustomVal);
+      skipBtn.hidden = !nextBtn.hidden;
     };
 
     if (isCustom3) {
@@ -2809,7 +2810,7 @@ function loadScene(idx, preserveState = false) {
       skip.hidden = true;
       const ld = $('scHeadWrap').querySelector('.sc-lead');
       if (ld) ld.textContent = T().s5LeadDone;
-      SFX.chime();
+      SFX.synapseEcho();
     };
 
     s4StartRound = (rIdx, resumeHold = false) => {
@@ -2988,8 +2989,7 @@ function loop(now) {
     if (s2State === 'ask') {
       if (!s2AskGlowed && voiceElapsed >= s2AskGlowAt) {
         s2AskGlowed = true;
-        const b = s2ChoiceRow && s2ChoiceRow.querySelector('#s2OptB');
-        if (b) b.classList.add('glow');
+        if (s2ChoiceRow) s2ChoiceRow.querySelectorAll('.sm-pill').forEach((b) => b.classList.add('glow'));
       }
     } else if (s2State === 'done' && !pPaused) {
       s2ReplyClock += dt;

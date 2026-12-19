@@ -949,11 +949,11 @@ const COPY = {
     short2: "Bewegung verändert deinen Blickwinkel – nicht umgekehrt. Viele kleine Schritte schenken dir viel öfter echte Erfolge als ein großer Sprung.",
     short3: "Such dir heute genau einen winzigen ersten Dominostein fürs Haareschneiden aus – der zweite folgt danach fast wie von selbst.",
     laterReply: "Alles klar – ich habe dir „Dein Momentum“ für den Unterwegs-Modus gemerkt. Starte hier einfach weiter.",
-    afterOpenPicked: (list) => `Schön gemacht. Dein erster Dominostein „${list}“ steht. Woran freust du dich heute nach diesem ersten Schritt am meisten?`,
-    afterOpenDefault: "Schön gemacht. Welchen winzigen ersten Schritt setzt du gleich beim Haareschneiden zuerst?",
-    afterOpenShort: "Welcher winzige erste Schritt bringt dich heute beim Haareschneiden sofort ins Rollen?",
+    afterOpenPicked: (list) => `Schön gemacht. Dein erster Dominostein („${list}“) steht. Worauf freust du dich heute nach diesem ersten Schritt am meisten?`,
+    afterOpenDefault: "Schön gemacht. Worauf freust du dich heute nach deinem ersten kleinen Schritt am meisten?",
+    afterOpenShort: "Worauf freust du dich heute nach deinem ersten kleinen Schritt am meisten?",
     reflChips: [
-      ["Dass der Anfang geschafft ist", "Stark – der allererste Schritt ist immer der wichtigste Dominostein."],
+      ["Darauf, dass der Anfang geschafft ist", "Stark – der allererste Schritt ist immer der wichtigste Dominostein."],
       ["Auf das erste spürbare Erfolgserlebnis", "Sehr klug – genau kleine Erfolge halten deine Lust lebendig."],
       ["Auf meinen eigenen ruhigen Rhythmus", "Wunderbar – sobald du rollst, wird aus Mühe schnell Rückenwind."],
     ],
@@ -967,7 +967,7 @@ const COPY = {
     rateSaved: "Feedback gespeichert",
     nextStep: "Weiter zu Schritt 3: Schneide Haare",
     nextReply: "Sehr gut – dein Abenteuer rollt mit frischem Schwung weiter.",
-    chatFallback: "Danke dir. Starte gern oben das interaktive Coaching – oder schreib mir deinen kleinsten ersten Schritt für heute.",
+    chatFallback: "Danke dir. Starte gern oben das kurze Coaching – oder schreib mir deinen kleinsten ersten Schritt für heute.",
     chatFallbackAfter: "Danke dir – wenn du bereit bist, tippe einfach unten auf den nächsten Schritt.",
     camReply: "In diesem Schritt brauchst du noch kein Foto. Das kommt erst später beim Foto-Check.",
     deskTheme: (d) => d ? "Hell" : "Dunkel",
@@ -1008,7 +1008,7 @@ const COPY = {
     s5LeadWatch: "Erst kurz zuhören – dann ruhig mitmachen.",
     s5LeadHold: "Jetzt du – lass dir ruhig Zeit.",
     s5LeadDone: "Erst die Bewegung, dann der neue Blick – dein Rückenwind läuft.",
-    s5PillWatch: "Erst zuhören & schauen ...",
+    s5PillWatch: "Erst kurz zuhören ...",
     s5PillHold: (sec) => `Ruhig spüren · ${sec} s`,
     s5BtnDone: "Im Schwung",
     s5Skip: "Überspringen",
@@ -1028,7 +1028,7 @@ const COPY = {
     navLernen: "Learn", navIch: "Me",
     placeholder: "Write to Maia ...",
     quoteOpen: "“", quoteClose: "”",
-    keyWords: ["ladder", "step", "movement", "view", "morris", "domino", "momentum", "wins", "cut", "minutes", "tailwind", "wins"],
+    keyWords: ["ladder", "step", "movement", "view", "morris", "domino", "momentum", "wins", "cut", "minutes", "tailwind"],
     aria: {
       play: "Play", pause: 'Pause',
       prev: "Previous scene",
@@ -1065,8 +1065,8 @@ const COPY = {
     short3: "Pick one tiny first domino for cutting hair today – the second one follows almost all by itself.",
     laterReply: "Got it – I saved “Your momentum” for your on-the-go session. Continue whenever you are ready.",
     afterOpenPicked: (list) => `Nicely done. Your first domino “${list}” is lined up. What are you looking forward to most right after taking it?`,
-    afterOpenDefault: "Nicely done. Which tiny first step will you take first as you start cutting hair next?",
-    afterOpenShort: "Which tiny first step will get your momentum rolling while cutting hair today?",
+    afterOpenDefault: "Nicely done. What are you looking forward to most after taking your first tiny step?",
+    afterOpenShort: "What are you looking forward to most after taking your first tiny step?",
     reflChips: [
       ["Having the start behind me", "Strong – tipping the very first domino is always the biggest unlock."],
       ["Feeling my first small win", "Very smart – small wins keep your motivation bright and alive."],
@@ -1082,7 +1082,7 @@ const COPY = {
     rateSaved: "Feedback saved",
     nextStep: "Continue to Step 3: Cut hair",
     nextReply: "Great – your adventure rolls forward with fresh momentum.",
-    chatFallback: "Thank you. Start the interactive coaching above whenever you like – or tell me your smallest first step today.",
+    chatFallback: "Thank you. Start the coaching above whenever you like – or tell me your smallest first step today.",
     chatFallbackAfter: "Thank you – whenever you are ready, simply tap the next step below.",
     camReply: "No photo needed in this step yet. That comes later during the photo check.",
     deskTheme: (d) => d ? "Light" : "Dark",
@@ -1123,7 +1123,7 @@ const COPY = {
     s5LeadWatch: "Listen first – then join in calmly.",
     s5LeadHold: "Your turn – take your time.",
     s5LeadDone: "First the move, then the fresh angle – your tailwind is rolling.",
-    s5PillWatch: "Listen & watch first ...",
+    s5PillWatch: "Listen first ...",
     s5PillHold: (sec) => `Feel it calmly · ${sec} s`,
     s5BtnDone: "In motion",
     s5Skip: "Skip",
@@ -2547,7 +2547,7 @@ function loadScene(idx, preserveState = false) {
     setHead(c.s3KickerA, c.s3TitleA, c.s3LeadA);
     const row = el('div', 'choice-row');
     const bA = el('button', 'sm-pill', c.s3OptA); bA.type = 'button'; bA.id = 's2OptA';
-    const bB = el('button', 'sm-pill mint', c.s3OptB); bB.type = 'button'; bB.id = 's2OptB';
+    const bB = el('button', 'sm-pill', c.s3OptB); bB.type = 'button'; bB.id = 's2OptB';
     const skip = el('button', 'skip-link', c.s3Skip); skip.type = 'button';
     s2ChoiceRow = row;
 
@@ -2718,6 +2718,7 @@ function loadScene(idx, preserveState = false) {
         metaEl.classList.toggle('full', pickedIdx.size === cur.s4Items.length);
       }
       nextBtn.hidden = (pickedIdx.size === 0 && !s3CustomVal);
+      skipBtn.hidden = !nextBtn.hidden;
     };
 
     if (isCustom3) {
@@ -2809,7 +2810,7 @@ function loadScene(idx, preserveState = false) {
       skip.hidden = true;
       const ld = $('scHeadWrap').querySelector('.sc-lead');
       if (ld) ld.textContent = T().s5LeadDone;
-      SFX.chime();
+      SFX.synapseEcho();
     };
 
     s4StartRound = (rIdx, resumeHold = false) => {
@@ -2988,8 +2989,7 @@ function loop(now) {
     if (s2State === 'ask') {
       if (!s2AskGlowed && voiceElapsed >= s2AskGlowAt) {
         s2AskGlowed = true;
-        const b = s2ChoiceRow && s2ChoiceRow.querySelector('#s2OptB');
-        if (b) b.classList.add('glow');
+        if (s2ChoiceRow) s2ChoiceRow.querySelectorAll('.sm-pill').forEach((b) => b.classList.add('glow'));
       }
     } else if (s2State === 'done' && !pPaused) {
       s2ReplyClock += dt;

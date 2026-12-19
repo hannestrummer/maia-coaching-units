@@ -936,7 +936,7 @@ const COPY = {
       s6Hero: ["ausprobierst.", 0, 14.0],
     },
     intro1: "Schön, dass du da bist. In diesem Lern-Impuls wartet eines der stärksten Prinzipien für deinen ganzen Lernweg.",
-    intro2: "Magst du in knapp drei Minuten entdecken, wie dich GROW („Go Right Or Wrong“) für immer frei von Fehlerangst macht?",
+    intro2: "Magst du in knapp drei Minuten entdecken, wie dir GROW („Go Right Or Wrong“) den Druck vor Fehlern nimmt?",
     cardBadge: (t) => `Interaktives Coaching · ${t} Min · Ton`,
     cardDone: "Erlebt · Deine Ergebnisse – GROW",
     cardTitle: "Deine Ergebnisse – GROW",
@@ -949,7 +949,7 @@ const COPY = {
     short2: "Beim Üben gibt es keinen Misserfolg – nur Experimente und echte Ergebnisse. Jedes Ergebnis zeigt dir genau, was du als Nächstes ausprobierst.",
     short3: "GROW heißt Go Right Or Wrong: Bleib freundlich in Bewegung, feiere was klappt und nimm aus jedem Umweg genau eine Erkenntnis mit.",
     laterReply: "Alles klar – ich habe dir „Deine Ergebnisse – GROW“ für den Unterwegs-Modus gemerkt. Starte hier einfach weiter.",
-    afterOpenPicked: (list) => `Schön gemacht. Du nimmst „${list}“ aus GROW mit. Welchen kleinen Punkt möchtest du gleich beim Föhnen neu ausprobieren?`,
+    afterOpenPicked: (list) => list === 'ALL_GROW' ? 'Schön gemacht. Du nimmst das volle GROW mit. Welchen kleinen Punkt möchtest du gleich beim Föhnen neu ausprobieren?' : `Schön gemacht. Du nimmst „${list}“ aus GROW mit. Welchen kleinen Punkt möchtest du gleich beim Föhnen neu ausprobieren?`,
     afterOpenDefault: "Schön gemacht. Welchen kleinen Punkt möchtest du gleich beim Föhnen als Experiment ausprobieren?",
     afterOpenShort: "Welchen kleinen Punkt möchtest du heute beim Föhnen spielerisch als Experiment testen?",
     reflChips: [
@@ -967,7 +967,7 @@ const COPY = {
     rateSaved: "Feedback gespeichert",
     nextStep: "Weiter zu Schritt 3: Föhne Haare",
     nextReply: "Sehr gut – dein Abenteuer geht mit voller GROW-Energie weiter.",
-    chatFallback: "Danke dir. Starte gern oben das interaktive Coaching – oder erzähl mir von einem Ergebnis, aus dem du zuletzt viel gelernt hast.",
+    chatFallback: "Danke dir. Starte gern oben das kurze Coaching – oder erzähl mir von einem Ergebnis, aus dem du zuletzt viel gelernt hast.",
     chatFallbackAfter: "Danke dir – wenn du bereit bist, tippe einfach unten auf den nächsten Schritt.",
     camReply: "In diesem Schritt brauchst du noch kein Foto. Das kommt erst später beim Foto-Check.",
     deskTheme: (d) => d ? "Hell" : "Dunkel",
@@ -994,7 +994,7 @@ const COPY = {
     s4Kicker: "Dein Merkwort",
     s4Title: "GROW entdecken.",
     s4Lead: "Tippe alle vier Buchstaben an – Go Right Or Wrong.",
-    s4Items: ["G · Losgehen", "R · Genießen", "O · Offen bleiben", "W · Weiterlernen"],
+    s4Items: ["G · Losgehen", "R · Richtig genießen", "O · Offen bleiben", "W · Weiterlernen"],
     s4AddCustom: "+ Eigene Idee",
     s4CustomPh: "Deine Idee ...",
     s4Count: (n) => n === 4 ? "4 / 4 · Volles GROW" : `${n} / 4`,
@@ -1008,7 +1008,7 @@ const COPY = {
     s5LeadWatch: "Erst kurz zuhören – dann ruhig mitmachen.",
     s5LeadHold: "Jetzt du – lass dir ruhig Zeit.",
     s5LeadDone: "Wachstum entsteht immer in Bewegung – du bist bereit.",
-    s5PillWatch: "Erst zuhören & schauen ...",
+    s5PillWatch: "Erst kurz zuhören ...",
     s5PillHold: (sec) => `Ruhig spüren · ${sec} s`,
     s5BtnDone: "Bereit für GROW",
     s5Skip: "Überspringen",
@@ -1051,7 +1051,7 @@ const COPY = {
       s6Hero: ["next.", 0, 14.2],
     },
     intro1: "Good to see you. Right here waits one of the strongest principles for your whole learning journey.",
-    intro2: "Want to spend under three minutes discovering how GROW (“Go Right Or Wrong”) frees you from fear of mistakes?",
+    intro2: "Want to spend under three minutes discovering how GROW (“Go Right Or Wrong”) takes the sting out of making mistakes?",
     cardBadge: (t) => `Interactive coaching · ${t} min · Audio`,
     cardDone: "Completed · Your results – GROW",
     cardTitle: "Your results – GROW",
@@ -1064,7 +1064,7 @@ const COPY = {
     short2: "In practice there is no failure – only experiments and real results. Every single result shows you clearly what to try next.",
     short3: "GROW means Go Right Or Wrong: stay kindly in motion, celebrate what works, and carry one clear tweak out of every detour.",
     laterReply: "Got it – I saved “Your results – GROW” for your on-the-go session. Continue whenever you are ready.",
-    afterOpenPicked: (list) => `Nicely done. You are carrying “${list}” from GROW. What one small thing would you like to experiment with while blowdrying next?`,
+    afterOpenPicked: (list) => list === 'ALL_GROW' ? 'Nicely done. You are carrying all of GROW with you. What one small thing would you like to experiment with while blowdrying next?' : `Nicely done. You are carrying “${list}” from GROW. What one small thing would you like to experiment with while blowdrying next?`,
     afterOpenDefault: "Nicely done. What one small thing would you like to experiment with while blowdrying next?",
     afterOpenShort: "What one small experiment would you like to try playfully while blowdrying today?",
     reflChips: [
@@ -1082,7 +1082,7 @@ const COPY = {
     rateSaved: "Feedback saved",
     nextStep: "Continue to Step 3: Blowdry hair",
     nextReply: "Great – your adventure continues with full GROW energy.",
-    chatFallback: "Thank you. Start the interactive coaching above whenever you like – or share a recent result that taught you something great.",
+    chatFallback: "Thank you. Start the coaching above whenever you like – or share a recent result that taught you something great.",
     chatFallbackAfter: "Thank you – whenever you are ready, simply tap the next step below.",
     camReply: "No photo needed in this step yet. That comes later during the photo check.",
     deskTheme: (d) => d ? "Light" : "Dark",
@@ -1123,7 +1123,7 @@ const COPY = {
     s5LeadWatch: "Listen first – then join in calmly.",
     s5LeadHold: "Your turn – take your time.",
     s5LeadDone: "Growth always happens in motion – you are ready.",
-    s5PillWatch: "Listen & watch first ...",
+    s5PillWatch: "Listen first ...",
     s5PillHold: (sec) => `Feel it calmly · ${sec} s`,
     s5BtnDone: "Ready to GROW",
     s5Skip: "Skip",
@@ -1858,7 +1858,7 @@ function showAfterFlow() {
   const picks = getPickedItems();
   const openMsg = (usedShort && !watched)
     ? c.afterOpenShort
-    : (picks.length ? c.afterOpenPicked(picks[0]) : c.afterOpenDefault);
+    : (picks.length >= 4 ? c.afterOpenPicked('ALL_GROW') : (picks.length ? c.afterOpenPicked(picks.join(' · ')) : c.afterOpenDefault));
   addMsg('maia', openMsg);
   const chips = el('div', 'chips');
   activeChipsEl = chips;
@@ -2051,7 +2051,7 @@ function getPickedItems(l = lang) {
   return out;
 }
 function getSoloSummaryPills(l = lang) {
-  return getPickedItems(l).slice(0, 3).map((text, i) => ({ text, mint: i % 2 === 1 }));
+  return getPickedItems(l).slice(0, 4).map((text, i) => ({ text, mint: i % 2 === 1 }));
 }
 function cueTime(cid, spec, offset = 0.35) {
   if (!Array.isArray(spec) || spec.length < 3) return offset;
@@ -2547,7 +2547,7 @@ function loadScene(idx, preserveState = false) {
     setHead(c.s3KickerA, c.s3TitleA, c.s3LeadA);
     const row = el('div', 'choice-row');
     const bA = el('button', 'sm-pill', c.s3OptA); bA.type = 'button'; bA.id = 's2OptA';
-    const bB = el('button', 'sm-pill mint', c.s3OptB); bB.type = 'button'; bB.id = 's2OptB';
+    const bB = el('button', 'sm-pill', c.s3OptB); bB.type = 'button'; bB.id = 's2OptB';
     const skip = el('button', 'skip-link', c.s3Skip); skip.type = 'button';
     s2ChoiceRow = row;
 
@@ -2718,6 +2718,7 @@ function loadScene(idx, preserveState = false) {
         metaEl.classList.toggle('full', pickedIdx.size === cur.s4Items.length);
       }
       nextBtn.hidden = (pickedIdx.size === 0 && !s3CustomVal);
+      skipBtn.hidden = !nextBtn.hidden;
     };
 
     if (isCustom3) {
@@ -2809,7 +2810,7 @@ function loadScene(idx, preserveState = false) {
       skip.hidden = true;
       const ld = $('scHeadWrap').querySelector('.sc-lead');
       if (ld) ld.textContent = T().s5LeadDone;
-      SFX.chime();
+      SFX.synapseEcho();
     };
 
     s4StartRound = (rIdx, resumeHold = false) => {
@@ -2892,7 +2893,7 @@ function loadScene(idx, preserveState = false) {
     figs.append(makeFig('maia', 'bob-a', -fx, 10, 0.92), makeFig('salma', 'bob-b', fx, 10, 0.92));
     $('scVisual').append(figs);
 
-    const pills = getPickedItems().slice(0, 3);
+    const pills = getPickedItems().slice(0, 4);
     if (pills.length) {
       const pw = el('div', 'ux-fin-pills'); pw.id = 's5Pills';
       pills.forEach((txt, i) => {
@@ -2988,8 +2989,7 @@ function loop(now) {
     if (s2State === 'ask') {
       if (!s2AskGlowed && voiceElapsed >= s2AskGlowAt) {
         s2AskGlowed = true;
-        const b = s2ChoiceRow && s2ChoiceRow.querySelector('#s2OptB');
-        if (b) b.classList.add('glow');
+        if (s2ChoiceRow) s2ChoiceRow.querySelectorAll('.sm-pill').forEach((b) => b.classList.add('glow'));
       }
     } else if (s2State === 'done' && !pPaused) {
       s2ReplyClock += dt;

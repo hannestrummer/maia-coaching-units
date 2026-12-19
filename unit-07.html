@@ -121,7 +121,7 @@ img{display:block;max-width:100%}
 .k-more{width:32px;height:32px;border-radius:999px;display:grid;place-items:center;color:var(--soft)}
 .k-more:hover{background:var(--field)}
 
-.prog-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:9px}
+.prog-bars{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:9px}
 .prog-bars span{height:4px;border-radius:999px;background:var(--line);transition:background .35s}
 .prog-bars span.done{background:var(--salma)}
 .prog-bars span.now{background:var(--maia)}
@@ -911,9 +911,7 @@ input,textarea{font-size:max(16px, 1rem)}
           </button>
         </div>
       </div>
-      <div class="prog-bars" id="progBars" aria-hidden="true">
-        <span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span><span></span>
-      </div>
+      <div class="prog-bars" id="progBars" aria-hidden="true"><span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     </header>
 
     <div class="pop-menu" id="popMenu" hidden>
@@ -1128,19 +1126,19 @@ const COPY = {
       next: 'Nächste Szene', close: 'Schließen', lang: 'Sprache wechseln', cc: 'Untertitel umschalten',
       mute: 'Ton umschalten', more: 'Menü', cam: 'Foto', send: 'Senden',
     },
-    intro1: 'Schön, dass du da bist. In diesem Abenteuer holst du dir eine echte Person als Vorbild auf die Schulter – inklusive kurzer Vorbild-Sourance.',
+    intro1: 'Schön, dass du da bist. In diesem Abenteuer holst du dir eine konkrete Person als Vorbild auf die Schulter – inklusive kurzer geführter Hör-Reise.',
     intro2: 'Bevor du gleich ins Imitieren gehst: Magst du in gut drei Minuten ausprobieren, wie leicht es wird, kurz in dein Vorbild zu schlüpfen?',
     cardBadge: (t) => `Interaktives Coaching · ${t} Min · Ton`,
     cardDone: 'Erlebt · Sei dein Vorbild',
     cardTitle: 'Sei dein Vorbild',
-    cardDesc: 'Hartleys verblüffende Pointe, Elvis & reale Personen als Vorbild und deine ruhige Vorbild-Mini-Sourance.',
+    cardDesc: 'Hartleys verblüffende Pointe, Elvis & konkrete Vorbilder und deine kurze, ruhige Hör-Reise.',
     cardBtn: 'Interaktives Coaching starten', cardReplay: 'Nochmal starten',
     cardShort: 'Kurzfassung im Chat', cardLater: 'Später unterwegs',
     short1: 'Die 30-Sekunden-Version für volle Hände:',
     short2: 'In Robert Hartleys Versuch (1986) lösten Kinder knifflige Aufgaben so, als wären sie eine besonders kluge Person – und staunten: „Das war ich gar nicht, das hat die kluge Person gemacht!“',
     short3: 'Hol dir heute eine echte Person (z. B. Elvis, dein Salon-Vorbild oder eine ruhige Meisterin) auf die Schulter und tu einfach so, als wärst du für einen Moment sie.',
     laterReply: 'Alles klar – ich habe dir „Sei dein Vorbild“ für unterwegs gemerkt. Dann startest du hier direkt weiter.',
-    afterOpenPicked: (s) => `Schön gemacht. Mit „${s.vorbild}“ auf deiner Schulter startet der nächste Griff gleich viel entspannter. Woran erkennst du sofort diese Haltung?`,
+    afterOpenPicked: (s) => `Schön gemacht. Mit ${s.vorbild_chat} auf deiner Schulter startet der nächste Griff gleich viel entspannter. Woran erkennst du sofort diese Haltung?`,
     afterOpenDefault: 'Schön gemacht. Welche Person holst du dir beim nächsten kniffligen Schnitt als Vorbild dazu?',
     afterOpenShort: 'Welche Person holst du dir beim nächsten kniffligen Schnitt als Vorbild dazu?',
     reflChipsPicked: [
@@ -1174,23 +1172,29 @@ const COPY = {
     s2Kicker: 'Innere Kritik vs. Fantasie', s2Title: 'Weg mit dem Zeigefinger.',
     s2Lead: 'Die strenge Stimme im Kopf hält dich klein – dein Vorbild öffnet Raum.',
     s2Badge: 'Kritik weicht · Vorbild strahlt',
-    /* Szene 2: Robert Hartley 1986 inkl. Original-Pointe */
-    s3Kicker: 'Robert Hartley (1986)', s3Title: '„Das war ich gar nicht!“',
-    s3Lead: '„Das hat die kluge Person gemacht!“ – Was hilft dir bei innerer Kritik?',
+    /* Szene 2: Robert Hartley 1986 inkl. Original-Pointe (erst auf Voice-Cue aufgedeckt!) */
+    s3Kicker: 'Robert Hartley (1986)', s3Title: 'Als wärst du jemand anders.',
+    s3Lead: 'Hör erst kurz, was in Robert Hartleys Versuch passierte – und wähle dann.',
     s3QuoteCard: '„Das war ich gar nicht – das hat die kluge Person gemacht!“',
+    s3QuoteCue: ['protestierte', 0, 15.8],
     s3OptA: 'Kurz Abstand zum Zweifel', s3OptB: 'In ein Vorbild schlüpfen',
-    s3Next: 'Person als Vorbild wählen', s3Skip: 'Direkt weiter',
-    /* Szene 3: Echte PERSON waehlen (KEINE "Ruhige Hand"!) + aiSlot */
-    s4Kicker: 'Wer steht neben dir?', s4Title: 'Wähle eine echte Person.',
+    s3Next: 'Konkretes Vorbild wählen', s3Skip: 'Direkt weiter',
+    /* Szene 3: Konkrete PERSON waehlen (KEINE "Ruhige Hand"!) + aiSlot */
+    s4Kicker: 'Wer steht neben dir?', s4Title: 'Wähle dein Vorbild.',
     s4Lead: 'Kein abstraktes Wort – hol dir eine konkrete Person auf die Schulter.',
-    s4People: ['Elvis Presley', 'Mein Vorbild im Salon', 'Eine ruhige Meisterin', 'Eine gedachte Figur'],
+    s4People: [
+      { chip: 'Elvis Presley', badge: 'Elvis Presley', sentence: 'Elvis Presley', chatWith: 'Elvis Presley' },
+      { chip: 'Mein Vorbild im Salon', badge: 'dein Salon-Vorbild', sentence: 'dein Vorbild im Salon', chatWith: 'deinem Salon-Vorbild' },
+      { chip: 'Eine ruhige Meisterin', badge: 'ruhige Meisterin', sentence: 'eine ruhige Meisterin', chatWith: 'einer ruhigen Meisterin' },
+      { chip: 'Eine gedachte Figur', badge: 'deine Figur', sentence: 'deine gedachte Figur', chatWith: 'deiner gedachten Figur' },
+    ],
     s4CustomPh: 'Oder eigener Name / eigene Person ...',
     s4AiLabel: 'Maia holt dein Vorbild her',
     s4AiFallback: (p) => `Starkes Bild: Stell dir kurz vor, wie ${p} ganz gelassen an deinen Platz tritt – Schultern weich, klarer Blick, noch bevor sich die Hand bewegt.`,
-    s4Next: 'Zur Vorbild-Mini-Sourance',
-    /* Szene 4: Echte Vorbild-Mini-Sourance mit Trance-Stimme (Patrick / Jerry B.) + echten Pausen */
-    s5Kicker: 'Vorbild-Mini-Sourance · Trance-Stimme', s5Title: 'Schlüpf kurz hinein.',
-    s5Lead: 'Augen weich werden lassen, zuhören – und einen Moment „so tun als ob“.',
+    s4Next: 'Zur kurzen Hör-Reise', s4Skip: 'Ohne Auswahl weiter',
+    /* Szene 4: Kurze gefuehrte Hoer-Reise mit ruhiger Stimme (Patrick / Jerry B.) + echten Pausen */
+    s5Kicker: 'Kurze Hör-Reise · Ruhig zuhören', s5Title: 'Schlüpf kurz hinein.',
+    s5Lead: 'Blick weich werden lassen, zuhören – und einen Moment „so tun als ob“.',
     s5Phases: ['1 / 3 · Vorbild spüren', '2 / 3 · Haltung & Hände sehen', '3 / 3 · Kurz hineinschlüpfen'],
     s5PauseLbl: (sec) => `Ruhig wirken lassen · ${sec} s`,
     s5DoneLbl: 'Du hast das Gefühl mitgenommen',
@@ -1201,6 +1205,7 @@ const COPY = {
     s6Lead: 'Setz gleich den ersten Handgriff in genau dieser gelassenen Präsenz.',
     s6BadgeFmt: (p) => `Du + ${p} = Wachstum`,
     s6DefaultPerson: 'dein Vorbild',
+    s6DefaultChatWith: 'deinem Vorbild',
     s6Btn: 'Fertig',
   },
   en: {
@@ -1218,19 +1223,19 @@ const COPY = {
       next: 'Next scene', close: 'Close', lang: 'Switch language', cc: 'Toggle captions',
       mute: 'Toggle sound', more: 'Menu', cam: 'Photo', send: 'Send',
     },
-    intro1: 'Good to see you. In this adventure, you invite one concrete person onto your shoulder – including a calm role-model mini-sourance.',
+    intro1: 'Good to see you. In this adventure, you invite one concrete person onto your shoulder – including a short, calm guided audio pause.',
     intro2: 'Before stepping into imitation next: want three calm minutes to try stepping right inside your role model’s stance?',
     cardBadge: (t) => `Interactive coaching · ${t} min · Audio`,
     cardDone: 'Completed · Be your role model',
     cardTitle: 'Be your role model',
-    cardDesc: 'Hartley’s famous twist, Elvis & real people as role models, and your calm trance-voice mini-sourance.',
+    cardDesc: 'Hartley’s famous twist, Elvis & concrete role models, and your short guided audio pause.',
     cardBtn: 'Start interactive coaching', cardReplay: 'Start again',
     cardShort: 'Quick read in chat', cardLater: 'Save for later',
     short1: 'The 30-second version for busy hands:',
     short2: 'In Robert Hartley’s 1986 study, children solved tough tasks as if they were someone especially smart – and protested in awe: “That was not me, that clever person did it!”',
     short3: 'Pick one real or imagined person today (like Elvis, a salon role model, or a calm master) and move for one beat as if you were them.',
     laterReply: 'Got it – I saved “Be your role model” for later. Continue whenever you are ready.',
-    afterOpenPicked: (s) => `Nicely done. With “${s.vorbild}” right beside you, your very next move starts far calmer. What gives away that posture first?`,
+    afterOpenPicked: (s) => `Nicely done. With ${s.vorbild_chat} right beside you, your very next move starts far calmer. What gives away that posture first?`,
     afterOpenDefault: 'Nicely done. Which person will you bring onto your shoulder for your next tricky cut?',
     afterOpenShort: 'Which person will you bring onto your shoulder for your next tricky cut?',
     reflChipsPicked: [
@@ -1265,21 +1270,27 @@ const COPY = {
     s2Lead: 'Your inner critic tries to shrink you – your role model opens space.',
     s2Badge: 'Critic fades · Role model shines',
     /* Scene 2 */
-    s3Kicker: 'Robert Hartley (1986)', s3Title: '“That was not me!”',
-    s3Lead: '“That clever person did it!” – What helps you most with inner doubt?',
+    s3Kicker: 'Robert Hartley (1986)', s3Title: 'As if you were someone else.',
+    s3Lead: 'Listen first to what happened in Robert Hartley’s study – then choose.',
     s3QuoteCard: '“That was not me – that clever person did it!”',
+    s3QuoteCue: ['protested', 0, 16.4],
     s3OptA: 'Step back from doubt', s3OptB: 'Step into a role model',
-    s3Next: 'Choose a real person', s3Skip: 'Continue',
+    s3Next: 'Choose your role model', s3Skip: 'Continue',
     /* Scene 3 */
-    s4Kicker: 'Who stands beside you?', s4Title: 'Pick a real person.',
+    s4Kicker: 'Who stands beside you?', s4Title: 'Choose your role model.',
     s4Lead: 'No abstract traits – invite one concrete person onto your shoulder.',
-    s4People: ['Elvis Presley', 'My salon role model', 'A calm master', 'An imagined character'],
+    s4People: [
+      { chip: 'Elvis Presley', badge: 'Elvis Presley', sentence: 'Elvis Presley', chatWith: 'Elvis Presley' },
+      { chip: 'My salon role model', badge: 'your salon role model', sentence: 'your salon role model', chatWith: 'your salon role model' },
+      { chip: 'A calm master', badge: 'a calm master', sentence: 'a calm master', chatWith: 'a calm master' },
+      { chip: 'An imagined character', badge: 'your character', sentence: 'your imagined character', chatWith: 'your imagined character' },
+    ],
     s4CustomPh: 'Or type a real name / person ...',
     s4AiLabel: 'Maia brings your role model in',
     s4AiFallback: (p) => `Vivid picture: imagine ${p} stepping calmly up to your station – shoulders easy, clear eyes, even before the first move starts.`,
-    s4Next: 'Start role-model sourance',
+    s4Next: 'Start guided audio pause', s4Skip: 'Continue without picking',
     /* Scene 4 */
-    s5Kicker: 'Role-model mini-sourance · Trance voice', s5Title: 'Step inside for a beat.',
+    s5Kicker: 'Guided audio pause · Listen calmly', s5Title: 'Step inside for a beat.',
     s5Lead: 'Soften your gaze, listen slowly – and playfully act “as if”.',
     s5Phases: ['1 / 3 · Picture your role model', '2 / 3 · See their stance & hands', '3 / 3 · Step gently inside'],
     s5PauseLbl: (sec) => `Let it settle calmly · ${sec} s`,
@@ -1291,6 +1302,7 @@ const COPY = {
     s6Lead: 'Begin your very next motion from this calm, playful presence.',
     s6BadgeFmt: (p) => `You + ${p} = Growth`,
     s6DefaultPerson: 'your role model',
+    s6DefaultChatWith: 'your role model',
     s6Btn: 'Done',
   },
 };
@@ -2022,7 +2034,14 @@ function showAfterFlow() {
   addMsg('maia', openMsg);
   const chips = el('div', 'chips');
   activeChipsEl = chips;
-  const list = (summary && watched && c.reflChipsPicked) ? c.reflChipsPicked : c.reflChipsDefault;
+function resolveReflList(cur, sum) {
+  if (sum && watched && cur.reflChipsPicked) {
+    return typeof cur.reflChipsPicked === 'function' ? cur.reflChipsPicked(sum) : cur.reflChipsPicked;
+  }
+  return cur.reflChipsDefault;
+}
+
+  const list = resolveReflList(c, summary);
   list.forEach(([label], idx) => {
     const b = el('button', 'chip', label); b.type = 'button';
     b.onclick = () => {
@@ -2035,7 +2054,7 @@ function showAfterFlow() {
       setTimeout(() => {
         if (g !== chatGen) return;
         const curSum = (typeof getUnitSummary === 'function') ? getUnitSummary() : null;
-        const curList = (curSum && watched && T().reflChipsPicked) ? T().reflChipsPicked : T().reflChipsDefault;
+        const curList = resolveReflList(T(), curSum);
         const rep = (curList[idx] && curList[idx][1]) ? curList[idx][1] : T().reflFreeReply;
         addMsg('maia', rep);
         setTimeout(() => { if (g === chatGen) addRatingCard(); }, 340);
@@ -2184,21 +2203,30 @@ function syncChromeText() {
 
 /* ==================== UNIT 07 v2 BESPOKE ENGINE (REAL PERSON + TRANCE VOICE!) ==================== */
 let u07S2Choice = -1;
-let u07PersonIdx = 0;
+let u07S2QuoteShown = false;
+let u07PersonIdx = -1;
 let u07PersonCustom = '';
 let u07AiReply = '';
 let u07TranceStep = 0; // 0, 1, 2
 let u07TrancePhase = 'speak'; // 'speak' | 'pause' | 'done'
 let u07TranceClock = 0;
-let u07PauseDur = 3.0;
+let u07PauseDur = 4.5;
 
-function getPerson(l = lang) {
-  if (u07PersonIdx === -1 && u07PersonCustom) return u07PersonCustom;
-  const list = (COPY[l] || COPY[LANGS[0]]).s4People || [];
-  return list[u07PersonIdx] || list[0] || (COPY[l] || COPY[LANGS[0]]).s6DefaultPerson;
+function getPersonObj(l = lang) {
+  const c = COPY[l] || COPY[LANGS[0]];
+  if (u07PersonIdx === -1 && u07PersonCustom) {
+    return { chip: u07PersonCustom, badge: u07PersonCustom, sentence: u07PersonCustom, chatWith: `${c.quoteOpen}${u07PersonCustom}${c.quoteClose}` };
+  }
+  const list = c.s4People || [];
+  if (u07PersonIdx >= 0 && list[u07PersonIdx]) return list[u07PersonIdx];
+  return { chip: '', badge: c.s6DefaultPerson, sentence: c.s6DefaultPerson, chatWith: c.s6DefaultChatWith };
 }
+function getPerson(l = lang) { return getPersonObj(l).badge; }
 function getUnitSummary(l = lang) {
-  return { vorbild: getPerson(l), eigenes_vorbild: u07PersonIdx === -1 && !!u07PersonCustom };
+  const p = getPersonObj(l);
+  const picked = (u07PersonIdx >= 0) || (u07PersonIdx === -1 && !!u07PersonCustom);
+  if (!picked) return null;
+  return { vorbild: p.badge, vorbild_chat: p.chatWith, eigenes_vorbild: u07PersonIdx === -1 && !!u07PersonCustom };
 }
 function getSoloSummaryPills(l = lang) {
   const c = COPY[l] || COPY[LANGS[0]];
@@ -2206,7 +2234,7 @@ function getSoloSummaryPills(l = lang) {
 }
 function unitOnLangChange() { u07AiReply = ''; }
 function unitResetState() {
-  u07S2Choice = -1; u07PersonIdx = 0; u07PersonCustom = ''; u07AiReply = '';
+  u07S2Choice = -1; u07S2QuoteShown = false; u07PersonIdx = -1; u07PersonCustom = ''; u07AiReply = '';
   u07TranceStep = 0; u07TrancePhase = 'speak'; u07TranceClock = 0;
 }
 function getDurs(l = lang) {
@@ -2217,7 +2245,7 @@ function getDurs(l = lang) {
     Math.ceil(0.35 + d('s02_' + l, 16.5) + 1.6),
     Math.max(24, Math.ceil(0.35 + d('s03_' + l, 20.0) + d('s03_b_' + l, 8.0))),
     Math.max(22, Math.ceil(0.35 + d('s04_' + l, 16.0) + 8.0)),
-    Math.ceil(0.5 + d('s05_t1_' + l, 12.0) + 3.0 + d('s05_t2_' + l, 12.0) + 3.5 + d('s05_t3_' + l, 14.0) + 2.5),
+    Math.ceil(0.5 + d('s05_t1_' + l, 12.0) + 4.5 + d('s05_t2_' + l, 12.0) + 5.0 + d('s05_t3_' + l, 14.0) + 4.0),
     Math.ceil(0.35 + d('s06_' + l, 15.0) + 1.6),
   ];
 }
@@ -2243,13 +2271,14 @@ function unitLoadScene(idx, preserveState) {
     const sc = makeStoryCard(c.s2Badge, '');
     if (sc) $('scVisual').append(sc);
     setSub('');
-    if (!preserveState) AUDIO.schedule([{ cid: 's02_' + lang, delay: 0.35 }]);
+    AUDIO.schedule([{ cid: 's02_' + lang, delay: 0.35 }]);
     return;
   }
 
   /* SZENE 2: Robert Hartley (1986) inkl. Original-Pointe! */
   if (idx === 2) {
     $('floorDisc').style.opacity = '0';
+    if (!preserveState) { u07S2Choice = -1; u07S2QuoteShown = false; }
     setHead(c.s3Kicker, c.s3Title, c.s3Lead);
     const figs = el('div', 'figs');
     figs.style.marginTop = compact ? '-18px' : '-4px';
@@ -2258,11 +2287,13 @@ function unitLoadScene(idx, preserveState) {
     $('scVisual').append(figs);
     setSub('');
 
+    if (!preserveState) u07S2QuoteShown = false;
     const ui = el('div', 'w1-ui');
-    const qCard = el('div', 'w1-quote-chip', c.s3QuoteCard);
+    const qCard = el('div', 'w1-quote-chip', c.s3QuoteCard); qCard.id = 'u07HartleyQuote';
+    qCard.hidden = !u07S2QuoteShown && u07S2Choice < 0 && !prefersReducedMotion();
     const row = el('div', 'pill-row');
     const bA = el('button', 'sm-pill', c.s3OptA); bA.type = 'button';
-    const bB = el('button', 'sm-pill solid', c.s3OptB); bB.type = 'button';
+    const bB = el('button', 'sm-pill', c.s3OptB); bB.type = 'button';
     row.append(bA, bB);
     const nextBtn = el('button', 'btn-primary w1-btn', c.s3Next); nextBtn.type = 'button'; nextBtn.id = 'u07S2Next';
     nextBtn.hidden = u07S2Choice < 0;
@@ -2271,7 +2302,8 @@ function unitLoadScene(idx, preserveState) {
     skipBtn.onclick = () => loadScene(3);
 
     const pick = (i) => {
-      u07S2Choice = i; row.hidden = true; skipBtn.hidden = true; nextBtn.hidden = false;
+      u07S2Choice = i; u07S2QuoteShown = true; qCard.hidden = false;
+      row.hidden = true; skipBtn.hidden = true; nextBtn.hidden = false;
       AUDIO.unlock(); SFX.swoosh(2);
       AUDIO.playNow((i === 0 ? 's03_a_' : 's03_b_') + lang);
     };
@@ -2280,7 +2312,8 @@ function unitLoadScene(idx, preserveState) {
     if (u07S2Choice >= 0) { row.hidden = true; skipBtn.hidden = true; }
     ui.append(qCard, row, nextBtn, skipBtn);
     $('scOverlay').append(ui);
-    if (!preserveState) AUDIO.schedule([{ cid: 's03_' + lang, delay: 0.35 }]);
+    if (!preserveState || u07S2Choice < 0) AUDIO.schedule([{ cid: 's03_' + lang, delay: 0.35 }]);
+    else AUDIO.schedule([{ cid: (u07S2Choice === 0 ? 's03_a_' : 's03_b_') + lang, delay: 0.25 }]);
     return;
   }
 
@@ -2297,21 +2330,33 @@ function unitLoadScene(idx, preserveState) {
     const aiTxt = el('div', '', u07AiReply);
     aiBox.append(aiHead, aiTxt);
 
-    const onPersonPicked = async (label, clipKey) => {
+    const onPersonPicked = async (pObj, clipKey) => {
       const cur = T();
-      emitAppEvent('vorbild_gewaehlt', { vorbild: label });
+      emitAppEvent('vorbild_gewaehlt', { vorbild: pObj.badge });
       AUDIO.unlock(); SFX.swoosh(2);
       if (AUDIO_DATA[clipKey + '_' + lang]) AUDIO.playNow(clipKey + '_' + lang);
-      const res = await callAiSlot({ slot: 'u07_rolemodel', input: label, fallback: cur.s4AiFallback(label) });
+      const res = await callAiSlot({ slot: 'u07_rolemodel', input: pObj.sentence, fallback: cur.s4AiFallback(pObj.sentence) });
       if (!res || res.stale) return;
       u07AiReply = res.reply; aiTxt.textContent = res.reply; aiBox.hidden = false;
     };
 
+    const nextBtn = el('button', 'btn-primary w1-btn', c.s4Next); nextBtn.type = 'button'; nextBtn.id = 'u07S3Next';
+    const skipBtn = el('button', 'skip-link', c.s4Skip); skipBtn.type = 'button';
+    skipBtn.onclick = () => loadScene(4);
+    const syncS3Buttons = () => {
+      const hasPick = u07PersonIdx >= 0 || !!u07PersonCustom;
+      nextBtn.hidden = !hasPick;
+      skipBtn.hidden = hasPick;
+    };
+
     const renderPeople = () => {
       pRow.replaceChildren();
-      T().s4People.forEach((lbl, i) => {
-        const b = el('button', 'w1-chip mint' + (u07PersonIdx === i ? ' on' : ''), lbl); b.type = 'button';
-        b.onclick = () => { u07PersonIdx = i; u07PersonCustom = ''; cIn.value = ''; renderPeople(); onPersonPicked(lbl, 's04_r' + i); };
+      T().s4People.forEach((pObj, i) => {
+        const b = el('button', 'w1-chip mint' + (u07PersonIdx === i ? ' on' : ''), pObj.chip); b.type = 'button';
+        b.onclick = () => {
+          u07PersonIdx = i; u07PersonCustom = ''; cIn.value = '';
+          renderPeople(); syncS3Buttons(); onPersonPicked(pObj, 's04_r' + i);
+        };
         pRow.append(b);
       });
     };
@@ -2324,20 +2369,24 @@ function unitLoadScene(idx, preserveState) {
       e.preventDefault();
       const raw = cIn.value.trim().slice(0, 34);
       if (!raw) return;
-      u07PersonCustom = raw; u07PersonIdx = -1; renderPeople(); onPersonPicked(raw, 's04_rc');
+      u07PersonCustom = raw; u07PersonIdx = -1;
+      renderPeople(); syncS3Buttons(); onPersonPicked(getPersonObj(), 's04_rc');
     };
     cForm.append(cIn, cBtn);
     renderPeople();
+    syncS3Buttons();
     card.append(pRow, cForm, aiBox);
 
-    const nextBtn = el('button', 'btn-primary w1-btn', c.s4Next); nextBtn.type = 'button'; nextBtn.id = 'u07S3Next';
     nextBtn.onclick = () => {
-      if (cIn.value.trim()) { u07PersonCustom = cIn.value.trim().slice(0, 34); u07PersonIdx = -1; }
+      if (cIn.value.trim() && cIn.value.trim().slice(0, 34) !== u07PersonCustom) {
+        u07PersonCustom = cIn.value.trim().slice(0, 34); u07PersonIdx = -1;
+        emitAppEvent('vorbild_gewaehlt', { vorbild: u07PersonCustom });
+      }
       loadScene(4);
     };
-    ui.append(card, nextBtn);
+    ui.append(card, nextBtn, skipBtn);
     $('scOverlay').append(ui);
-    if (!preserveState) AUDIO.schedule([{ cid: 's04_' + lang, delay: 0.35 }]);
+    if (!preserveState || (u07PersonIdx < 0 && !u07PersonCustom)) AUDIO.schedule([{ cid: 's04_' + lang, delay: 0.35 }]);
     return;
   }
 
@@ -2357,14 +2406,15 @@ function unitLoadScene(idx, preserveState) {
     const nextBtn = el('button', 'btn-primary w1-btn', c.s5Next); nextBtn.type = 'button'; nextBtn.id = 'u07S4Next';
     nextBtn.hidden = u07TrancePhase !== 'done';
     nextBtn.onclick = () => loadScene(5);
-    const skipBtn = el('button', 'skip-link', c.s5Skip); skipBtn.type = 'button';
+    const skipBtn = el('button', 'skip-link', c.s5Skip); skipBtn.type = 'button'; skipBtn.id = 'u07S4Skip';
+    skipBtn.hidden = u07TrancePhase === 'done';
     skipBtn.onclick = () => loadScene(5);
     ui.append(badge, dots, pill, nextBtn, skipBtn);
     $('scOverlay').append(ui);
 
     const startTranceStep = (s, silent = false) => {
       u07TranceStep = s; u07TrancePhase = 'speak'; u07TranceClock = 0;
-      u07PauseDur = s === 1 ? 3.5 : 3.0;
+      u07PauseDur = s === 0 ? 4.5 : (s === 1 ? 5.0 : 4.0);
       dotEls.forEach((d, i) => d.classList.toggle('on', i <= s));
       pill.lastChild.textContent = T().s5Phases[s];
       pill.classList.remove('active'); pill.classList.add('mint');
@@ -2374,8 +2424,12 @@ function unitLoadScene(idx, preserveState) {
     if (u07TrancePhase === 'done') {
       dotEls.forEach((d) => d.classList.add('on'));
       pill.lastChild.textContent = c.s5DoneLbl;
+    } else if (preserveState && u07TrancePhase === 'pause') {
+      dotEls.forEach((d, i) => d.classList.toggle('on', i <= u07TranceStep));
+      pill.classList.add('active'); pill.classList.remove('mint');
+      pill.lastChild.textContent = c.s5PauseLbl(Math.max(1, Math.ceil(u07PauseDur - u07TranceClock)));
     } else {
-      startTranceStep(u07TranceStep, preserveState && u07TrancePhase === 'pause');
+      startTranceStep(u07TranceStep, false);
     }
 
     // Gentle breathing golden aura canvas behind the Sourance
@@ -2419,14 +2473,20 @@ function unitLoadScene(idx, preserveState) {
     btn.onclick = () => closePlayer(true);
     $('scOverlay').append(badge, btn);
     setSub('');
-    if (!preserveState) AUDIO.schedule([{ cid: 's06_' + lang, delay: 0.35 }]);
+    AUDIO.schedule([{ cid: 's06_' + lang, delay: 0.35 }]);
   }
 }
 
-function unitTickScene({ dt, durs, cap, canAutoNext }) {
+function unitTickScene({ dt, durs, voiceElapsed, cap, canAutoNext }) {
   if (pScene === 0 && canAutoNext(durs[0], 's01_' + lang)) loadScene(1);
   else if (pScene === 1 && canAutoNext(durs[1], 's02_' + lang)) loadScene(2);
-  else if (pScene === 4 && !pPaused) {
+  else if (pScene === 2 && !u07S2QuoteShown && !pPaused) {
+    const cueAt = cueTime('s03_' + lang, T().s3QuoteCue, 0.35);
+    if (voiceElapsed >= cueAt) {
+      u07S2QuoteShown = true;
+      const qc = $('u07HartleyQuote'); if (qc) qc.hidden = false;
+    }
+  } else if (pScene === 4 && !pPaused) {
     if (u07TrancePhase === 'speak') {
       u07TranceClock += dt;
       const cid = `s05_t${u07TranceStep + 1}_${lang}`;
@@ -2447,9 +2507,10 @@ function unitTickScene({ dt, durs, cap, canAutoNext }) {
           window._u07StartTrance(u07TranceStep + 1, false);
         } else {
           u07TrancePhase = 'done';
-          SFX.swoosh(3);
+          SFX.synapseEcho();
           if (p) { p.classList.remove('active'); p.classList.add('mint'); p.lastChild.textContent = T().s5DoneLbl; }
           const nb = $('u07S4Next'); if (nb) nb.hidden = false;
+          const sb = $('u07S4Skip'); if (sb) sb.hidden = true;
         }
       }
     }
@@ -2589,13 +2650,16 @@ let pRaf = 0;
 let pLast = 0;
 let pCleanup = null;
 let activeLongAudio = null;
+let activeLongAudioBtn = null;
 let userTilted = false;
 let tiltX = 0, tiltY = 0, tgtX = 0, tgtY = 0;
 
 function stopLongAudio() {
   if (activeLongAudio) {
     try { activeLongAudio.pause(); activeLongAudio.currentTime = 0; } catch (e) {}
+    if (activeLongAudioBtn) activeLongAudioBtn.innerHTML = iconPlay(true);
     activeLongAudio = null;
+    activeLongAudioBtn = null;
   }
 }
 
@@ -2661,8 +2725,10 @@ function buildLongAudioCard({ src, srcs, title, sub, durLabel }) {
     } else {
       stopLongAudio();
       AUDIO.stopVoice();
+      setSub('');
       AUDIO.setFrozen(true);
       activeLongAudio = a;
+      activeLongAudioBtn = btn;
       btn.innerHTML = iconPlay(false);
       const pr = a.play();
       if (pr && pr.catch) pr.catch(() => { btn.innerHTML = iconPlay(true); AUDIO.setFrozen(false); });
@@ -2929,6 +2995,8 @@ function loop(now) {
     if (pScene === 0 && cap.cid === 's01_' + lang && cap.t < s0QuoteEndT - 0.14) setSub('');
     else if (typeof unitSuppressSub === 'function' && unitSuppressSub()) setSub('');
     else renderKineticSub(cap.cid, cap.t);
+  } else if (!AUDIO.isVoiceBusy()) {
+    setSub('');
   }
 
   tiltX += (tgtX - tiltX) * 0.12;
@@ -3020,9 +3088,25 @@ function closePlayer(completed = false) {
   window.addEventListener('pointerup', () => { drag = false; tgtX = 0; tgtY = 0; });
 })();
 
+function unpausePlayer() {
+  if (!pPaused) return;
+  pPaused = false;
+  AUDIO.setPaused(false);
+  const pb = $('plPlay');
+  if (pb) {
+    pb.innerHTML = iconPlay(false);
+    pb.setAttribute('aria-label', T().aria.pause);
+  }
+}
+
 $('plPlay').onclick = () => {
   AUDIO.unlock(); pPaused = !pPaused;
   AUDIO.setPaused(pPaused);
+  if (pPaused && activeLongAudio && !activeLongAudio.paused) {
+    try { activeLongAudio.pause(); } catch (e) {}
+    if (activeLongAudioBtn) activeLongAudioBtn.innerHTML = iconPlay(true);
+    AUDIO.setFrozen(false);
+  }
   $('plPlay').innerHTML = iconPlay(pPaused);
   $('plPlay').setAttribute('aria-label', pPaused ? T().aria.play : T().aria.pause);
 };

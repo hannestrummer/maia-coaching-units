@@ -967,7 +967,7 @@ const COPY = {
     rateSaved: "Feedback gespeichert",
     nextStep: "Weiter zu Schritt 3: - = + Technik",
     nextReply: "Sehr gut – hier geht dein Abenteuer mit der neuen Technik ruhig weiter.",
-    chatFallback: "Danke dir. Starte gern oben das interaktive Coaching – oder schreib mir, in welcher Lernphase du dich gerade spürst.",
+    chatFallback: "Danke dir. Starte gern oben das kurze Coaching – oder schreib mir, in welcher Lernphase du dich gerade spürst.",
     chatFallbackAfter: "Danke dir – wenn du bereit bist, tippe einfach unten auf den nächsten Schritt.",
     camReply: "In diesem Schritt brauchst du noch kein Foto. Das kommt erst später beim Foto-Check.",
     deskTheme: (d) => d ? "Hell" : "Dunkel",
@@ -1008,12 +1008,12 @@ const COPY = {
     s5LeadWatch: "Erst kurz zuhören – dann ruhig mitmachen.",
     s5LeadHold: "Jetzt du – lass dir ruhig Zeit.",
     s5LeadDone: "Genau so wird Übung zu deiner zweiten Natur.",
-    s5PillWatch: "Erst zuhören & schauen ...",
+    s5PillWatch: "Erst kurz zuhören ...",
     s5PillHold: (sec) => `Ruhig spüren · ${sec} s`,
     s5BtnDone: "Gespürt",
     s5Skip: "Überspringen",
     s5AnchorDefault: "Schritt für Schritt",
-    s6Kicker: "Bereit für - = +",
+    s6Kicker: "Bereit für den nächsten Griff",
     s6Title: "Es wächst in dir.",
     s6Lead: "Bleib freundlich dran – deine Hände speichern mehr, als du denkst.",
     s6Btn: 'Fertig',
@@ -1082,7 +1082,7 @@ const COPY = {
     rateSaved: "Feedback saved",
     nextStep: "Continue to Step 3: - = + Technique",
     nextReply: "Great – your adventure continues calmly right into the next technique.",
-    chatFallback: "Thank you. Start the interactive coaching above whenever you like – or tell me which stage you feel in right now.",
+    chatFallback: "Thank you. Start the coaching above whenever you like – or tell me which stage you feel in right now.",
     chatFallbackAfter: "Thank you – whenever you are ready, simply tap the next step below.",
     camReply: "No photo needed in this step yet. That comes later during the photo check.",
     deskTheme: (d) => d ? "Light" : "Dark",
@@ -1123,12 +1123,12 @@ const COPY = {
     s5LeadWatch: "Listen first – then join in calmly.",
     s5LeadHold: "Your turn – take your time.",
     s5LeadDone: "That is how practice becomes second nature.",
-    s5PillWatch: "Listen & watch first ...",
+    s5PillWatch: "Listen first ...",
     s5PillHold: (sec) => `Feel it calmly · ${sec} s`,
     s5BtnDone: "Felt it",
     s5Skip: "Skip",
     s5AnchorDefault: "Step by step",
-    s6Kicker: "Ready for - = +",
+    s6Kicker: "Ready for the next move",
     s6Title: "Growing inside you.",
     s6Lead: "Stay kindly in motion – your hands remember more than you think.",
     s6Btn: 'Done',
@@ -1858,7 +1858,7 @@ function showAfterFlow() {
   const picks = getPickedItems();
   const openMsg = (usedShort && !watched)
     ? c.afterOpenShort
-    : (picks.length ? c.afterOpenPicked(picks[0]) : c.afterOpenDefault);
+    : (picks.length === 1 ? c.afterOpenPicked(picks[0]) : c.afterOpenDefault);
   addMsg('maia', openMsg);
   const chips = el('div', 'chips');
   activeChipsEl = chips;
@@ -2051,7 +2051,10 @@ function getPickedItems(l = lang) {
   return out;
 }
 function getSoloSummaryPills(l = lang) {
-  return getPickedItems(l).slice(0, 3).map((text, i) => ({ text, mint: i % 2 === 1 }));
+  const picks = getPickedItems(l);
+  const c = COPY[l] || COPY[LANGS[0]];
+  const shown = picks.length === 1 ? picks : [c.s5AnchorDefault];
+  return shown.map((text, i) => ({ text, mint: i % 2 === 1 }));
 }
 function cueTime(cid, spec, offset = 0.35) {
   if (!Array.isArray(spec) || spec.length < 3) return offset;
@@ -2547,7 +2550,7 @@ function loadScene(idx, preserveState = false) {
     setHead(c.s3KickerA, c.s3TitleA, c.s3LeadA);
     const row = el('div', 'choice-row');
     const bA = el('button', 'sm-pill', c.s3OptA); bA.type = 'button'; bA.id = 's2OptA';
-    const bB = el('button', 'sm-pill mint', c.s3OptB); bB.type = 'button'; bB.id = 's2OptB';
+    const bB = el('button', 'sm-pill', c.s3OptB); bB.type = 'button'; bB.id = 's2OptB';
     const skip = el('button', 'skip-link', c.s3Skip); skip.type = 'button';
     s2ChoiceRow = row;
 
@@ -2718,6 +2721,7 @@ function loadScene(idx, preserveState = false) {
         metaEl.classList.toggle('full', pickedIdx.size === cur.s4Items.length);
       }
       nextBtn.hidden = (pickedIdx.size === 0 && !s3CustomVal);
+      skipBtn.hidden = !nextBtn.hidden;
     };
 
     if (isCustom3) {
@@ -2774,7 +2778,7 @@ function loadScene(idx, preserveState = false) {
     $('floorDisc').style.opacity = '0';
     const anchorRow = el('div', 'ux-anchor'); anchorRow.id = 's4Anchor';
     const picks = getPickedItems();
-    anchorRow.append(el('span', 'ux-dia'), el('span', '', picks.length ? picks.slice(0, 2).join(' · ') : c.s5AnchorDefault));
+    anchorRow.append(el('span', 'ux-dia'), el('span', '', picks.length === 1 ? picks[0] : c.s5AnchorDefault));
 
     const pill = el('div', 'ux-phase'); pill.id = 's4Pill';
     const dot = el('span', 'ux-dot');
@@ -2809,7 +2813,7 @@ function loadScene(idx, preserveState = false) {
       skip.hidden = true;
       const ld = $('scHeadWrap').querySelector('.sc-lead');
       if (ld) ld.textContent = T().s5LeadDone;
-      SFX.chime();
+      SFX.synapseEcho();
     };
 
     s4StartRound = (rIdx, resumeHold = false) => {
@@ -2892,7 +2896,8 @@ function loadScene(idx, preserveState = false) {
     figs.append(makeFig('maia', 'bob-a', -fx, 10, 0.92), makeFig('salma', 'bob-b', fx, 10, 0.92));
     $('scVisual').append(figs);
 
-    const pills = getPickedItems().slice(0, 3);
+    const rawPicks = getPickedItems();
+    const pills = rawPicks.length === 1 ? rawPicks : (rawPicks.length ? [c.s5AnchorDefault] : []);
     if (pills.length) {
       const pw = el('div', 'ux-fin-pills'); pw.id = 's5Pills';
       pills.forEach((txt, i) => {
@@ -2988,8 +2993,7 @@ function loop(now) {
     if (s2State === 'ask') {
       if (!s2AskGlowed && voiceElapsed >= s2AskGlowAt) {
         s2AskGlowed = true;
-        const b = s2ChoiceRow && s2ChoiceRow.querySelector('#s2OptB');
-        if (b) b.classList.add('glow');
+        if (s2ChoiceRow) s2ChoiceRow.querySelectorAll('.sm-pill').forEach((b) => b.classList.add('glow'));
       }
     } else if (s2State === 'done' && !pPaused) {
       s2ReplyClock += dt;

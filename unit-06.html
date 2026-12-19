@@ -121,7 +121,7 @@ img{display:block;max-width:100%}
 .k-more{width:32px;height:32px;border-radius:999px;display:grid;place-items:center;color:var(--soft)}
 .k-more:hover{background:var(--field)}
 
-.prog-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:9px}
+.prog-bars{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:9px}
 .prog-bars span{height:4px;border-radius:999px;background:var(--line);transition:background .35s}
 .prog-bars span.done{background:var(--salma)}
 .prog-bars span.now{background:var(--maia)}
@@ -911,9 +911,7 @@ input,textarea{font-size:max(16px, 1rem)}
           </button>
         </div>
       </div>
-      <div class="prog-bars" id="progBars" aria-hidden="true">
-        <span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span><span></span>
-      </div>
+      <div class="prog-bars" id="progBars" aria-hidden="true"><span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     </header>
 
     <div class="pop-menu" id="popMenu" hidden>
@@ -1128,7 +1126,7 @@ const COPY = {
       next: 'Nächste Szene', close: 'Schließen', lang: 'Sprache wechseln', cc: 'Untertitel umschalten',
       mute: 'Ton umschalten', more: 'Menü', cam: 'Foto', send: 'Senden',
     },
-    intro1: 'Schön, dass du da bist. In diesem Abenteuer spürst du mit zwei schnellen Selbsttests, wie viel leichter du lernst, wenn alle Sinne wach sind.',
+    intro1: 'Schön, dass du da bist. In diesem Abenteuer spürst du mit zwei kleinen Experimenten, wie viel leichter du lernst, wenn alle Sinne wach sind.',
     intro2: 'Bevor du gleich Papier schneidest: Bist du bereit für ein 5-Sekunden-Experiment und eine Winter-Geschichte im Schnee?',
     cardBadge: (t) => `Interaktives Coaching · ${t} Min · Ton`,
     cardDone: 'Erlebt · Mit allen Sinnen',
@@ -1140,7 +1138,9 @@ const COPY = {
     short2: 'Halt dir 5 Sekunden die Ohren zu – sofort merkst du, wie viel ein einziger Sinn trägt. Und in der Winter-Geschichte lernten die Kinder im Schnee beim Schaufeln viel schneller als still am Tisch.',
     short3: 'Warum? Weil Augen, Ohren, Stimme und eigene Bewegung zusammenspielen. Genau so startest du gleich ins Papierschneiden.',
     laterReply: 'Alles klar – ich habe dir „Mit allen Sinnen“ für unterwegs gemerkt. Dann startest du hier direkt weiter.',
-    afterOpenPicked: (s) => `Schön gemacht. Du hast alle vier Sinne geweckt (und den ${s.ohren}-Effekt gespürt). Welcher Sinn hilft dir gleich beim Papierschneiden am stärksten?`,
+    afterOpenPicked: (s) => s.ohren
+      ? `Schön gemacht. Du hast alle vier Sinne geweckt – und beim Ohren-Zuhalten direkt gemerkt: „${s.ohren}“. Welcher Sinn hilft dir gleich beim Papierschneiden am stärksten?`
+      : 'Schön gemacht. Du hast alle vier Sinne geweckt. Welcher Sinn hilft dir gleich beim Papierschneiden am stärksten?',
     afterOpenDefault: 'Schön gemacht. Welcher deiner vier Sinne hilft dir beim nächsten Üben am meisten?',
     afterOpenShort: 'Welcher deiner vier Sinne hilft dir beim nächsten Üben am meisten?',
     reflChipsPicked: [
@@ -1171,9 +1171,10 @@ const COPY = {
     s1QuoteWords: ['Ich','habe','keine','besondere','Begabung,','sondern','bin','nur','leidenschaftlich','neugierig.'],
     s1QuoteKeys: ['neugierig'],
     /* Szene 1: Echtes 5-Sekunden-Ohren-Zuhalten-Experiment */
-    s2Kicker: 'Selbsttest · 5 Sekunden', s2Title: 'Halt dir die Ohren zu.',
-    s2Lead: 'Drück kurz beide Hände fest über deine Ohren und spür die Stille.',
+    s2Kicker: 'Mini-Experiment · 5 Sekunden', s2Title: 'Halt dir die Ohren zu.',
+    s2Lead: 'Leg beide Hände ruhig und ohne Druck über deine Ohren und spür die Stille.',
     s2StartBtn: '5 s Ohren zuhalten starten',
+    s2Prep: 'Hände jetzt über die Ohren ...',
     s2Running: (sec) => `Hände auf die Ohren · ${sec} s`,
     s2DoneQ: 'Wie hat sich dieser plötzliche Wechsel angefühlt?',
     s2Feels: ['Ungewohnt still', 'Plötzlich ganz eng', 'Erstaunlich ruhig'],
@@ -1182,16 +1183,18 @@ const COPY = {
     s3Kicker: 'Das „Nur 2“-Aha', s3Title: 'Wähle genau zwei.',
     s3Lead: 'Wenn du beim Lernen nur 2 Sinne behalten dürftest – welche nimmst du?',
     s3Senses: ['Hören', 'Sehen', 'Sprechen', 'Selbst tun'],
-    s3Hint: (n) => n < 2 ? `Noch ${2 - n} wählen` : 'Gemein, zwei wegzulassen, oder?',
+    s3Hint: (n, bumped) => bumped ? 'Immer nur zwei möglich – genau deshalb!' : (n < 2 ? `Noch ${2 - n} wählen` : 'Gemein, zwei wegzulassen, oder?'),
     s3AllBtn: 'Alle 4 zusammen einschalten!',
     s3AllDone: 'Alle 4 wach – so verankert sich Neues am tiefsten.',
     s3Next: 'Zur Winter-Geschichte',
     /* Szene 3: Vollstaendige Schneeschaufel-Geschichte + 3D Winterbild story-06.jpg */
     s4Kicker: 'Geschichte aus dem Winter', s4Title: 'Tisch oder Schneeschaufel?',
-    s4Lead: 'Zwei Gruppen lernten denselben Stoff. Welche merkte sich schneller mehr?',
-    s4Badge: 'Lernen in Bewegung im Schnee',
+    s4Lead: 'Zwei Kindergruppen lernten denselben Stoff. Welche merkte sich schneller mehr?',
+    s4Badge: 'Die Winter-Geschichte',
+    s4BadgeDone: 'Bewegung gewinnt',
     s4OptA: 'Still am Tisch sitzen', s4OptB: 'Draußen Schnee schaufeln',
-    s4ResTitle: 'Auflösung: Bewegung gewinnt!',
+    s4ResTitleA: 'Überraschung: Bewegung gewinnt!',
+    s4ResTitleB: 'Volltreffer: Bewegung gewinnt!',
     s4ResBody: 'Die Schaufel-Gruppe lernte spürbar schneller und sicherer als die stille Tisch-Gruppe – weil Hände und Körper aktiv mitlernten.',
     s4Next: 'Sinne an die Schere holen',
     /* Szene 4: 2-Schritt Papierschneiden-Wecken (KEINE 3x4-s-Schablone) */
@@ -1200,8 +1203,10 @@ const COPY = {
     s5Step1Btn: 'Gesagt & gehört',
     s5Step2K: 'Schritt 2 / 2 · Selbst tun', s5Step2T: 'Schere in der Luft.',
     s5Step2L: 'Zieh mit zwei Fingern in der Luft eine ruhige Papier-Schneidebewegung.',
+    s5Step2Listen: 'Erst kurz zuhören ...',
     s5Step2Hold: (sec) => `Ruhig in der Luft schneiden · ${sec} s`,
     s5Step2Done: 'Alle 4 Sinne sind wach!',
+    s5Step2Next: 'Weiter zum Abschluss',
     /* Szene 5: Finale */
     s6Kicker: 'Bereit fürs Papier', s6Title: 'Alle Sinne wach.',
     s6Lead: 'Schau hin, hör das leise Geräusch und spür den Schnitt in deiner Hand.',
@@ -1235,7 +1240,9 @@ const COPY = {
     short2: 'Cover your ears for 5 seconds – you immediately feel how much one single sense carries. And in the winter story, children studying while shoveling snow learned far faster than sitting still.',
     short3: 'Why? Eyes, ears, voice, and hands team up. Bring all four right into cutting paper next.',
     laterReply: 'Got it – I saved “With all senses” for later. Continue whenever you are ready.',
-    afterOpenPicked: (s) => `Nicely done. All four senses are wide awake (and you felt that ${s.ohren} shift). Which sense supports your paper cutting most?`,
+    afterOpenPicked: (s) => s.ohren
+      ? `Nicely done. All four senses are wide awake – and covering your ears showed you right away: “${s.ohren}”. Which sense supports your paper cutting most?`
+      : 'Nicely done. All four senses are wide awake. Which sense supports your paper cutting most?',
     afterOpenDefault: 'Nicely done. Which of your four senses helps you most in your next practice?',
     afterOpenShort: 'Which of your four senses helps you most in your next practice?',
     reflChipsPicked: [
@@ -1266,9 +1273,10 @@ const COPY = {
     s1QuoteWords: ['I','have','no','special','talent.','I','am','only','passionately','curious.'],
     s1QuoteKeys: ['curious'],
     /* Scene 1 */
-    s2Kicker: 'Self-test · 5 seconds', s2Title: 'Cover your ears.',
+    s2Kicker: 'Mini experiment · 5 seconds', s2Title: 'Cover your ears.',
     s2Lead: 'Press both hands gently over your ears for five quiet seconds.',
-    s2StartBtn: 'Start 5s ear test',
+    s2StartBtn: 'Start 5s ear experiment',
+    s2Prep: 'Hands over your ears now ...',
     s2Running: (sec) => `Hands over ears · ${sec} s`,
     s2DoneQ: 'How did that sudden silence feel?',
     s2Feels: ['Surprisingly quiet', 'Suddenly narrow', 'Unexpectedly calm'],
@@ -1277,26 +1285,30 @@ const COPY = {
     s3Kicker: 'The pick-only-2 aha', s3Title: 'Pick just two.',
     s3Lead: 'If you could keep only 2 senses for learning – which two come first?',
     s3Senses: ['Listening', 'Seeing', 'Speaking', 'Doing it'],
-    s3Hint: (n) => n < 2 ? `Pick ${2 - n} more` : 'Hard to leave two behind, right?',
+    s3Hint: (n, bumped) => bumped ? 'Only two allowed – that is the whole point!' : (n < 2 ? `Pick ${2 - n} more` : 'Hard to leave two behind, right?'),
     s3AllBtn: 'Switch all 4 on together!',
     s3AllDone: 'All 4 awake – that is when new things settle deepest.',
     s3Next: 'To the winter story',
     /* Scene 3 */
     s4Kicker: 'Winter story', s4Title: 'Desk or snow shovel?',
-    s4Lead: 'Two groups studied the exact same material. Who learned faster?',
-    s4Badge: 'Learning in motion in the snow',
+    s4Lead: 'Two groups of children studied the exact same material. Who learned faster?',
+    s4Badge: 'The winter story',
+    s4BadgeDone: 'Movement wins',
     s4OptA: 'Sitting still at desks', s4OptB: 'Shoveling snow outside',
-    s4ResTitle: 'Resolution: Movement wins!',
+    s4ResTitleA: 'Surprise: Movement wins!',
+    s4ResTitleB: 'Spot on: Movement wins!',
     s4ResBody: 'The snow-shoveling group learned noticeably faster and better than the desk group – because their hands and bodies learned along.',
     s4Next: 'Bring senses to scissors',
     /* Scene 4 */
     s5Step1K: 'Step 1 / 2 · See + Hear + Speak', s5Step1T: 'Look & say “Snip”.',
-    s5Step1L: 'Spot one clean line ahead and softly say “Snip, snip” twice.',
+    s5Step1L: 'Spot one clean line in front of you and softly say “Snip, snip” twice.',
     s5Step1Btn: 'Said & heard',
     s5Step2K: 'Step 2 / 2 · Doing it yourself', s5Step2T: 'Scissors in the air.',
     s5Step2L: 'Trace one calm paper-cutting motion through the air with two fingers.',
+    s5Step2Listen: 'Listen first ...',
     s5Step2Hold: (sec) => `Calm air-cut motion · ${sec} s`,
     s5Step2Done: 'All 4 senses are awake!',
+    s5Step2Next: 'Continue to finish',
     /* Scene 5 */
     s6Kicker: 'Ready for paper', s6Title: 'All senses awake.',
     s6Lead: 'Look closely, hear the gentle sound, and feel the glide in your hand.',
@@ -2032,7 +2044,14 @@ function showAfterFlow() {
   addMsg('maia', openMsg);
   const chips = el('div', 'chips');
   activeChipsEl = chips;
-  const list = (summary && watched && c.reflChipsPicked) ? c.reflChipsPicked : c.reflChipsDefault;
+function resolveReflList(cur, sum) {
+  if (sum && watched && cur.reflChipsPicked) {
+    return typeof cur.reflChipsPicked === 'function' ? cur.reflChipsPicked(sum) : cur.reflChipsPicked;
+  }
+  return cur.reflChipsDefault;
+}
+
+  const list = resolveReflList(c, summary);
   list.forEach(([label], idx) => {
     const b = el('button', 'chip', label); b.type = 'button';
     b.onclick = () => {
@@ -2045,7 +2064,7 @@ function showAfterFlow() {
       setTimeout(() => {
         if (g !== chatGen) return;
         const curSum = (typeof getUnitSummary === 'function') ? getUnitSummary() : null;
-        const curList = (curSum && watched && T().reflChipsPicked) ? T().reflChipsPicked : T().reflChipsDefault;
+        const curList = resolveReflList(T(), curSum);
         const rep = (curList[idx] && curList[idx][1]) ? curList[idx][1] : T().reflFreeReply;
         addMsg('maia', rep);
         setTimeout(() => { if (g === chatGen) addRatingCard(); }, 340);
@@ -2197,15 +2216,17 @@ let u06EarPhase = 'idle'; // 'idle' | 'run' | 'done'
 let u06EarClock = 0;
 let u06EarFeelIdx = -1;
 let u06PickedSenses = new Set();
+let u06SenseBumped = false;
 let u06AllFourOn = false;
 let u06SnowPick = -1; // 0=desk, 1=shovel
 let u06PrepStep = 0; // 0=step1, 1=step2-hold, 2=done
 let u06PrepClock = 0;
+let u06SyncEarUI = null;
 
 function getUnitSummary(l = lang) {
   const c = COPY[l] || COPY[LANGS[0]];
   return {
-    ohren: u06EarFeelIdx >= 0 ? c.s2Feels[u06EarFeelIdx] : c.s2Feels[0],
+    ohren: u06EarFeelIdx >= 0 ? c.s2Feels[u06EarFeelIdx] : '',
     alle_vier: u06AllFourOn,
     schnee_wahl: u06SnowPick,
   };
@@ -2216,7 +2237,7 @@ function getSoloSummaryPills(l = lang) {
 }
 function unitResetState() {
   u06EarPhase = 'idle'; u06EarClock = 0; u06EarFeelIdx = -1;
-  u06PickedSenses = new Set(); u06AllFourOn = false;
+  u06PickedSenses = new Set(); u06SenseBumped = false; u06AllFourOn = false;
   u06SnowPick = -1; u06PrepStep = 0; u06PrepClock = 0;
 }
 function getDurs(l = lang) {
@@ -2264,7 +2285,7 @@ function unitLoadScene(idx, preserveState) {
     const startBtn = el('button', 'btn-primary w1-btn', c.s2StartBtn);
     startBtn.type = 'button'; startBtn.id = 'u06EarStart';
     const pill = el('div', 'w1-pill active'); pill.id = 'u06EarPill';
-    pill.append(el('span', 'w1-dot'), el('span', '', c.s2Running(5)));
+    pill.append(el('span', 'w1-dot'), el('span', '', c.s2Prep));
     const doneCard = el('div', 'w1-card'); doneCard.id = 'u06EarCard';
     doneCard.append(el('div', 'w1-card-k mint', c.s2DoneQ));
     const fRow = el('div', 'w1-chips');
@@ -2292,14 +2313,18 @@ function unitLoadScene(idx, preserveState) {
         fRow.append(b);
       });
     };
+    u06SyncEarUI = syncEarUI;
     startBtn.onclick = () => {
+      unpausePlayer();
       AUDIO.unlock(); AUDIO.stopVoice(); AUDIO.setFrozen(true);
-      u06EarPhase = 'run'; u06EarClock = 0; setSub('');
+      u06EarPhase = 'run'; u06EarClock = -1.5; setSub('');
+      if (pill.lastChild) pill.lastChild.textContent = T().s2Prep;
       syncEarUI();
     };
     syncEarUI();
     ui.append(startBtn, pill, doneCard, nextBtn, skipBtn);
     $('scOverlay').append(ui);
+    if (preserveState && u06EarPhase === 'run') AUDIO.setFrozen(true);
     if (!preserveState) AUDIO.schedule([{ cid: 's02_' + lang, delay: 0.35 }]);
 
     cv._draw = () => {
@@ -2317,7 +2342,7 @@ function unitLoadScene(idx, preserveState) {
       ctx.beginPath(); ctx.arc(cx, cy, R - 3, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = dark ? 'rgba(255,255,255,0.14)' : 'rgba(26,29,31,0.09)';
       ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-      const frac = u06EarPhase === 'done' ? 1 : (u06EarPhase === 'run' ? Math.min(1, u06EarClock / 5.0) : 0);
+      const frac = u06EarPhase === 'done' ? 1 : (u06EarPhase === 'run' ? Math.max(0, Math.min(1, u06EarClock / 5.0)) : 0);
       if (frac > 0.01) {
         ctx.strokeStyle = u06EarPhase === 'done' ? '#16c689' : '#f4588c';
         ctx.lineWidth = 6.5; ctx.lineCap = 'round';
@@ -2325,7 +2350,7 @@ function unitLoadScene(idx, preserveState) {
       }
       ctx.fillStyle = dark ? '#eef1f2' : '#1a1d1f';
       ctx.font = '800 22px "Syne", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      const txt = u06EarPhase === 'run' ? `${Math.max(1, Math.ceil(5.0 - u06EarClock))} s` : (u06EarPhase === 'done' ? '0 s' : '5 s');
+      const txt = u06EarPhase === 'run' ? (u06EarClock < 0 ? '5 s' : `${Math.max(1, Math.ceil(5.0 - u06EarClock))} s`) : (u06EarPhase === 'done' ? '0 s' : '5 s');
       ctx.fillText(txt, cx, cy);
       ctx.restore();
     };
@@ -2354,19 +2379,21 @@ function unitLoadScene(idx, preserveState) {
         b.type = 'button';
         b.onclick = () => {
           if (u06AllFourOn) return;
+          u06SenseBumped = false;
           if (u06PickedSenses.has(i)) u06PickedSenses.delete(i);
           else if (u06PickedSenses.size < 2) u06PickedSenses.add(i);
           else {
             // Keep max 2 before the Aha reveal!
             const first = u06PickedSenses.values().next().value;
             u06PickedSenses.delete(first); u06PickedSenses.add(i);
+            u06SenseBumped = true;
           }
           SFX.pluck(i);
           renderSenses();
         };
         grid.append(b);
       });
-      hint.textContent = u06AllFourOn ? cur.s3AllDone : cur.s3Hint(u06PickedSenses.size);
+      hint.textContent = u06AllFourOn ? cur.s3AllDone : cur.s3Hint(u06PickedSenses.size, u06SenseBumped);
       allBtn.hidden = u06AllFourOn || u06PickedSenses.size < 2;
       nextBtn.hidden = !u06AllFourOn;
     };
@@ -2388,23 +2415,28 @@ function unitLoadScene(idx, preserveState) {
     $('floorDisc').style.opacity = '0';
     setHead(c.s4Kicker, c.s4Title, c.s4Lead);
     setSub('');
-    const sc = makeStoryCard(c.s4Badge, 'compact mint');
+    const sc = makeStoryCard(u06SnowPick >= 0 ? c.s4BadgeDone : c.s4Badge, 'compact mint');
     if (sc) $('scVisual').append(sc);
 
     const ui = el('div', 'w1-ui');
     const row = el('div', 'pill-row');
     const bA = el('button', 'sm-pill', c.s4OptA); bA.type = 'button'; bA.id = 'u06SnowA';
-    const bB = el('button', 'sm-pill solid', c.s4OptB); bB.type = 'button'; bB.id = 'u06SnowB';
+    const bB = el('button', 'sm-pill', c.s4OptB); bB.type = 'button'; bB.id = 'u06SnowB';
     row.append(bA, bB);
 
     const resCard = el('div', 'w1-card'); resCard.hidden = u06SnowPick < 0;
-    resCard.append(el('div', 'w1-card-k mint', c.s4ResTitle), el('p', 'w1-card-p', c.s4ResBody));
+    const resTitle = el('div', 'w1-card-k mint', u06SnowPick === 0 ? c.s4ResTitleA : c.s4ResTitleB);
+    resCard.append(resTitle, el('p', 'w1-card-p', c.s4ResBody));
     const nextBtn = el('button', 'btn-primary w1-btn', c.s4Next); nextBtn.type = 'button'; nextBtn.id = 'u06S3Next';
     nextBtn.hidden = u06SnowPick < 0;
     nextBtn.onclick = () => loadScene(4);
 
     const chooseSnow = (i) => {
+      const cur = T();
       u06SnowPick = i; row.hidden = true; resCard.hidden = false; nextBtn.hidden = false;
+      resTitle.textContent = i === 0 ? cur.s4ResTitleA : cur.s4ResTitleB;
+      const bEl = sc && sc.querySelector('.story-badge');
+      if (bEl) bEl.textContent = cur.s4BadgeDone;
       AUDIO.unlock(); SFX.swoosh(3);
       AUDIO.playNow((i === 0 ? 's04_a_' : 's04_b_') + lang);
     };
@@ -2437,21 +2469,21 @@ function unitLoadScene(idx, preserveState) {
       } else if (u06PrepStep === 1) {
         setHead(cur.s5Step2K, cur.s5Step2T, cur.s5Step2L);
         const pill = el('div', 'w1-pill active'); pill.id = 'u06PrepPill';
-        pill.append(el('span', 'w1-dot'), el('span', '', cur.s5Step2Hold(4)));
+        pill.append(el('span', 'w1-dot'), el('span', '', u06PrepClock > 0 ? cur.s5Step2Hold(Math.max(1, Math.ceil(4.0 - u06PrepClock))) : cur.s5Step2Listen));
         const skip = el('button', 'skip-link', cur.s2Skip); skip.type = 'button';
-        skip.onclick = () => { u06PrepStep = 2; renderPrep(false); };
+        skip.onclick = () => { AUDIO.stopVoice(); setSub(''); loadScene(5); };
         ui.append(pill, skip);
         $('scOverlay').append(ui);
-        if (play) AUDIO.playNow('s05_2_' + lang);
+        if (play || (preserveState && u06PrepClock === 0)) AUDIO.playNow('s05_2_' + lang);
       } else {
         setHead(cur.s5Step2K, cur.s5Step2Done, cur.s6Lead);
-        const nextBtn = el('button', 'btn-primary w1-btn', cur.s5Step2Done); nextBtn.type = 'button'; nextBtn.id = 'u06PrepDone';
+        const nextBtn = el('button', 'btn-primary w1-btn', cur.s5Step2Next); nextBtn.type = 'button'; nextBtn.id = 'u06PrepDone';
         nextBtn.onclick = () => loadScene(5);
         ui.append(nextBtn);
         $('scOverlay').append(ui);
       }
     };
-    renderPrep(!preserveState);
+    renderPrep(!preserveState || u06PrepStep === 0);
 
     cv._draw = (t) => {
       const { ctx, w } = sizeCanvas(cv);
@@ -2508,16 +2540,15 @@ function unitTickScene({ dt, durs, cap, canAutoNext }) {
   if (pScene === 0 && canAutoNext(durs[0], 's01_' + lang)) loadScene(1);
   else if (pScene === 1 && u06EarPhase === 'run' && !pPaused) {
     u06EarClock += dt;
-    const sec = Math.max(1, Math.ceil(5.0 - u06EarClock));
     const p = $('u06EarPill');
-    if (p && p.lastChild) p.lastChild.textContent = T().s2Running(sec);
+    if (p && p.lastChild) {
+      p.lastChild.textContent = u06EarClock < 0 ? T().s2Prep : T().s2Running(Math.max(1, Math.ceil(5.0 - u06EarClock)));
+    }
     if (u06EarClock >= 5.0) {
       u06EarPhase = 'done';
       AUDIO.setFrozen(false);
-      SFX.swoosh(2);
-      const st = $('u06EarStart'); if (st) st.hidden = true;
-      if (p) p.hidden = true;
-      const dc = $('u06EarCard'); if (dc) dc.hidden = false;
+      SFX.synapseEcho();
+      if (u06SyncEarUI) u06SyncEarUI();
     }
   } else if (pScene === 4 && u06PrepStep === 1 && !pPaused) {
     const cid = 's05_2_' + lang;
@@ -2669,13 +2700,16 @@ let pRaf = 0;
 let pLast = 0;
 let pCleanup = null;
 let activeLongAudio = null;
+let activeLongAudioBtn = null;
 let userTilted = false;
 let tiltX = 0, tiltY = 0, tgtX = 0, tgtY = 0;
 
 function stopLongAudio() {
   if (activeLongAudio) {
     try { activeLongAudio.pause(); activeLongAudio.currentTime = 0; } catch (e) {}
+    if (activeLongAudioBtn) activeLongAudioBtn.innerHTML = iconPlay(true);
     activeLongAudio = null;
+    activeLongAudioBtn = null;
   }
 }
 
@@ -2741,8 +2775,10 @@ function buildLongAudioCard({ src, srcs, title, sub, durLabel }) {
     } else {
       stopLongAudio();
       AUDIO.stopVoice();
+      setSub('');
       AUDIO.setFrozen(true);
       activeLongAudio = a;
+      activeLongAudioBtn = btn;
       btn.innerHTML = iconPlay(false);
       const pr = a.play();
       if (pr && pr.catch) pr.catch(() => { btn.innerHTML = iconPlay(true); AUDIO.setFrozen(false); });
@@ -3009,6 +3045,8 @@ function loop(now) {
     if (pScene === 0 && cap.cid === 's01_' + lang && cap.t < s0QuoteEndT - 0.14) setSub('');
     else if (typeof unitSuppressSub === 'function' && unitSuppressSub()) setSub('');
     else renderKineticSub(cap.cid, cap.t);
+  } else if (!AUDIO.isVoiceBusy()) {
+    setSub('');
   }
 
   tiltX += (tgtX - tiltX) * 0.12;
@@ -3100,9 +3138,25 @@ function closePlayer(completed = false) {
   window.addEventListener('pointerup', () => { drag = false; tgtX = 0; tgtY = 0; });
 })();
 
+function unpausePlayer() {
+  if (!pPaused) return;
+  pPaused = false;
+  AUDIO.setPaused(false);
+  const pb = $('plPlay');
+  if (pb) {
+    pb.innerHTML = iconPlay(false);
+    pb.setAttribute('aria-label', T().aria.pause);
+  }
+}
+
 $('plPlay').onclick = () => {
   AUDIO.unlock(); pPaused = !pPaused;
   AUDIO.setPaused(pPaused);
+  if (pPaused && activeLongAudio && !activeLongAudio.paused) {
+    try { activeLongAudio.pause(); } catch (e) {}
+    if (activeLongAudioBtn) activeLongAudioBtn.innerHTML = iconPlay(true);
+    AUDIO.setFrozen(false);
+  }
   $('plPlay').innerHTML = iconPlay(pPaused);
   $('plPlay').setAttribute('aria-label', pPaused ? T().aria.play : T().aria.pause);
 };

@@ -951,7 +951,7 @@ const COPY = {
     laterReply: "Alles klar – ich habe dir „Verbinde dich mit deiner Quelle“ für den Unterwegs-Modus gemerkt. Starte hier einfach weiter.",
     afterOpenPicked: (list) => `Schön gemacht. Du nimmst „${list}“ aus deiner Quelle mit. Wann tut dir ein kurzer innerer Stopp beim Üben am besten?`,
     afterOpenDefault: "Schön gemacht. Wann tut dir ein kurzer innerer Stopp beim Üben am besten?",
-    afterOpenShort: "Welche innere Qualität möchtest du heute beim Üben besonders pflegen?",
+    afterOpenShort: "Wann tut dir heute beim Üben ein kurzer innerer Stopp am besten?",
     reflChips: [
       ["Direkt vor dem Start", "Stark – so beginnst du ganz bei dir, noch bevor die Schere in die Hand kommt."],
       ["Wenn mein Kopf zu voll wird", "Sehr klug – ein kurzes inneres Bild ordnet sofort, was gerade zählt."],
@@ -967,7 +967,7 @@ const COPY = {
     rateSaved: "Feedback gespeichert",
     nextStep: "Weiter zu Schritt 3: Imitiere dein Vorbild",
     nextReply: "Sehr gut – dein Abenteuer geht ruhig und klar weiter.",
-    chatFallback: "Danke dir. Starte gern oben das interaktive Coaching – oder schreib mir, was dich schnell wieder in deine Mitte bringt.",
+    chatFallback: "Danke dir. Starte gern oben das kurze Coaching – oder schreib mir, was dich schnell wieder in deine Mitte bringt.",
     chatFallbackAfter: "Danke dir – wenn du bereit bist, tippe einfach unten auf den nächsten Schritt.",
     camReply: "In diesem Schritt brauchst du noch kein Foto. Das kommt erst später beim Foto-Check.",
     deskTheme: (d) => d ? "Hell" : "Dunkel",
@@ -997,7 +997,7 @@ const COPY = {
     s4Items: ["Ruhe", "Wärme", "Weite", "Klarheit"],
     s4AddCustom: "+ Eigene Idee",
     s4CustomPh: "Deine Idee ...",
-    s4Count: (n) => n === 4 ? "4 / 4 · Quelle offen" : `${n} / 4`,
+    s4Count: (n) => n ? `${n} gewählt` : "Wähle 1 oder mehr",
     s4Confirm: "Weiter",
     s4Skip: "Überspringen",
     s5Steps: [
@@ -1008,7 +1008,7 @@ const COPY = {
     s5LeadWatch: "Erst kurz zuhören – dann ruhig mitmachen.",
     s5LeadHold: "Jetzt du – lass dir ruhig Zeit.",
     s5LeadDone: "Deine innere Quelle ist immer griffbereit.",
-    s5PillWatch: "Erst zuhören & schauen ...",
+    s5PillWatch: "Erst kurz zuhören ...",
     s5PillHold: (sec) => `Ruhig spüren · ${sec} s`,
     s5BtnDone: "Verbunden",
     s5Skip: "Überspringen",
@@ -1066,7 +1066,7 @@ const COPY = {
     laterReply: "Got it – I saved “Connect with your source” for your on-the-go session. Continue whenever you are ready.",
     afterOpenPicked: (list) => `Nicely done. You are carrying “${list}” from your source. When does a brief inner pause help you most while practicing?`,
     afterOpenDefault: "Nicely done. When does a brief inner pause help you most while practicing?",
-    afterOpenShort: "Which inner quality would you most like to nurture during practice today?",
+    afterOpenShort: "When during practice today would a short inner pause help you most?",
     reflChips: [
       ["Right before I begin", "Strong – starting centered sets a calm rhythm before your hands even move."],
       ["When my head feels crowded", "Very smart – one calm image clears out the noise right away."],
@@ -1082,7 +1082,7 @@ const COPY = {
     rateSaved: "Feedback saved",
     nextStep: "Continue to Step 3: Imitate your role model",
     nextReply: "Great – your adventure continues calm and centered.",
-    chatFallback: "Thank you. Start the interactive coaching above whenever you like – or share what brings you back to center fastest.",
+    chatFallback: "Thank you. Start the coaching above whenever you like – or share what brings you back to center fastest.",
     chatFallbackAfter: "Thank you – whenever you are ready, simply tap the next step below.",
     camReply: "No photo needed in this step yet. That comes later during the photo check.",
     deskTheme: (d) => d ? "Light" : "Dark",
@@ -1112,7 +1112,7 @@ const COPY = {
     s4Items: ["Calm", "Warmth", "Space", "Clarity"],
     s4AddCustom: "+ Own idea",
     s4CustomPh: "Your idea ...",
-    s4Count: (n) => n === 4 ? "4 / 4 · Source open" : `${n} / 4`,
+    s4Count: (n) => n ? `${n} chosen` : "Pick 1 or more",
     s4Confirm: "Continue",
     s4Skip: "Skip",
     s5Steps: [
@@ -1123,7 +1123,7 @@ const COPY = {
     s5LeadWatch: "Listen first – then join in calmly.",
     s5LeadHold: "Your turn – take your time.",
     s5LeadDone: "Your inner source is always right within reach.",
-    s5PillWatch: "Listen & watch first ...",
+    s5PillWatch: "Listen first ...",
     s5PillHold: (sec) => `Feel it calmly · ${sec} s`,
     s5BtnDone: "Connected",
     s5Skip: "Skip",
@@ -2547,7 +2547,7 @@ function loadScene(idx, preserveState = false) {
     setHead(c.s3KickerA, c.s3TitleA, c.s3LeadA);
     const row = el('div', 'choice-row');
     const bA = el('button', 'sm-pill', c.s3OptA); bA.type = 'button'; bA.id = 's2OptA';
-    const bB = el('button', 'sm-pill mint', c.s3OptB); bB.type = 'button'; bB.id = 's2OptB';
+    const bB = el('button', 'sm-pill', c.s3OptB); bB.type = 'button'; bB.id = 's2OptB';
     const skip = el('button', 'skip-link', c.s3Skip); skip.type = 'button';
     s2ChoiceRow = row;
 
@@ -2718,6 +2718,7 @@ function loadScene(idx, preserveState = false) {
         metaEl.classList.toggle('full', pickedIdx.size === cur.s4Items.length);
       }
       nextBtn.hidden = (pickedIdx.size === 0 && !s3CustomVal);
+      skipBtn.hidden = !nextBtn.hidden;
     };
 
     if (isCustom3) {
@@ -2809,7 +2810,7 @@ function loadScene(idx, preserveState = false) {
       skip.hidden = true;
       const ld = $('scHeadWrap').querySelector('.sc-lead');
       if (ld) ld.textContent = T().s5LeadDone;
-      SFX.chime();
+      SFX.synapseEcho();
     };
 
     s4StartRound = (rIdx, resumeHold = false) => {
@@ -2988,8 +2989,7 @@ function loop(now) {
     if (s2State === 'ask') {
       if (!s2AskGlowed && voiceElapsed >= s2AskGlowAt) {
         s2AskGlowed = true;
-        const b = s2ChoiceRow && s2ChoiceRow.querySelector('#s2OptB');
-        if (b) b.classList.add('glow');
+        if (s2ChoiceRow) s2ChoiceRow.querySelectorAll('.sm-pill').forEach((b) => b.classList.add('glow'));
       }
     } else if (s2State === 'done' && !pPaused) {
       s2ReplyClock += dt;

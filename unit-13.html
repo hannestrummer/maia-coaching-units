@@ -949,7 +949,7 @@ const COPY = {
     short2: "Beim Üben hält man leicht kurz die Luft an. Sanftes Atmen durch die Nase filtert und wärmt die Luft natürlich und bringt Ruhe in dein Tempo.",
     short3: "Immer wenn es mal hektisch wird, denk kurz an deine Nase: ein weicher Atemzug ein, Schultern tief – und weiter im eigenen Takt.",
     laterReply: "Alles klar – ich habe dir „Deine Nase atmet“ für den Unterwegs-Modus gemerkt. Starte hier einfach weiter.",
-    afterOpenPicked: (list) => `Schön gemacht. Dein Atem-Anker „${list}“ begleitet dich. Wann hilft dir ein ruhiger Atemzug beim Papierschneiden am meisten?`,
+    afterOpenPicked: (list) => `Schön gemacht. Dein Atem-Anker („${list}“) begleitet dich. Wann hilft dir ein ruhiger Atemzug beim Papierschneiden am meisten?`,
     afterOpenDefault: "Schön gemacht. Wann hilft dir ein ruhiger Atemzug gleich beim Papierschneiden am meisten?",
     afterOpenShort: "Wann magst du heute beim Papierschneiden kurz auf deinen Atem achten?",
     reflChips: [
@@ -967,7 +967,7 @@ const COPY = {
     rateSaved: "Feedback gespeichert",
     nextStep: "Weiter zu Schritt 3: Schneide Papier",
     nextReply: "Sehr gut – dein Abenteuer geht ruhig und im eigenen Takt weiter.",
-    chatFallback: "Danke dir. Starte gern oben das interaktive Coaching – oder schreib mir, wie ruhig sich dein Atem gerade anfühlt.",
+    chatFallback: "Danke dir. Starte gern oben das kurze Coaching – oder schreib mir, wie ruhig sich dein Atem gerade anfühlt.",
     chatFallbackAfter: "Danke dir – wenn du bereit bist, tippe einfach unten auf den nächsten Schritt.",
     camReply: "In diesem Schritt brauchst du noch kein Foto. Das kommt erst später beim Foto-Check.",
     deskTheme: (d) => d ? "Hell" : "Dunkel",
@@ -985,7 +985,7 @@ const COPY = {
     s3TitleA: "Wie atmest du gerade?",
     s3LeadA: "Einfach nur kurz hinspüren – ohne etwas zu erzwingen.",
     s3OptA: "Eher flach & schnell",
-    s3OptB: "Schon ruhig & tief",
+    s3OptB: "Schon ruhig durch die Nase",
     s3Skip: "Direkt weiter",
     s3KickerB: "Ganz nebenbei",
     s3TitleB: "Bemerken reicht schon.",
@@ -1008,7 +1008,7 @@ const COPY = {
     s5LeadWatch: "Erst kurz zuhören – dann ruhig mitmachen.",
     s5LeadHold: "Jetzt du – lass dir ruhig Zeit.",
     s5LeadDone: "Ruhiger Atem, ruhige Hand – ganz in deinem Tempo.",
-    s5PillWatch: "Erst zuhören & schauen ...",
+    s5PillWatch: "Erst kurz zuhören ...",
     s5PillHold: (sec) => `Ruhig spüren · ${sec} s`,
     s5BtnDone: "Ruhig geatmet",
     s5Skip: "Überspringen",
@@ -1082,7 +1082,7 @@ const COPY = {
     rateSaved: "Feedback saved",
     nextStep: "Continue to Step 3: Cut paper",
     nextReply: "Great – your adventure continues calm and unhurried.",
-    chatFallback: "Thank you. Start the interactive coaching above whenever you like – or share how your breath feels right now.",
+    chatFallback: "Thank you. Start the coaching above whenever you like – or share how your breath feels right now.",
     chatFallbackAfter: "Thank you – whenever you are ready, simply tap the next step below.",
     camReply: "No photo needed in this step yet. That comes later during the photo check.",
     deskTheme: (d) => d ? "Light" : "Dark",
@@ -1100,7 +1100,7 @@ const COPY = {
     s3TitleA: "How is your breath?",
     s3LeadA: "Simply notice for a beat – nothing to force.",
     s3OptA: "A bit quick & light",
-    s3OptB: "Already calm & deep",
+    s3OptB: "Already calm through my nose",
     s3Skip: "Continue",
     s3KickerB: "All by itself",
     s3TitleB: "Noticing is enough.",
@@ -1123,7 +1123,7 @@ const COPY = {
     s5LeadWatch: "Listen first – then join in calmly.",
     s5LeadHold: "Your turn – take your time.",
     s5LeadDone: "Calm breath, steady hand – completely at your own rhythm.",
-    s5PillWatch: "Listen & watch first ...",
+    s5PillWatch: "Listen first ...",
     s5PillHold: (sec) => `Feel it calmly · ${sec} s`,
     s5BtnDone: "Breathed calmly",
     s5Skip: "Skip",
@@ -2547,7 +2547,7 @@ function loadScene(idx, preserveState = false) {
     setHead(c.s3KickerA, c.s3TitleA, c.s3LeadA);
     const row = el('div', 'choice-row');
     const bA = el('button', 'sm-pill', c.s3OptA); bA.type = 'button'; bA.id = 's2OptA';
-    const bB = el('button', 'sm-pill mint', c.s3OptB); bB.type = 'button'; bB.id = 's2OptB';
+    const bB = el('button', 'sm-pill', c.s3OptB); bB.type = 'button'; bB.id = 's2OptB';
     const skip = el('button', 'skip-link', c.s3Skip); skip.type = 'button';
     s2ChoiceRow = row;
 
@@ -2718,6 +2718,7 @@ function loadScene(idx, preserveState = false) {
         metaEl.classList.toggle('full', pickedIdx.size === cur.s4Items.length);
       }
       nextBtn.hidden = (pickedIdx.size === 0 && !s3CustomVal);
+      skipBtn.hidden = !nextBtn.hidden;
     };
 
     if (isCustom3) {
@@ -2809,7 +2810,7 @@ function loadScene(idx, preserveState = false) {
       skip.hidden = true;
       const ld = $('scHeadWrap').querySelector('.sc-lead');
       if (ld) ld.textContent = T().s5LeadDone;
-      SFX.chime();
+      SFX.synapseEcho();
     };
 
     s4StartRound = (rIdx, resumeHold = false) => {
@@ -2988,8 +2989,7 @@ function loop(now) {
     if (s2State === 'ask') {
       if (!s2AskGlowed && voiceElapsed >= s2AskGlowAt) {
         s2AskGlowed = true;
-        const b = s2ChoiceRow && s2ChoiceRow.querySelector('#s2OptB');
-        if (b) b.classList.add('glow');
+        if (s2ChoiceRow) s2ChoiceRow.querySelectorAll('.sm-pill').forEach((b) => b.classList.add('glow'));
       }
     } else if (s2State === 'done' && !pPaused) {
       s2ReplyClock += dt;

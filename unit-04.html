@@ -904,9 +904,7 @@ input,textarea{font-size:max(16px, 1rem)}
           </button>
         </div>
       </div>
-      <div class="prog-bars" id="progBars" aria-hidden="true">
-        <span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span><span></span>
-      </div>
+      <div class="prog-bars" id="progBars" aria-hidden="true"><span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span><span></span></div>
     </header>
 
     <div class="pop-menu" id="popMenu" hidden>
@@ -1126,24 +1124,24 @@ const COPY = {
     cardBadge: (t) => `Interaktives Coaching · ${t} Min · Ton`,
     cardDone: 'Erlebt · Verbinde dein Wissen',
     cardTitle: 'Verbinde dein Wissen',
-    cardDesc: 'Grob- vs. engmaschiges Wissensnetz, Japanisch-Aha, Mikrowellen-Innovation und dein Welten-Verknüpfer.',
+    cardDesc: 'Wie dein Wissensnetz neue Details einfängt – und wie deine eigene Welt dein Handwerk kreativer macht.',
     cardBtn: 'Interaktives Coaching starten', cardReplay: 'Nochmal starten',
     cardShort: 'Kurzfassung im Chat', cardLater: 'Später unterwegs',
     short1: 'Die 30-Sekunden-Version für volle Hände:',
     short2: 'Am Anfang ist dein Wissensnetz grobmaschig – neue Infos fallen durch wie fremde japanische Wörter. Mach eine Lektion vormittags und schau nachmittags im Salon zu: Du erkennst nur, was du schon kennst.',
     short3: 'Und echte Kreativität entsteht, wenn zwei verschiedene Welten zusammenstoßen – wie Physik + Kochen bei der Mikrowelle oder Papier schneiden + Haare schneiden.',
     laterReply: 'Alles klar – ich habe dir „Verbinde dein Wissen“ für unterwegs gemerkt. Dann startest du hier direkt weiter.',
-    afterOpenPicked: (s) => `Schön gemacht. Du hast „${s.welt}“ mit deinem Handwerk verbunden. Welches Detail willst du beim nächsten Zuschauen im Salon besonders aufmerksam einfangen?`,
+    afterOpenPicked: (s) => `Schön gemacht. Du hast „${s.welt}“ mit deinem Handwerk verbunden. Was nimmst du aus diesem Impuls heute als Erstes mit?`,
     afterOpenDefault: 'Schön gemacht. Welche zwei Welten aus deinem Alltag könnten dir beim Föhnen oder Schneiden unerwartet helfen?',
     afterOpenShort: 'Welche zwei Welten aus deinem Alltag könnten dir beim Föhnen oder Schneiden unerwartet helfen?',
     reflChipsPicked: [
       ['Vormittags lernen, nachmittags zuschauen', 'Richtig schlau – genau dann fängt dein frisches Netz plötzlich lauter feine Details ein.'],
-      ['Rhythmus aus meinem Hobby mitnehmen', 'Stark – genau so wird dein Handwerk sofort lebendig und eigenständig.'],
-      ['Erst auf Papier testen, dann am Haar', 'Genial einfach – so verknüpft dein Kopf Vertrautes mit Neuem ohne Stress.'],
+      ['Ein vertrautes Gefühl aus meinem Alltag mitnehmen', 'Genau so wird dein Handwerk sofort lebendig und eigenständig.'],
+      ['Beim nächsten Föhnen bewusst ein Detail beobachten', 'Wunderbar – genau so verdichtet sich dein Wissensnetz bei jedem Versuch.'],
     ],
     reflChipsDefault: [
       ['Ruhigen Rhythmus aus Kochen oder Musik', 'Stark – Timing und Gefühl aus deinem Alltag tragen dich sofort durchs Föhnen.'],
-      ['Nachmittags im Salon gezielt hinschauen', 'Genau das macht dein Netz rasch engmaschiger.'],
+      ['Beim nächsten Zuschauen gezielt auf Details achten', 'Genau das macht dein Netz rasch engmaschiger.'],
       ['Kreativ mit vertrauten Werkzeugen spielen', 'Herrlich – genau so entstehen die besten eigenen Ideen.'],
     ],
     reflFreeReply: 'Was für eine kluge Verbindung. Ich merke mir das für dein Üben.',
@@ -1169,18 +1167,22 @@ const COPY = {
     s2MeshCoarse: 'Grobes Netz (Japanisch)', s2MeshFine: 'Enges Netz (Nachmittags im Salon)',
     s2CoarseTxt: 'Fremde Wörter rutschen durch – nur vertraute Mimik bleibt hängen.',
     s2FineTxt: 'Vormittags Fäden knüpfen → nachmittags im Salon siehst du plötzlich jedes Detail.',
+    s2FlipCue: ['darum', 0, 15.4],
     s2Next: 'Weiter zum Kamm-Test',
     /* Szene 2: Kamm-Warmup + Dichte vs Luecke */
     s3Kicker: 'Kamm & Assoziation', s3Title: 'Wofür noch ein Kamm?',
     s3Lead: 'Tippe eine freche Idee an – und sieh den Kontrast darunter.',
-    s3Opts: ['Als Lineal', 'Kleine Rhythmus-Gitarre', 'Wurfgeschoss mit Augenzwinkern ;)'],
-    s3ColDenseK: 'Dichtes Netz · Kamm / Schere', s3ColDenseT: 'Schneiden, Zinken, Scheitel, Papier, Klang – fließt sofort!',
-    s3ColGapK: 'Frische Stelle · Föhnzug', s3ColGapT: 'Hier ist noch Platz für neue Fäden – kein Fehler, nur Neuland.',
+    s3Opts: ['Als Lineal', 'Kleine Rhythmus-Gitarre', 'Wurfgeschoss (mit Augenzwinkern)'],
+    s3ColDenseK: 'Dichtes Netz · Dein Alltag', s3ColDenseT: 'Bei einem Thema, das du gut kennst, fallen dir sofort 3 Wörter ein – genau das ist ein dichtes Netz.',
+    s3ColGapK: 'Frische Stelle · Neues Handwerk', s3ColGapT: 'Fällt noch wenig ein? Kein Fehler – einfach offener Platz für neue Fäden.',
     s3Next: 'Weiter zur Innovation',
     /* Szene 3: Innovation = Zwei Welten (3D story-04.jpg!) */
     s4Kicker: 'Innovation · Zwei Welten', s4Title: 'Physik + Kochen.',
+    s4PairTitles: ['Physik + Kochen.', 'Papier + Haare.'],
     s4Lead: 'Neues entsteht, wenn zwei ganz verschiedene Bereiche zusammenkommen.',
     s4Badge: 'Physik + Kochen → Mikrowelle',
+    s4PairBadges: ['Physik + Kochen → Mikrowelle', 'Papier schneiden → Haare schneiden'],
+    s4PairCue: ['papier', 0, 11.2],
     s4Pairs: [
       ['Physik + Kochen = Mikrowelle', 'Zwei völlig getrennte Wissensfelder stoßen aufeinander – plötzlich entsteht echte Innovation.'],
       ['Papier schneiden + Haare schneiden', 'Deine vertraute Kindheitserfahrung trägt die neue Bewegung sofort sicher in die Hand.'],
@@ -1193,7 +1195,13 @@ const COPY = {
     s5CustomPh: 'Oder dein eigenes Hobby / Bereich ...',
     s5BridgeFmt: (w) => `${w}  ↔  Föhnen & Schneiden`,
     s5AiLabel: 'Maia knüpft deine Brücke',
-    s5AiFallback: (w) => `Spannende Brücke: Was genau hat „${w}“ mit einem ruhigen Föhnzug zu tun? Genau dein Gefühl für Rhythmus, Timing und Präsenz hilft dir sofort am Haar.`,
+    s5AiFallbacks: [
+      'Gespür für Temperatur, Reihenfolge und Timing beim Kochen hilft dir sofort, beim Föhnen ruhig im Fluss zu bleiben.',
+      'Dein Gefühl für Takt und Lockerheit aus der Musik überträgt sich direkt in gleichmäßige, weiche Handbewegungen.',
+      'Stand, Atem und Blick fürs Ganze aus dem Sport geben dir an jeder Haarpartie sofort spürbare Stabilität.',
+      'Wenn du gut auf deine Energie achtest, merkst du beim Üben früh, wann eine kurze Pause deine Hände wieder weich macht.',
+    ],
+    s5AiFallback: (w) => `Spannende Verbindung: Überleg dir einen Moment aus „${w}“, in dem du ganz ruhig und wach bei der Sache bist – genau dieses Gefühl nimmst du gleich mit ans Haar.`,
     s5Next: 'Brücke mitnehmen',
     /* Szene 5: Finale */
     s6Kicker: 'Wissensnetz aktiv', s6Title: 'Netz wird dichter.',
@@ -1222,24 +1230,24 @@ const COPY = {
     cardBadge: (t) => `Interactive coaching · ${t} min · Audio`,
     cardDone: 'Completed · Connect your knowledge',
     cardTitle: 'Connect your knowledge',
-    cardDesc: 'Coarse vs. dense knowledge web, the Japanese aha, microwave innovation, and your world-linker.',
+    cardDesc: 'How your web of knowledge catches new details – and how your own world makes your craft more creative.',
     cardBtn: 'Start interactive coaching', cardReplay: 'Start again',
     cardShort: 'Quick read in chat', cardLater: 'Save for later',
     short1: 'The 30-second version for busy hands:',
     short2: 'Early on, your knowledge web has wide gaps – new info falls through like unfamiliar Japanese words. Learn a tiny piece in the morning, watch in the salon in the afternoon: you only recognize what you already know.',
     short3: 'And real creativity sparks when two different worlds collide – like physics + cooking inventing the microwave, or cutting paper + cutting hair.',
     laterReply: 'Got it – I saved “Connect your knowledge” for later. Continue whenever you are ready.',
-    afterOpenPicked: (s) => `Nicely done. You linked “${s.welt}” to your craft. What subtle detail do you want your fresh web to catch next time you watch in the salon?`,
+    afterOpenPicked: (s) => `Nicely done. You linked “${s.welt}” to your craft. What is the first thing from this idea you want to carry into practice today?`,
     afterOpenDefault: 'Nicely done. Which two worlds from your everyday life could unexpectedly support your blowdrying or cutting?',
     afterOpenShort: 'Which two worlds from your everyday life could unexpectedly support your blowdrying or cutting?',
     reflChipsPicked: [
       ['Learn in the morning, watch in the afternoon', 'So smart – that is right when your fresh mesh suddenly catches tiny details.'],
-      ['Bring rhythm from my own hobby', 'Strong – that makes your craft feel alive and unmistakably yours.'],
-      ['Start on paper, carry over to hair', 'Brilliantly simple – linking familiar moves to new ones removes tension fast.'],
+      ['Bring a familiar feeling from daily life', 'That makes your craft feel alive and unmistakably yours right away.'],
+      ['Spot one clear detail while blowdrying next', 'Lovely – that is exactly how your web grows denser with every try.'],
     ],
     reflChipsDefault: [
       ['Steady rhythm from cooking or music', 'Strong – timing and feel from daily life carry straight into blowdrying.'],
-      ['Watch closely in the salon this afternoon', 'Exactly what turns a wide mesh into a dense one fast.'],
+      ['Spot small details next time I watch closely', 'Exactly what turns a wide mesh into a dense one fast.'],
       ['Play freely with familiar tools', 'Lovely – that is where the freshest ideas come from.'],
     ],
     reflFreeReply: 'What a clever connection. I will keep that in mind for your practice.',
@@ -1265,18 +1273,22 @@ const COPY = {
     s2MeshCoarse: 'Wide mesh (Japanese)', s2MeshFine: 'Dense mesh (Salon afternoon)',
     s2CoarseTxt: 'Unfamiliar words slip right through – only gestures stick.',
     s2FineTxt: 'Weave threads in the morning → spot every detail in the salon later.',
+    s2FlipCue: ['morning', 0, 19.5],
     s2Next: 'On to the comb test',
     /* Scene 2 */
     s3Kicker: 'Comb & association', s3Title: 'What else is a comb?',
     s3Lead: 'Tap a playful idea – and feel the density contrast below.',
-    s3Opts: ['A straight ruler', 'Tiny rhythm guitar', 'Playful glider with a wink ;)'],
-    s3ColDenseK: 'Dense web · Comb / Scissors', s3ColDenseT: 'Cut, teeth, parting, paper, rhythm – flows instantly!',
-    s3ColGapK: 'Fresh spot · Dryer tension', s3ColGapT: 'Just open space for brand-new threads – never a flaw.',
+    s3Opts: ['A straight ruler', 'Tiny rhythm guitar', 'Playful glider (with a wink)'],
+    s3ColDenseK: 'Dense web · Everyday life', s3ColDenseT: 'On a topic you know well, 3 words jump right to mind – that instant flow is a dense web.',
+    s3ColGapK: 'Fresh spot · New craft', s3ColGapT: 'Still blank? Not a flaw – simply open space ready for brand-new threads.',
     s3Next: 'On to innovation',
     /* Scene 3 */
     s4Kicker: 'Innovation · Two worlds', s4Title: 'Physics + Cooking.',
+    s4PairTitles: ['Physics + Cooking.', 'Paper + Hair.'],
     s4Lead: 'Breakthroughs happen whenever two separate worlds meet.',
     s4Badge: 'Physics + Cooking → Microwave',
+    s4PairBadges: ['Physics + Cooking → Microwave', 'Cutting paper → Cutting hair'],
+    s4PairCue: ['paper', 0, 11.5],
     s4Pairs: [
       ['Physics + Cooking = Microwave', 'Two completely separate fields collided – and real innovation sparked.'],
       ['Cutting paper + Cutting hair', 'Your familiar childhood movement carries ease straight into cutting hair.'],
@@ -1289,7 +1301,13 @@ const COPY = {
     s5CustomPh: 'Or your own hobby / passion ...',
     s5BridgeFmt: (w) => `${w}  ↔  Blowdrying & Cutting`,
     s5AiLabel: 'Maia weaves your bridge',
-    s5AiFallback: (w) => `Great bridge: what connects “${w}” with a calm blowdry? Your feel for timing, rhythm, and presence helps your hands right away.`,
+    s5AiFallbacks: [
+      'Your feel for heat, timing, and sequence in the kitchen carries straight into calm, unhurried blowdrying.',
+      'Your sense of beat and looseness from music translates directly into smooth, even hand motion.',
+      'Posture, breath, and whole-room awareness from sport give your hands steady balance on every section.',
+      'Listening to your own energy helps you notice early when one quick breath keeps your hands relaxed.',
+    ],
+    s5AiFallback: (w) => `Great link: picture one moment in “${w}” where you feel calm and fully present – bring that exact feeling right to the hair.`,
     s5Next: 'Carry this bridge along',
     /* Scene 5 */
     s6Kicker: 'Knowledge web awake', s6Title: 'Your mesh grows denser.',
@@ -2027,7 +2045,14 @@ function showAfterFlow() {
   addMsg('maia', openMsg);
   const chips = el('div', 'chips');
   activeChipsEl = chips;
-  const list = (summary && watched && c.reflChipsPicked) ? c.reflChipsPicked : c.reflChipsDefault;
+function resolveReflList(cur, sum) {
+  if (sum && watched && cur.reflChipsPicked) {
+    return typeof cur.reflChipsPicked === 'function' ? cur.reflChipsPicked(sum) : cur.reflChipsPicked;
+  }
+  return cur.reflChipsDefault;
+}
+
+  const list = resolveReflList(c, summary);
   list.forEach(([label], idx) => {
     const b = el('button', 'chip', label); b.type = 'button';
     b.onclick = () => {
@@ -2040,7 +2065,7 @@ function showAfterFlow() {
       setTimeout(() => {
         if (g !== chatGen) return;
         const curSum = (typeof getUnitSummary === 'function') ? getUnitSummary() : null;
-        const curList = (curSum && watched && T().reflChipsPicked) ? T().reflChipsPicked : T().reflChipsDefault;
+        const curList = resolveReflList(T(), curSum);
         const rep = (curList[idx] && curList[idx][1]) ? curList[idx][1] : T().reflFreeReply;
         addMsg('maia', rep);
         setTimeout(() => { if (g === chatGen) addRatingCard(); }, 340);
@@ -2189,8 +2214,10 @@ function syncChromeText() {
 
 /* ==================== UNIT 04 v2 BESPOKE ENGINE ==================== */
 let u04MeshFine = false;
+let u04MeshAutoFlipped = false;
 let u04CombIdx = -1;
 let u04PairIdx = 0;
+let u04PairAutoFlipped = false;
 let u04WorldIdx = -1;
 let u04WorldCustom = '';
 let u04AiReply = '';
@@ -2243,7 +2270,7 @@ function unitLoadScene(idx, preserveState) {
     $('floorDisc').style.opacity = '0';
     setHead(c.s2Kicker, c.s2Title, c.s2Lead);
     setSub('');
-    if (!preserveState) u04MeshFine = false;
+    if (!preserveState) { u04MeshFine = false; u04MeshAutoFlipped = false; }
 
     const ui = el('div', 'w1-ui');
     const card = el('div', 'w1-card');
@@ -2254,8 +2281,8 @@ function unitLoadScene(idx, preserveState) {
       tRow.replaceChildren();
       const b1 = el('button', 'w1-chip' + (!u04MeshFine ? ' on' : ''), cur.s2MeshCoarse); b1.type = 'button';
       const b2 = el('button', 'w1-chip mint' + (u04MeshFine ? ' on' : ''), cur.s2MeshFine); b2.type = 'button';
-      b1.onclick = () => { u04MeshFine = false; SFX.pluck(0); renderMeshBtns(); };
-      b2.onclick = () => { u04MeshFine = true; SFX.pluck(2); renderMeshBtns(); };
+      b1.onclick = () => { u04MeshFine = false; u04MeshAutoFlipped = true; SFX.pluck(0); renderMeshBtns(); };
+      b2.onclick = () => { u04MeshFine = true; u04MeshAutoFlipped = true; SFX.pluck(2); renderMeshBtns(); };
       tRow.append(b1, b2);
       desc.textContent = u04MeshFine ? cur.s2FineTxt : cur.s2CoarseTxt;
     };
@@ -2364,7 +2391,8 @@ function unitLoadScene(idx, preserveState) {
     $('floorDisc').style.opacity = '0';
     setHead(c.s4Kicker, c.s4Title, c.s4Lead);
     setSub('');
-    const sc = makeStoryCard(c.s4Badge, 'compact');
+    if (!preserveState) { u04PairIdx = 0; u04PairAutoFlipped = false; }
+    const sc = makeStoryCard((c.s4PairBadges && c.s4PairBadges[u04PairIdx]) || c.s4Badge, 'compact');
     if (sc) $('scVisual').append(sc);
 
     const ui = el('div', 'w1-ui');
@@ -2376,10 +2404,13 @@ function unitLoadScene(idx, preserveState) {
       pRow.replaceChildren();
       cur.s4Pairs.forEach(([title, txt], i) => {
         const b = el('button', 'w1-chip mint' + (u04PairIdx === i ? ' on' : ''), title); b.type = 'button';
-        b.onclick = () => { u04PairIdx = i; SFX.pluck(i); renderPairs(); };
+        b.onclick = () => { u04PairIdx = i; u04PairAutoFlipped = true; SFX.pluck(i); renderPairs(); };
         pRow.append(b);
       });
       pTxt.textContent = cur.s4Pairs[u04PairIdx][1];
+      if (cur.s4PairTitles) setHead(cur.s4Kicker, cur.s4PairTitles[u04PairIdx] || cur.s4Title, cur.s4Lead);
+      const bEl = $('scVisual').querySelector('.story-badge');
+      if (bEl && cur.s4PairBadges) bEl.textContent = cur.s4PairBadges[u04PairIdx] || cur.s4Badge;
     };
     renderPairs();
     card.append(pRow, pTxt);
@@ -2406,14 +2437,17 @@ function unitLoadScene(idx, preserveState) {
     const aiTxt = el('div', '', u04AiReply);
     aiBox.append(aiHead, aiTxt);
 
-    const onWorldPicked = async (label, clipPrefix) => {
+    const onWorldPicked = async (label, clipPrefix, presetIdx = -1) => {
       const cur = T();
       bridgeEl.textContent = cur.s5BridgeFmt(label);
       bridgeEl.hidden = false;
       emitAppEvent('welt_verknuepft', { welt: label });
       AUDIO.unlock(); SFX.swoosh(2);
       if (AUDIO_DATA[clipPrefix + '_' + lang]) AUDIO.playNow(clipPrefix + '_' + lang);
-      const res = await callAiSlot({ slot: 'u04_world_link', input: label, fallback: cur.s5AiFallback(label) });
+      const fb = (presetIdx >= 0 && cur.s5AiFallbacks && cur.s5AiFallbacks[presetIdx])
+        ? cur.s5AiFallbacks[presetIdx]
+        : cur.s5AiFallback(label);
+      const res = await callAiSlot({ slot: 'u04_world_link', input: label, fallback: fb });
       if (!res || res.stale) return;
       u04AiReply = res.reply; aiTxt.textContent = res.reply; aiBox.hidden = false;
     };
@@ -2422,7 +2456,7 @@ function unitLoadScene(idx, preserveState) {
       wRow.replaceChildren();
       T().s5Worlds.forEach((lbl, i) => {
         const b = el('button', 'w1-chip mint' + (u04WorldIdx === i ? ' on' : ''), lbl); b.type = 'button';
-        b.onclick = () => { u04WorldIdx = i; u04WorldCustom = ''; cIn.value = ''; renderWorlds(); onWorldPicked(lbl, 's05_r' + i); };
+        b.onclick = () => { u04WorldIdx = i; u04WorldCustom = ''; cIn.value = ''; renderWorlds(); onWorldPicked(lbl, 's05_r' + i, i); };
         wRow.append(b);
       });
     };
@@ -2442,7 +2476,12 @@ function unitLoadScene(idx, preserveState) {
     card.append(wRow, cForm, bridgeEl, aiBox);
 
     const nextBtn = el('button', 'btn-primary w1-btn', c.s5Next); nextBtn.type = 'button'; nextBtn.id = 'u04S4Next';
-    nextBtn.onclick = () => loadScene(5);
+    nextBtn.onclick = () => {
+      if (cIn.value.trim() && cIn.value.trim().slice(0, 28) !== u04WorldCustom) {
+        u04WorldCustom = cIn.value.trim().slice(0, 28); u04WorldIdx = -1;
+      }
+      loadScene(5);
+    };
     ui.append(card, nextBtn);
     $('scOverlay').append(ui);
 
@@ -2501,8 +2540,9 @@ function unitLoadScene(idx, preserveState) {
 function unitTickScene({ durs, voiceElapsed, canAutoNext }) {
   if (pScene === 0 && canAutoNext(durs[0], 's01_' + lang)) loadScene(1);
   else if (pScene === 1) {
-    // Auto-flip mesh from coarse (Japanese) to fine (Salon afternoon) right when Maia gives the salon tip (~14.5s)
-    if (!u04MeshFine && voiceElapsed > 14.5) {
+    const flipAt = cueTime('s02_' + lang, T().s2FlipCue, 0.35);
+    if (!u04MeshAutoFlipped && !u04MeshFine && voiceElapsed >= flipAt) {
+      u04MeshAutoFlipped = true;
       u04MeshFine = true;
       const btns = $('scOverlay').querySelectorAll('.w1-chip');
       if (btns.length >= 2) { btns[0].classList.remove('on'); btns[1].classList.add('on'); }
@@ -2510,6 +2550,19 @@ function unitTickScene({ durs, voiceElapsed, canAutoNext }) {
       if (d) d.textContent = T().s2FineTxt;
     }
     if (canAutoNext(durs[1], 's02_' + lang)) loadScene(2);
+  } else if (pScene === 3) {
+    const pairAt = cueTime('s04_' + lang, T().s4PairCue, 0.35);
+    if (!u04PairAutoFlipped && u04PairIdx === 0 && voiceElapsed >= pairAt) {
+      u04PairAutoFlipped = true;
+      u04PairIdx = 1;
+      const btns = $('scOverlay').querySelectorAll('.w1-chip');
+      if (btns.length >= 2) { btns[0].classList.remove('on'); btns[1].classList.add('on'); }
+      const d = $('scOverlay').querySelector('.w1-card-sub');
+      if (d) d.textContent = T().s4Pairs[1][1];
+      if (T().s4PairTitles) setHead(T().s4Kicker, T().s4PairTitles[1], T().s4Lead);
+      const bEl = $('scVisual').querySelector('.story-badge');
+      if (bEl && T().s4PairBadges) bEl.textContent = T().s4PairBadges[1];
+    }
   }
 }
 
@@ -2646,13 +2699,16 @@ let pRaf = 0;
 let pLast = 0;
 let pCleanup = null;
 let activeLongAudio = null;
+let activeLongAudioBtn = null;
 let userTilted = false;
 let tiltX = 0, tiltY = 0, tgtX = 0, tgtY = 0;
 
 function stopLongAudio() {
   if (activeLongAudio) {
     try { activeLongAudio.pause(); activeLongAudio.currentTime = 0; } catch (e) {}
+    if (activeLongAudioBtn) activeLongAudioBtn.innerHTML = iconPlay(true);
     activeLongAudio = null;
+    activeLongAudioBtn = null;
   }
 }
 
@@ -2718,8 +2774,10 @@ function buildLongAudioCard({ src, srcs, title, sub, durLabel }) {
     } else {
       stopLongAudio();
       AUDIO.stopVoice();
+      setSub('');
       AUDIO.setFrozen(true);
       activeLongAudio = a;
+      activeLongAudioBtn = btn;
       btn.innerHTML = iconPlay(false);
       const pr = a.play();
       if (pr && pr.catch) pr.catch(() => { btn.innerHTML = iconPlay(true); AUDIO.setFrozen(false); });
@@ -2986,6 +3044,8 @@ function loop(now) {
     if (pScene === 0 && cap.cid === 's01_' + lang && cap.t < s0QuoteEndT - 0.14) setSub('');
     else if (typeof unitSuppressSub === 'function' && unitSuppressSub()) setSub('');
     else renderKineticSub(cap.cid, cap.t);
+  } else if (!AUDIO.isVoiceBusy()) {
+    setSub('');
   }
 
   tiltX += (tgtX - tiltX) * 0.12;
@@ -3077,9 +3137,25 @@ function closePlayer(completed = false) {
   window.addEventListener('pointerup', () => { drag = false; tgtX = 0; tgtY = 0; });
 })();
 
+function unpausePlayer() {
+  if (!pPaused) return;
+  pPaused = false;
+  AUDIO.setPaused(false);
+  const pb = $('plPlay');
+  if (pb) {
+    pb.innerHTML = iconPlay(false);
+    pb.setAttribute('aria-label', T().aria.pause);
+  }
+}
+
 $('plPlay').onclick = () => {
   AUDIO.unlock(); pPaused = !pPaused;
   AUDIO.setPaused(pPaused);
+  if (pPaused && activeLongAudio && !activeLongAudio.paused) {
+    try { activeLongAudio.pause(); } catch (e) {}
+    if (activeLongAudioBtn) activeLongAudioBtn.innerHTML = iconPlay(true);
+    AUDIO.setFrozen(false);
+  }
   $('plPlay').innerHTML = iconPlay(pPaused);
   $('plPlay').setAttribute('aria-label', pPaused ? T().aria.play : T().aria.pause);
 };

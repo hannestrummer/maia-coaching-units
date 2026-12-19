@@ -954,7 +954,7 @@ const COPY = {
     afterOpen: 'Schön gemacht. Welche deiner Kompass-Eigenschaften nimmst du heute als Erstes mit ans Papier?',
     afterOpenShort: 'Welche Eigenschaft möchtest du heute beim Üben zuerst mitnehmen?',
     reflFreeReply: 'Stark auf den Punkt gebracht.',
-    reflChipReply: (w) => `„${w}“ ist eine starke Wahl für heute.`,
+    reflChipReply: (w) => `„${w}“ ist eine wunderbare Wahl für heute.`,
     anchorAskWord: (w) => `Woran merkst du gleich beim Papierschneiden, dass du „${w}“ dabei hast?`,
     anchorAskFree: 'Woran merkst du das gleich beim ersten Schnitt auf Papier konkret?',
     anchorReply: 'Genau so wird ein gutes Wort zu einer echten Gewohnheit. Ich merke mir das für dich.',
@@ -977,7 +977,7 @@ const COPY = {
     rateSaved: 'Feedback gespeichert',
     nextStep: 'Weiter zu Schritt 3: Schneide Papier',
     nextReply: 'Sehr gut – hier geht dein Abenteuer nahtlos mit dem Schneiden auf Papier weiter.',
-    chatFallback: 'Danke dir. Wenn du magst, starte oben das interaktive Coaching – oder sag mir direkt, womit du gerade startest.',
+    chatFallback: 'Danke dir. Wenn du magst, starte oben das kurze Coaching – oder sag mir direkt, womit du gerade startest.',
     chatFallbackAfter: 'Danke dir – wenn du bereit bist, tippe einfach unten auf den nächsten Schritt.',
     camReply: 'In diesem Schritt brauchst du noch kein Foto. Das kommt erst später beim Foto-Check.',
     deskTheme: (d) => d ? 'Hell' : 'Dunkel',
@@ -995,7 +995,7 @@ const COPY = {
     /* Szene 2 */
     s3KickerA: 'Dein Startpunkt', s3TitleA: 'Schon so viel da.', s3LeadA: 'Du bringst mehr mit, als du denkst.',
     s3KickerB: 'Für dein Üben', s3TitleB: 'Drei neue Sätze.', s3LeadB: '',
-    s3Traits: ['Balance', 'Rhythmus', 'Form', 'Gefühl'],
+    s3Traits: ['Balance', 'Rhythmus', 'Form', 'Gespür'],
     s3Rules: [
       ['Kein Richtig oder Falsch', 'Nur dein Üben.'],
       ['Kein Wichtig oder Unwichtig', 'Nur deine Beobachtung.'],
@@ -1004,7 +1004,7 @@ const COPY = {
     /* Szene 3 */
     s4Kicker: 'Dein inneres Bild', s4Title: 'Dein Kompass.', s4Lead: 'Wähle bis zu drei Eigenschaften.',
     s4Presets: ['Geduld', 'Freude', 'Begeisterung', 'Ruhe', 'Neugier', 'Klarheit'],
-    s4Defaults: ['Geduld', 'Freude', 'Begeisterung'],
+    s4Defaults: ['Geduld', 'Freude', 'Neugier'],
     s4CustomPh: 'Eigenes Wort ...',
     s4CustomAddAria: 'Eigenes Wort hinzufügen',
     s4CustomRemAria: (w) => `${w} entfernen`,
@@ -1024,7 +1024,7 @@ const COPY = {
     s5BtnDone: 'Mitgenommen',
     s5Skip: 'Überspringen',
     /* Szene 5 */
-    s6Kicker: 'Dein Kompass steht', s6Title: 'Du führst selbst.',
+    s6Kicker: 'Dein Kompass steht', s6KickerSkip: 'Dein Lernkompass', s6Title: 'Du führst selbst.', s6LeadSkip: 'Wähle gleich im Chat einfach eine Eigenschaft für heute.',
     s6Lead: 'Nimm eine Eigenschaft gleich mit in den nächsten Schritt.',
     s6Btn: 'Fertig',
   },
@@ -1051,7 +1051,7 @@ const COPY = {
     afterOpen: 'Nicely done. Which of your compass qualities are you taking to the paper first today?',
     afterOpenShort: 'Which quality would you like to carry into practice first today?',
     reflFreeReply: 'Well put.',
-    reflChipReply: (w) => `“${w}” is a strong choice for today.`,
+    reflChipReply: (w) => `“${w}” is a wonderful choice for today.`,
     anchorAskWord: (w) => `How will you notice while cutting paper that you brought “${w}” with you?`,
     anchorAskFree: 'How will you notice that on your very first cut on paper?',
     anchorReply: 'That is how a word turns into a real habit. I will keep that for you.',
@@ -1101,7 +1101,7 @@ const COPY = {
     /* Scene 3 */
     s4Kicker: 'Your inner guide', s4Title: 'Your compass.', s4Lead: 'Choose up to three qualities.',
     s4Presets: ['Patience', 'Joy', 'Enthusiasm', 'Calm', 'Curiosity', 'Clarity'],
-    s4Defaults: ['Patience', 'Joy', 'Enthusiasm'],
+    s4Defaults: ['Patience', 'Joy', 'Curiosity'],
     s4CustomPh: 'Your own word ...',
     s4CustomAddAria: 'Add your own word',
     s4CustomRemAria: (w) => `Remove ${w}`,
@@ -1121,7 +1121,7 @@ const COPY = {
     s5BtnDone: 'Got it',
     s5Skip: 'Skip',
     /* Scene 5 */
-    s6Kicker: 'Your compass is set', s6Title: 'You lead the way.',
+    s6Kicker: 'Your compass is set', s6KickerSkip: 'Your learning compass', s6Title: 'You lead the way.', s6LeadSkip: 'Pick any quality for today right back in chat.',
     s6Lead: 'Take one quality straight into your next step.',
     s6Btn: 'Done',
   },
@@ -1883,7 +1883,7 @@ function showAfterFlow() {
   activeAnchorChipsEl = null;
   const c = T();
   const g = chatGen;
-  addMsg('maia', (usedShort && !watched) ? c.afterOpenShort : c.afterOpen);
+  addMsg('maia', ((usedShort && !watched) || totalPickedCount() === 0) ? c.afterOpenShort : c.afterOpen);
   const chips = el('div', 'chips');
   activeChipsEl = chips;
   getChosenQualities().forEach((label) => {
@@ -1922,7 +1922,8 @@ function addRatingCard() {
       abgeschlossen: true,
       nutzwert_code: code,
       nutzwert: val,
-      kompass: getChosenQualities(),
+      kompass: getRawPickedQualities(),
+      ist_standard: totalPickedCount() === 0,
       fokus_heute: focusWordToday || '',
       anker_satz: anchorSentence || '',
       verbesserung_text: note || '',
@@ -3044,8 +3045,8 @@ function loadScene(idx, preserveState = false) {
       pillTxt.textContent = isHold ? c.s5PillHold(secLeft) : c.s5PillWatch;
       const lead = $('scHeadWrap').querySelector('.sc-lead');
       if (lead) lead.textContent = isHold ? c.s5LeadHold : c.s5LeadWatch;
-      const words = getChosenQualities();
-      const word = words[s4Round % words.length] || '';
+      const words = getRawPickedQualities();
+      const word = words.length ? (words[s4Round % words.length] || '') : '';
       anchorTxt.textContent = word;
       anchorEl.classList.toggle('mint', s4Round % 2 === 1);
       anchorEl.classList.toggle('show', !!isHold && !!word);
@@ -3242,7 +3243,7 @@ function loadScene(idx, preserveState = false) {
   /* --- SZENE 6 (5): FINALE – DEIN KOMPASS FUER HEUTE --- */
   else if (pScene === 5) {
     AUDIO.sfx('finale');
-    setHead(c.s6Kicker, c.s6Title, c.s6Lead);
+    setHead(totalPickedCount() > 0 ? c.s6Kicker : c.s6KickerSkip, c.s6Title, totalPickedCount() > 0 ? c.s6Lead : c.s6LeadSkip);
     const figs = el('div', 'figs');
     figs.style.marginTop = compact ? '24px' : '32px';
     figs.append(el('div', 'ripple'), el('div', 'ripple r2'), el('div', 'ripple r3'));
@@ -3254,13 +3255,15 @@ function loadScene(idx, preserveState = false) {
     figs.append(fs, fo, fm);
     $('scVisual').append(figs);
 
-    // Learner's own 1-3 chosen compass words
+    // Learner's own 1-3 chosen compass words (only if explicitly picked!)
     const pillBox = el('div', 'u01-final-pills'); pillBox.id = 's5FinalPills';
-    getChosenQualities().forEach((word, i) => {
-      const fp = el('span', 'u01-fpill' + (i % 2 ? ' mint' : ''), word);
-      fp.style.animationDelay = (i * 0.12) + 's';
-      pillBox.append(fp);
-    });
+    if (totalPickedCount() > 0) {
+      getChosenQualities().forEach((word, i) => {
+        const fp = el('span', 'u01-fpill' + (i % 2 ? ' mint' : ''), word);
+        fp.style.animationDelay = (i * 0.12) + 's';
+        pillBox.append(fp);
+      });
+    }
 
     const btn = el('button', 'btn-primary', c.s6Btn); btn.type = 'button'; btn.id = 'backMaiaBtn';
     btn.style.maxWidth = '240px';

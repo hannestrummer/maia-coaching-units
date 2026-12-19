@@ -121,7 +121,7 @@ img{display:block;max-width:100%}
 .k-more{width:32px;height:32px;border-radius:999px;display:grid;place-items:center;color:var(--soft)}
 .k-more:hover{background:var(--field)}
 
-.prog-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:9px}
+.prog-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:9px}
 .prog-bars span{height:4px;border-radius:999px;background:var(--line);transition:background .35s}
 .prog-bars span.done{background:var(--salma)}
 .prog-bars span.now{background:var(--maia)}
@@ -902,9 +902,7 @@ input,textarea{font-size:max(16px, 1rem)}
           </button>
         </div>
       </div>
-      <div class="prog-bars" id="progBars" aria-hidden="true">
-        <span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span><span></span>
-      </div>
+      <div class="prog-bars" id="progBars" aria-hidden="true"><span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span></div>
     </header>
 
     <div class="pop-menu" id="popMenu" hidden>
@@ -1131,7 +1129,11 @@ const COPY = {
     short2: 'Enges „Konzentrier dich!“ schnürt Augen, Nacken und Hände zu. Open Focus nach Les Fehmi hält beides zugleich: scharfes Detail und weiten Raum.',
     short3: 'Sofort-Test: Heb beide Hände locker vor dich und spür acht ruhige Sekunden lang den offenen, leeren Raum genau zwischen ihnen.',
     laterReply: 'Alles klar – ich habe dir „Open Focus“ inklusive Hannes’ 15-Min-Audio für unterwegs gemerkt.',
-    afterOpenPicked: (s) => `Schön gemacht. Dein Raum-Wechsel hat sofort gewirkt (${s.spuer}). Wann möchtest du den 2-Hände-Reset beim Üben als Nächstes nutzen?`,
+    afterOpenPicked: (s) => {
+      if (!s.spuer) return 'Schön gemacht. Wann möchtest du gleich beim Papierschneiden kurz aus dem Tunnel in den weiten Raum wechseln?';
+      if (s.spuer_idx === 3) return 'Schön gemacht – ganz normal, wenn sich das beim ersten Mal noch ungewohnt anfühlt. Mit zwei, drei kurzen Versuchen beim Papierschneiden öffnet sich das Gefühl meist von allein. Wann magst du es nochmal testen?';
+      return `Schön gemacht. Dein Raum-Wechsel hat sofort etwas gelöst (${s.spuer}). Wann möchtest du den 2-Hände-Reset beim Papierschneiden als Nächstes nutzen?`;
+    },
     afterOpenDefault: 'Schön gemacht. Wann möchtest du gleich beim Papierschneiden kurz aus dem Tunnel in den weiten Raum wechseln?',
     afterOpenShort: 'Wann möchtest du gleich beim Papierschneiden kurz aus dem Tunnel in den weiten Raum wechseln?',
     reflChipsPicked: [
@@ -1165,27 +1167,32 @@ const COPY = {
     s2Kicker: 'Tunnel vs. Open Focus', s2Title: 'Fokus plus Weite.',
     s2Lead: '„Konzentrier dich!“ verengt – Open Focus macht Augen und Hände wieder frei.',
     s2TunnelBtn: 'Enger Tunnel', s2OpenBtn: 'Weiter Raum (Open Focus)',
-    s2Next: 'Weiter zum Salon-Check',
+    s2OpenCue: ['open', 0, 13.4],
+    s2Next: 'Weiter zu deinem Auslöser',
     /* Szene 2: Salon-Check + aiSlot */
     s3Kicker: 'Dein Auslöser', s3Title: 'Wann wird es eng?',
     s3Lead: 'Wähle eine Situation – oder schreib deinen eigenen Moment dazu.',
     s3OptA: 'Bei kniffligen Stellen', s3OptB: 'Unter Zeitdruck',
     s3CustomPh: 'Oder wann wird dein Blick eng? ...',
     s3AiLabel: 'Maia öffnet deinen Blick',
-    s3AiFallback: (txt) => `Genau bei „${txt}“ zieht der Kopf oft zu nah heran. Ein einziger Blick in die Ränder des Raums gibt deinen Händen sofort wieder Ruhe.`,
+    s3AiPresetA: 'Genau bei kniffligen Stellen rückt der Kopf oft zu nah heran. Ein einziger Blick in die Ränder des Raums gibt deinen Händen sofort wieder Ruhe.',
+    s3AiPresetB: 'Gerade unter Zeitdruck schnürt sich die Aufmerksamkeit zusammen. Zwei Sekunden Weite im Raum holen dir sofort den Überblick zurück.',
+    s3AiFallback: (txt) => `Genau in diesem Moment („${txt}“) zieht der Blick oft zu eng zusammen. Ein kurzer Blick in die Ränder des Raums gibt deinen Händen sofort wieder Ruhe.`,
     s3Next: 'Zum 2-Hände-Experiment', s3Skip: 'Direkt weiter',
     /* Szene 3: Hannes' echtes 2-Haende-Raum-Experiment (8 Sekunden echte Stille!) */
     s4Kicker: 'Hannes’ 2-Hände-Experiment', s4Title: 'Spür den Raum dazwischen.',
     s4Lead: 'Rechte Hand spüren, linke Hand spüren – und dann den leeren Raum dazwischen.',
     s4Badge: 'Raum zwischen dir',
     s4StartBtn: '8 s Raum-Stille starten',
+    s4Listening: 'Kurz zuhören & spüren ...',
     s4Holding: (sec) => `Leeren Raum zwischen den Händen spüren · ${sec} s`,
+    s4Skip: 'Überspringen',
     s4AfterQ: 'Was hast du in diesen 8 Sekunden bemerkt?',
-    s4Feels: ['Schultern weicher', 'Atem ruhiger', 'Blick weiter'],
+    s4Feels: ['Schultern weicher', 'Atem ruhiger', 'Blick weiter', 'Noch ungewohnt'],
     s4Next: 'Zur 15-Min-Hörreise',
     /* Szene 4: Hannes' 15-Min-Original-Meditation (lazy-loaded!) */
     s5Kicker: 'Vertiefung · Original-Audio', s5Title: '15 Min Open Focus.',
-    s5Lead: 'Original eingesprochen von Hannes (Du-Form) – jetzt anhören oder gleich weiterüben.',
+    s5Lead: 'Original eingesprochen von Hannes – jetzt entspannt anhören oder direkt weiterüben.',
     s5AudioTitle: 'Open Focus · Geführte Hörreise (DE)',
     s5AudioSub: 'Originalaufnahme von Hannes · 15:31 Min · entspannt sitzen',
     s5Next: 'Direkt weiter zum Abschluss',
@@ -1211,20 +1218,24 @@ const COPY = {
       mute: 'Toggle sound', more: 'Menu', cam: 'Photo', send: 'Send',
     },
     intro1: 'Good to see you. In this adventure, the 2-hands space experiment lets you feel the shift from tunnel vision to Open Focus in seconds.',
-    intro2: 'Plus: Hannes’s full 15-minute Open Focus session is tucked right inside. Ready to widen your view?',
+    intro2: 'Plus: Hannes’s 15-minute Open Focus session (German original audio) is tucked right inside. Ready to widen your view?',
     cardBadge: (t) => `Interactive coaching · ${t} min + 15-min audio`,
     cardDone: 'Completed · Open Focus',
     cardTitle: 'Open Focus',
-    cardDesc: 'From tight tunnel vision into the 2-hands space experiment – plus Hannes’s 15-min original session.',
+    cardDesc: 'From tight tunnel vision into the 2-hands space experiment – plus Hannes’s 15-min German original session.',
     cardBtn: 'Start interactive coaching', cardReplay: 'Start again',
     cardShort: 'Quick read in chat', cardLater: 'Save for later',
     short1: 'The 30-second version for busy hands:',
     short2: 'Hard “concentrate!” pulls your eyes, neck, and hands tight. Les Fehmi’s Open Focus holds both at once: sharp detail and wide space.',
     short3: 'Instant test: lift both hands loosely in front of you and sense the empty, open space right between them for eight quiet seconds.',
     laterReply: 'Got it – I saved “Open Focus” with the 15-minute session for later.',
-    afterOpenPicked: (s) => `Nicely done. That space shift worked right away (${s.spuer}). When do you want to use this 2-hands reset next?`,
-    afterOpenDefault: 'Nicely done. When would you like to widen out from tunnel vision during cutting next?',
-    afterOpenShort: 'When would you like to widen out from tunnel vision during cutting next?',
+    afterOpenPicked: (s) => {
+      if (!s.spuer) return 'Nicely done. When would you like to widen out from tunnel vision while cutting paper next?';
+      if (s.spuer_idx === 3) return 'Nicely done – totally normal if sensing the space still feels unfamiliar the first time. Try it briefly twice while cutting paper and watch it soften on its own. When do you want to test it again?';
+      return `Nicely done. That space shift eased things right away (${s.spuer}). When do you want to use this 2-hands reset while cutting paper next?`;
+    },
+    afterOpenDefault: 'Nicely done. When would you like to widen out from tunnel vision while cutting paper next?',
+    afterOpenShort: 'When would you like to widen out from tunnel vision while cutting paper next?',
     reflChipsPicked: [
       ['Right before a tricky cutting line', 'Perfect – notice the line first, then include the whole room around it.'],
       ['The second my shoulders tense up', 'Great early signal – two seconds of sensing space softens tension fast.'],
@@ -1256,29 +1267,34 @@ const COPY = {
     s2Kicker: 'Tunnel vs. Open Focus', s2Title: 'Focus plus space.',
     s2Lead: 'Hard strain narrows – Open Focus frees eyes and hands again.',
     s2TunnelBtn: 'Tight tunnel', s2OpenBtn: 'Wide space (Open Focus)',
-    s2Next: 'On to the salon check',
+    s2OpenCue: ['open', 0, 14.8],
+    s2Next: 'On to your trigger',
     /* Scene 2 */
     s3Kicker: 'Your trigger', s3Title: 'When does it narrow?',
     s3Lead: 'Pick a moment – or write your own situation below.',
     s3OptA: 'On tricky spots', s3OptB: 'Under time rush',
     s3CustomPh: 'Or when does your gaze tighten? ...',
     s3AiLabel: 'Maia widens your view',
-    s3AiFallback: (txt) => `Right during “${txt}”, attention tends to lean way too close. One glance out to the edges of the room restores ease to your hands immediately.`,
+    s3AiPresetA: 'On tricky spots, your attention naturally leans way too close. One glance to the edges of the room restores ease to your hands immediately.',
+    s3AiPresetB: 'Under time rush, awareness squeezes tight fast. Two seconds of sensing open space brings calm clarity right back.',
+    s3AiFallback: (txt) => `In that exact moment (“${txt}”), attention tends to pull too close. One calm glance out to the edges of the room restores ease to your hands immediately.`,
     s3Next: 'To the 2-hands experiment', s3Skip: 'Continue',
     /* Scene 3 */
     s4Kicker: 'Hannes’s 2-hands experiment', s4Title: 'Feel the space between.',
     s4Lead: 'Sense your right hand, your left hand – then the empty space right between them.',
     s4Badge: 'Space between hands',
     s4StartBtn: 'Start 8s quiet space',
+    s4Listening: 'Listen & sense along ...',
     s4Holding: (sec) => `Sense the open space between your hands · ${sec} s`,
+    s4Skip: 'Skip',
     s4AfterQ: 'What did you notice in those 8 quiet seconds?',
-    s4Feels: ['Softer shoulders', 'Calmer breath', 'Wider gaze'],
+    s4Feels: ['Softer shoulders', 'Calmer breath', 'Wider gaze', 'Still unfamiliar'],
     s4Next: 'To the 15-min audio session',
     /* Scene 4 */
     s5Kicker: 'Deep dive · Original audio', s5Title: '15 min Open Focus.',
-    s5Lead: 'Original guided recording by Hannes (German) – listen now or head right into practice.',
+    s5Lead: 'Optional German original recording by Hannes – listen now or head right into practice.',
     s5AudioTitle: 'Open Focus · Guided Audio (German Original)',
-    s5AudioSub: 'Recorded by Hannes · 15:31 min · sit comfortably',
+    s5AudioSub: 'Spoken in German by Hannes · 15:31 min · sit comfortably',
     s5Next: 'Continue to finish',
     /* Scene 5 */
     s6Kicker: 'Detail + space', s6Title: 'Crisp and wide at once.',
@@ -2015,7 +2031,14 @@ function showAfterFlow() {
   addMsg('maia', openMsg);
   const chips = el('div', 'chips');
   activeChipsEl = chips;
-  const list = (summary && watched && c.reflChipsPicked) ? c.reflChipsPicked : c.reflChipsDefault;
+function resolveReflList(cur, sum) {
+  if (sum && watched && cur.reflChipsPicked) {
+    return typeof cur.reflChipsPicked === 'function' ? cur.reflChipsPicked(sum) : cur.reflChipsPicked;
+  }
+  return cur.reflChipsDefault;
+}
+
+  const list = resolveReflList(c, summary);
   list.forEach(([label], idx) => {
     const b = el('button', 'chip', label); b.type = 'button';
     b.onclick = () => {
@@ -2028,7 +2051,7 @@ function showAfterFlow() {
       setTimeout(() => {
         if (g !== chatGen) return;
         const curSum = (typeof getUnitSummary === 'function') ? getUnitSummary() : null;
-        const curList = (curSum && watched && T().reflChipsPicked) ? T().reflChipsPicked : T().reflChipsDefault;
+        const curList = resolveReflList(T(), curSum);
         const rep = (curList[idx] && curList[idx][1]) ? curList[idx][1] : T().reflFreeReply;
         addMsg('maia', rep);
         setTimeout(() => { if (g === chatGen) addRatingCard(); }, 340);
@@ -2177,6 +2200,7 @@ function syncChromeText() {
 
 /* ==================== UNIT 11 v2 BESPOKE ENGINE (2-HANDS SPACE + 15-MIN ORIGINAL AUDIO!) ==================== */
 let u11Wide = false;
+let u11AutoSwitched = false;
 let u11S2Choice = -1;
 let u11CustomTrig = '';
 let u11AiReply = '';
@@ -2187,7 +2211,11 @@ let u11FeelIdx = -1;
 function unitOnLangChange() { u11AiReply = ''; }
 function getUnitSummary(l = lang) {
   const c = COPY[l] || COPY[LANGS[0]];
-  return { spuer: u11FeelIdx >= 0 ? c.s4Feels[u11FeelIdx] : c.s4Feels[0], ausloeser: u11CustomTrig || '' };
+  return {
+    spuer: u11FeelIdx >= 0 ? c.s4Feels[u11FeelIdx] : '',
+    spuer_idx: u11FeelIdx,
+    ausloeser: u11CustomTrig || '',
+  };
 }
 function getSoloSummaryPills(l = lang) {
   const c = COPY[l] || COPY[LANGS[0]];
@@ -2196,7 +2224,7 @@ function getSoloSummaryPills(l = lang) {
   return out;
 }
 function unitResetState() {
-  u11Wide = false; u11S2Choice = -1; u11CustomTrig = ''; u11AiReply = '';
+  u11Wide = false; u11AutoSwitched = false; u11S2Choice = -1; u11CustomTrig = ''; u11AiReply = '';
   u11SpacePhase = 'idle'; u11SpaceClock = 0; u11FeelIdx = -1;
 }
 function getDurs(l = lang) {
@@ -2212,7 +2240,7 @@ function getDurs(l = lang) {
   ];
 }
 function unitSuppressSub() {
-  return pScene === 3 && u11SpacePhase === 'run';
+  return pScene === 3 && u11SpacePhase === 'run' && u11SpaceClock > 0;
 }
 
 function unitLoadScene(idx, preserveState) {
@@ -2231,7 +2259,7 @@ function unitLoadScene(idx, preserveState) {
     $('floorDisc').style.opacity = '0';
     setHead(c.s2Kicker, c.s2Title, c.s2Lead);
     setSub('');
-    if (!preserveState) u11Wide = false;
+    if (!preserveState) { u11Wide = false; u11AutoSwitched = false; }
     const ui = el('div', 'w1-ui');
     const row = el('div', 'w1-chips');
     const renderToggle = () => {
@@ -2239,8 +2267,8 @@ function unitLoadScene(idx, preserveState) {
       row.replaceChildren();
       const b1 = el('button', 'w1-chip' + (!u11Wide ? ' on' : ''), cur.s2TunnelBtn); b1.type = 'button';
       const b2 = el('button', 'w1-chip mint' + (u11Wide ? ' on' : ''), cur.s2OpenBtn); b2.type = 'button';
-      b1.onclick = () => { u11Wide = false; SFX.pluck(0); renderToggle(); };
-      b2.onclick = () => { u11Wide = true; SFX.pluck(2); renderToggle(); };
+      b1.onclick = () => { u11AutoSwitched = true; u11Wide = false; SFX.pluck(0); renderToggle(); };
+      b2.onclick = () => { u11AutoSwitched = true; u11Wide = true; SFX.pluck(2); renderToggle(); };
       row.append(b1, b2);
     };
     renderToggle();
@@ -2305,21 +2333,24 @@ function unitLoadScene(idx, preserveState) {
     const aiTxt = el('div', '', u11AiReply);
     aiBox.append(aiHead, aiTxt);
 
-    const triggerAi = async (txt, voiceCid) => {
+    const triggerAi = async (txt, voiceCid, fallbackOverride) => {
+      unpausePlayer();
       AUDIO.unlock(); SFX.swoosh(2);
       if (voiceCid && AUDIO_DATA[voiceCid]) AUDIO.playNow(voiceCid);
-      const res = await callAiSlot({ slot: 'u11_tunnel_trigger', input: txt, fallback: T().s3AiFallback(txt) });
+      else { AUDIO.stopVoice(); setSub(''); }
+      const res = await callAiSlot({ slot: 'u11_tunnel_trigger', input: txt, fallback: fallbackOverride || T().s3AiFallback(txt) });
       if (!res || res.stale) return;
       u11AiReply = res.reply; aiTxt.textContent = res.reply; aiBox.hidden = false;
     };
-    bA.onclick = () => { u11S2Choice = 0; bA.classList.add('on'); bB.classList.remove('on'); triggerAi(T().s3OptA, 's03_a_' + lang); };
-    bB.onclick = () => { u11S2Choice = 1; bB.classList.add('on'); bA.classList.remove('on'); triggerAi(T().s3OptB, 's03_b_' + lang); };
+    bA.onclick = () => { u11S2Choice = 0; u11CustomTrig = ''; bA.classList.add('on'); bB.classList.remove('on'); triggerAi(T().s3OptA, 's03_a_' + lang, T().s3AiPresetA); };
+    bB.onclick = () => { u11S2Choice = 1; u11CustomTrig = ''; bB.classList.add('on'); bA.classList.remove('on'); triggerAi(T().s3OptB, 's03_b_' + lang, T().s3AiPresetB); };
     cForm.onsubmit = (e) => {
       e.preventDefault();
       const raw = cIn.value.trim().slice(0, 44);
       if (!raw) return;
       u11CustomTrig = raw; u11S2Choice = -1;
-      triggerAi(raw, 's03_a_' + lang);
+      bA.classList.remove('on'); bB.classList.remove('on');
+      triggerAi(raw, null, T().s3AiFallback(raw));
     };
 
     card.append(row, cForm, aiBox);
@@ -2343,13 +2374,15 @@ function unitLoadScene(idx, preserveState) {
     const ui = el('div', 'w1-ui');
     const startBtn = el('button', 'btn-primary w1-btn', c.s4StartBtn); startBtn.type = 'button'; startBtn.id = 'u11SpaceStart';
     const pill = el('div', 'w1-pill mint'); pill.id = 'u11SpacePill';
-    pill.append(el('span', 'w1-dot'), el('span', '', c.s4Holding(8)));
+    pill.append(el('span', 'w1-dot'), el('span', '', u11SpaceClock > 0 ? c.s4Holding(Math.max(1, Math.ceil(8.0 - u11SpaceClock))) : c.s4Listening));
     const doneCard = el('div', 'w1-card'); doneCard.id = 'u11SpaceCard';
     doneCard.append(el('div', 'w1-card-k mint', c.s4AfterQ));
     const fRow = el('div', 'w1-chips');
     doneCard.append(fRow);
     const nextBtn = el('button', 'btn-primary w1-btn', c.s4Next); nextBtn.type = 'button'; nextBtn.id = 'u11S3Next';
     nextBtn.onclick = () => loadScene(4);
+    const skipBtn = el('button', 'skip-link', c.s4Skip); skipBtn.type = 'button'; skipBtn.id = 'u11S3Skip';
+    skipBtn.onclick = () => loadScene(4);
 
     const syncSpaceUI = () => {
       const cur = T();
@@ -2357,6 +2390,7 @@ function unitLoadScene(idx, preserveState) {
       pill.hidden = u11SpacePhase !== 'run';
       doneCard.hidden = u11SpacePhase !== 'done';
       nextBtn.hidden = u11SpacePhase !== 'done';
+      skipBtn.hidden = u11SpacePhase === 'done';
       fRow.replaceChildren();
       cur.s4Feels.forEach((lbl, i) => {
         const b = el('button', 'w1-chip mint' + (u11FeelIdx === i ? ' on' : ''), lbl); b.type = 'button';
@@ -2365,15 +2399,18 @@ function unitLoadScene(idx, preserveState) {
       });
     };
     startBtn.onclick = () => {
+      unpausePlayer();
       AUDIO.unlock(); AUDIO.stopVoice();
       u11SpacePhase = 'run'; u11SpaceClock = 0; setSub('');
+      if (pill.lastChild) pill.lastChild.textContent = T().s4Listening;
       AUDIO.playNow('s04_2_' + lang);
       syncSpaceUI();
     };
     syncSpaceUI();
-    ui.append(startBtn, pill, doneCard, nextBtn);
+    ui.append(startBtn, pill, doneCard, nextBtn, skipBtn);
     $('scOverlay').append(ui);
     if (!preserveState) AUDIO.schedule([{ cid: 's04_1_' + lang, delay: 0.35 }]);
+    else if (u11SpacePhase === 'run' && u11SpaceClock === 0) AUDIO.playNow('s04_2_' + lang);
     return;
   }
 
@@ -2426,26 +2463,28 @@ function unitLoadScene(idx, preserveState) {
 function unitTickScene({ dt, durs, voiceElapsed, cap, canAutoNext }) {
   if (pScene === 0 && canAutoNext(durs[0], 's01_' + lang)) loadScene(1);
   else if (pScene === 1) {
-    if (!u11Wide && voiceElapsed > 10.5) {
+    const openCue = cueTime('s02_' + lang, T().s2OpenCue, 0.35);
+    if (!u11AutoSwitched && !u11Wide && voiceElapsed >= openCue) {
+      u11AutoSwitched = true;
       u11Wide = true;
       const bs = $('scOverlay').querySelectorAll('.w1-chip');
       if (bs.length >= 2) { bs[0].classList.remove('on'); bs[1].classList.add('on'); }
     }
-    if (canAutoNext(durs[1], 's02_' + lang)) loadScene(2);
   } else if (pScene === 3 && u11SpacePhase === 'run' && !pPaused) {
     // Wait until s04_2 finishes speaking, then count 8 full seconds of real quiet space!
     const cid = 's04_2_' + lang;
     const voiceDone = !AUDIO.isVoiceBusy() && (!cap || cap.cid !== cid || !cap.active);
     if (voiceDone || u11SpaceClock > 0) {
+      if (u11SpaceClock === 0) setSub('');
       u11SpaceClock += dt;
       const sec = Math.max(1, Math.ceil(8.0 - u11SpaceClock));
       const p = $('u11SpacePill');
       if (p) p.lastChild.textContent = T().s4Holding(sec);
       if (u11SpaceClock >= 8.0) {
         u11SpacePhase = 'done';
-        SFX.swoosh(3);
-        AUDIO.playNow('s04_after_' + lang);
+        SFX.synapseEcho();
         loadScene(3, true);
+        AUDIO.playNow('s04_after_' + lang);
       }
     }
   }
@@ -2584,13 +2623,16 @@ let pRaf = 0;
 let pLast = 0;
 let pCleanup = null;
 let activeLongAudio = null;
+let activeLongAudioBtn = null;
 let userTilted = false;
 let tiltX = 0, tiltY = 0, tgtX = 0, tgtY = 0;
 
 function stopLongAudio() {
   if (activeLongAudio) {
     try { activeLongAudio.pause(); activeLongAudio.currentTime = 0; } catch (e) {}
+    if (activeLongAudioBtn) activeLongAudioBtn.innerHTML = iconPlay(true);
     activeLongAudio = null;
+    activeLongAudioBtn = null;
   }
 }
 
@@ -2656,8 +2698,10 @@ function buildLongAudioCard({ src, srcs, title, sub, durLabel }) {
     } else {
       stopLongAudio();
       AUDIO.stopVoice();
+      setSub('');
       AUDIO.setFrozen(true);
       activeLongAudio = a;
+      activeLongAudioBtn = btn;
       btn.innerHTML = iconPlay(false);
       const pr = a.play();
       if (pr && pr.catch) pr.catch(() => { btn.innerHTML = iconPlay(true); AUDIO.setFrozen(false); });
@@ -2924,6 +2968,8 @@ function loop(now) {
     if (pScene === 0 && cap.cid === 's01_' + lang && cap.t < s0QuoteEndT - 0.14) setSub('');
     else if (typeof unitSuppressSub === 'function' && unitSuppressSub()) setSub('');
     else renderKineticSub(cap.cid, cap.t);
+  } else if (!AUDIO.isVoiceBusy()) {
+    setSub('');
   }
 
   tiltX += (tgtX - tiltX) * 0.12;
@@ -3015,9 +3061,25 @@ function closePlayer(completed = false) {
   window.addEventListener('pointerup', () => { drag = false; tgtX = 0; tgtY = 0; });
 })();
 
+function unpausePlayer() {
+  if (!pPaused) return;
+  pPaused = false;
+  AUDIO.setPaused(false);
+  const pb = $('plPlay');
+  if (pb) {
+    pb.innerHTML = iconPlay(false);
+    pb.setAttribute('aria-label', T().aria.pause);
+  }
+}
+
 $('plPlay').onclick = () => {
   AUDIO.unlock(); pPaused = !pPaused;
   AUDIO.setPaused(pPaused);
+  if (pPaused && activeLongAudio && !activeLongAudio.paused) {
+    try { activeLongAudio.pause(); } catch (e) {}
+    if (activeLongAudioBtn) activeLongAudioBtn.innerHTML = iconPlay(true);
+    AUDIO.setFrozen(false);
+  }
   $('plPlay').innerHTML = iconPlay(pPaused);
   $('plPlay').setAttribute('aria-label', pPaused ? T().aria.play : T().aria.pause);
 };

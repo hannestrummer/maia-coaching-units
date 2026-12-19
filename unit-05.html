@@ -910,9 +910,7 @@ input,textarea{font-size:max(16px, 1rem)}
           </button>
         </div>
       </div>
-      <div class="prog-bars" id="progBars" aria-hidden="true">
-        <span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span><span></span>
-      </div>
+      <div class="prog-bars" id="progBars" aria-hidden="true"><span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span><span></span></div>
     </header>
 
     <div class="pop-menu" id="popMenu" hidden>
@@ -1141,20 +1139,27 @@ const COPY = {
     short2: 'Nimm einen schweren Lerngedanken und prüf ihn mit 4 Fragen: 1. Ist es wahr? 2. 100 % sicher? 3. Wie reagierst du im Körper? 4. Wer wärst du ohne diesen Satz?',
     short3: 'Dreh ihn danach freundlich um – und such dir ein echtes Beispiel aus deinem Leben, das die Umkehrung beweist.',
     laterReply: 'Alles klar – ich habe dir „Was glaubst du?“ für unterwegs gemerkt. Dann startest du hier direkt weiter.',
-    afterOpenPicked: (s) => `Stark gemacht. Deine Belastung lag erst bei ${s.vorher} / 10 und jetzt bei ${s.nachher} / 10. Welcher Moment aus den vier Fragen hat den Knoten am meisten gelockert?`,
+    afterOpenPicked: (s) => {
+      if (!s.nachher_geaendert) {
+        return `Schön gemacht. Du hast „${s.gedanke.replace(/[.!?]+$/, '')}“ in Ruhe geprüft und umgedreht. Welcher Schritt gibt dir heute am meisten Halt?`;
+      }
+      return s.nachher < s.vorher
+        ? `Schön gemacht. Deine Belastung lag erst bei ${s.vorher} / 10 und jetzt bei ${s.nachher} / 10. Welcher Moment aus den vier Fragen hat den Knoten am meisten gelockert?`
+        : `Danke für deine ehrliche Einschätzung (${s.vorher} / 10 → ${s.nachher} / 10). Manche zähen Gedanken brauchen mehr als einen Durchlauf. Welcher Schritt gibt dir heute trotzdem etwas Halt?`;
+    },
     afterOpenDefault: 'Schön gemacht. Welchen schweren Lerngedanken möchtest du beim nächsten Üben freundlich durch die vier Fragen schicken?',
     afterOpenShort: 'Welchen schweren Lerngedanken möchtest du beim nächsten Üben freundlich durch die vier Fragen schicken?',
     reflChipsPicked: [
       ['Frage 4: Wer ich ohne den Satz bin', 'Genau diese Frage öffnet oft sofort spürbar Raum im Kopf und in den Händen.'],
-      ['Das echte Beispiel aus meinem Leben', 'Stark – echte Beweise überzeugen deinen Kopf viel mehr als leere Sprüche.'],
-      ['Die Zahl vorher und nachher sehen', 'Wunderbar – schwarz auf weiß zu sehen, dass Druck weicht, macht sofort Mut.'],
+      ['Das echte Beispiel aus meinem Leben', 'Genau – echte Beweise überzeugen deinen Kopf viel mehr als leere Sprüche.'],
+      ['Den Satz einmal ruhig von außen sehen', 'Wunderbar – genau dieser ehrliche Abstand ist oft der wichtigste erste Schritt.'],
     ],
     reflChipsDefault: [
       ['„Das schaffe ich nie“ prüfen', 'Guter Griff – genau bei solchen Sätzen wirken die vier Fragen am stärksten.'],
       ['Im Körper merken, wann ich streng bin', 'Sehr aufmerksam – dein Körper meldet dir oft zuerst, wenn ein Gedanke drückt.'],
-      ['Echte Gegenbeweise sammeln', 'Stark – genau das macht dein Tagebuch der Stärken so wertvoll.'],
+      ['Echte Gegenbeweise sammeln', 'Genau solche echten Beweise machen deinen Kopf Schritt für Schritt ruhiger.'],
     ],
-    reflFreeReply: 'Stark auf den Punkt gebracht. Nimm genau diese Klarheit gleich mit an die Schere.',
+    reflFreeReply: 'Schön auf den Punkt gebracht. Nimm genau diese Klarheit gleich mit an die Schere.',
     rateTitle: 'Wie nützlich war dieses Coaching für dich?',
     rateTitleShort: 'Wie nützlich war diese Kurzfassung für dich?',
     rateOpts: ['Weniger nützlich', 'Nützlich', 'Sehr nützlich'],
@@ -1185,8 +1190,13 @@ const COPY = {
     s3Lead: 'Schau diesen einen Satz ganz ruhig und ehrlich an.',
     s3Q1: 'Frage 1 · Ist das wahr?',
     s3Q1Opts: ['Ja', 'Nein'],
+    s3Q1NoNote: 'Ein klares Nein reicht – Frage 2 kannst du direkt überspringen. Schon jetzt verliert der Satz an Gewicht.',
     s3Q2: 'Frage 2 · Bist du zu 100 % sicher, dass es immer wahr ist?',
     s3Q2Opts: ['Ja, 100 %', 'Eigentlich nicht'],
+    s3Q2Notes: [
+      'Verständlich – im Moment fühlt es sich sehr echt an. Ein starkes Gefühl ist trotzdem kein Gesetz für morgen.',
+      'Genau da öffnet sich Raum – sobald es nicht mehr zu 100 % feststeht, wird es leichter.',
+    ],
     s3Next: 'Weiter zu Frage 3 & 4',
     /* Szene 3: Frage 3 (Koerper) -> Frage 4 (Ohne den Satz + 3D-Story!) */
     s4Q3Kicker: 'Frage 3 · Körper & Reaktion', s4Q3Title: 'Was passiert in dir?',
@@ -1199,7 +1209,10 @@ const COPY = {
     s4Q4Btn: 'Weiter zur Umkehrung',
     /* Szene 4: Umkehrung + echtes Beispiel + aiSlot */
     s5Kicker: 'Umkehrung & Beweis', s5Title: 'Dreh ihn echt um.',
-    s5Lead: 'Wähle eine Umkehrung und ein echtes Beispiel aus deinem Leben.',
+    s5Lead: 'Wähle eine Umkehrung für deinen Satz.',
+    s5KickerA: 'Schritt 1 / 2 · Umkehrung', s5LeadA: 'Dreh deinen Satz freundlich um – so, dass er sich realistisch anfühlt.',
+    s5KickerB: 'Schritt 2 / 2 · Lebens-Beweis', s5LeadB: 'Wähle ein echtes Beispiel aus deinem Leben, das diese Umkehrung trägt.',
+    s5FromFmt: (th) => `Aus: „${th}“`,
     s5Turns: [
       'Ich lerne das Schritt für Schritt.',
       'Meine Hände werden mit jedem Versuch ruhiger.',
@@ -1218,14 +1231,16 @@ const COPY = {
     s5AddProof: '+ Eigenes',
     s5ProofPh: 'Oder dein eigenes echtes Beispiel ...',
     s5AiLabel: 'Maia spiegelt deinen Beweis',
-    s5AiFallback: (turn, proof) => `Stark – „${turn}“ ist kein leerer Spruch, weil „${proof}“ dir schon bewiesen hat, dass deine Hände genau so lernen.`,
+    s5AiFallback: (turn, proof) => `Genau das macht „${turn.replace(/[.!?]+$/, '')}“ glaubwürdig – dein Beispiel („${proof}“) zeigt, dass du Neues wirklich Schritt für Schritt lernen kannst.`,
     s5Next: 'Weiter zum Vorher/Nachher',
     /* Szene 5: Skala NACHHER + Vergleich */
     s6Kicker: 'Check danach', s6Title: 'Wie schwer ist er jetzt?',
     s6Lead: 'Schau noch einmal kurz auf deinen alten Satz – ganz ehrlich.',
     s6Before: 'Vorher', s6After: 'Jetzt',
-    s6SameNote: 'Gut, dass du ehrlich bleibst – allein genau hinzuschauen lockert schon den Griff.',
-    s6LighterNote: (diff) => `Spürbar leichter (${diff} Punkte weniger Druck) – nimm diese Ruhe mit zur Schere.`,
+    s6UntouchedNote: 'Schieb den Regler ehrlich dorthin, wie schwer sich der alte Satz jetzt anfühlt.',
+    s6SameNote: 'Gut, dass du ehrlich bleibst – allein ruhig hinzuschauen ist schon der erste Schritt.',
+    s6HeavierNote: 'Danke für deine Ehrlichkeit – manchmal wirkt ein Gedanke kurz deutlicher, wenn man genau hinschaut. Nimm keinen Druck mit, nur einen ruhigen Atemzug.',
+    s6LighterNote: (diff) => `Spürbar leichter (${diff === 1 ? '1 Punkt' : diff + ' Punkte'} weniger Druck) – nimm diese Ruhe mit zur Schere.`,
     s6Btn: 'Fertig',
     soloFmt: (b, a) => `Belastung: ${b} → ${a} / 10`,
   },
@@ -1258,18 +1273,25 @@ const COPY = {
     short2: 'Take one heavy thought and ask 4 questions: 1. Is it true? 2. 100% sure? 3. How do you react in your body? 4. Who are you without it?',
     short3: 'Then turn it gently around – and find one real example from your own life proving it true.',
     laterReply: 'Got it – I saved “What do you think?” for later. Continue whenever you are ready.',
-    afterOpenPicked: (s) => `Strong work. Your heaviness shifted from ${s.vorher} / 10 to ${s.nachher} / 10. Which of the four questions loosened the grip most?`,
+    afterOpenPicked: (s) => {
+      if (!s.nachher_geaendert) {
+        return `Nicely done. You examined and turned “${s.gedanke.replace(/[.!?]+$/, '')}” calmly. Which step steadies you most today?`;
+      }
+      return s.nachher < s.vorher
+        ? `Nicely done. Your heaviness shifted from ${s.vorher} / 10 to ${s.nachher} / 10. Which of the four questions loosened the grip most?`
+        : `Thank you for staying honest (${s.vorher} / 10 → ${s.nachher} / 10). Some sticky thoughts need more than one pass. Which step still gave you a bit of steady ground today?`;
+    },
     afterOpenDefault: 'Nicely done. Which heavy learning thought do you want to walk through these four questions next?',
     afterOpenShort: 'Which heavy learning thought do you want to walk through these four questions next?',
     reflChipsPicked: [
       ['Question 4: Who I am without it', 'That question often opens instant breathing room in both mind and hands.'],
-      ['Finding real proof from my own life', 'Strong – real evidence convinces your brain far better than empty slogans.'],
-      ['Seeing the 1–10 shift live', 'Lovely – watching pressure drop in black and white builds real confidence.'],
+      ['Finding real proof from my own life', 'Real evidence convinces your mind far better than empty slogans.'],
+      ['Stepping back to look at the thought calmly', 'Lovely – that honest distance is often the most important first shift.'],
     ],
     reflChipsDefault: [
       ['Questioning “I will never get this”', 'Great pick – absolute lines soften fastest under these four questions.'],
       ['Noticing body tension early', 'Very observant – your body usually spots a heavy thought first.'],
-      ['Collecting real counter-examples', 'Strong – that is exactly what makes a strength journal powerful.'],
+      ['Collecting real counter-examples', 'Real examples like that calm your mind step by step.'],
     ],
     reflFreeReply: 'Well put. Bring that exact clarity straight to your next cut.',
     rateTitle: 'How useful was this coaching for you?',
@@ -1302,13 +1324,18 @@ const COPY = {
     s3Lead: 'Look calmly and honestly at this one single line.',
     s3Q1: 'Question 1 · Is it true?',
     s3Q1Opts: ['Yes', 'No'],
+    s3Q1NoNote: 'A clear no is enough – you can skip Question 2 straight away. The line is already losing its weight.',
     s3Q2: 'Question 2 · Can you be 100% sure it is always true?',
     s3Q2Opts: ['Yes, 100%', 'Not really'],
+    s3Q2Notes: [
+      'Understandable – it can feel very real in the moment. Still, a strong feeling is not a fixed law for tomorrow.',
+      'Right there, space opens up – the second it stops feeling 100% certain, it softens.',
+    ],
     s3Next: 'Continue to Questions 3 & 4',
     /* Scene 3 */
     s4Q3Kicker: 'Question 3 · Body & reaction', s4Q3Title: 'What happens inside?',
     s4Q3Lead: 'When you believe that thought – what do you notice in your body?',
-    s4Q3Tags: ['Tight shoulders', 'Hesitant hands', 'Knot in stomach', 'Harsh with myself'],
+    s4Q3Tags: ['Tight shoulders', 'Hesitant hands', 'Tightness in chest', 'Harsh with myself'],
     s4Q3Btn: 'Continue to Question 4',
     s4Q4Kicker: 'Question 4 · Free of it', s4Q4Title: 'Without that thought.',
     s4Q4Lead: 'Picture your very next cut – without carrying that line.',
@@ -1316,7 +1343,10 @@ const COPY = {
     s4Q4Btn: 'Continue to turnaround',
     /* Scene 4 */
     s5Kicker: 'Turnaround & proof', s5Title: 'Turn it around for real.',
-    s5Lead: 'Choose a turnaround and one real example from your own life.',
+    s5Lead: 'Choose a turnaround for your thought.',
+    s5KickerA: 'Step 1 / 2 · Turnaround', s5LeadA: 'Turn your thought around gently – in a way that feels believable.',
+    s5KickerB: 'Step 2 / 2 · Real-life proof', s5LeadB: 'Pick one real example from your own life that backs it up.',
+    s5FromFmt: (th) => `From: “${th}”`,
     s5Turns: [
       'I am learning this step by step.',
       'My hands grow steadier with every try.',
@@ -1335,14 +1365,16 @@ const COPY = {
     s5AddProof: '+ Own',
     s5ProofPh: 'Or your own real-life proof ...',
     s5AiLabel: 'Maia mirrors your proof',
-    s5AiFallback: (turn, proof) => `Strong – “${turn}” is backed by real life, because “${proof}” already proved how steadily your hands learn.`,
+    s5AiFallback: (turn, proof) => `That is what makes “${turn.replace(/[.!?]+$/, '')}” believable – your example (“${proof}”) is real proof from your own life that you can learn new things step by step.`,
     s5Next: 'Check before & after',
     /* Scene 5 */
     s6Kicker: 'Check-in after', s6Title: 'How heavy is it now?',
     s6Lead: 'Glance back at your old thought – honestly, with zero pressure.',
     s6Before: 'Before', s6After: 'Now',
-    s6SameNote: 'Good for staying honest – simply looking closely already loosens its grip.',
-    s6LighterNote: (diff) => `Noticeably lighter (${diff} points less weight) – carry that calm straight to the scissors.`,
+    s6UntouchedNote: 'Slide honestly to how heavy that old line feels right now.',
+    s6SameNote: 'Good for staying honest – simply looking calmly is already the first step.',
+    s6HeavierNote: 'Thank you for staying honest – sometimes a thought feels louder for a moment once you look right at it. Carry zero pressure into practice, just one calm breath.',
+    s6LighterNote: (diff) => `Noticeably lighter (${diff === 1 ? '1 point' : diff + ' points'} less weight) – carry that calm straight to the scissors.`,
     s6Btn: 'Done',
     soloFmt: (b, a) => `Weight: ${b} → ${a} / 10`,
   },
@@ -2075,7 +2107,14 @@ function showAfterFlow() {
   addMsg('maia', openMsg);
   const chips = el('div', 'chips');
   activeChipsEl = chips;
-  const list = (summary && watched && c.reflChipsPicked) ? c.reflChipsPicked : c.reflChipsDefault;
+function resolveReflList(cur, sum) {
+  if (sum && watched && cur.reflChipsPicked) {
+    return typeof cur.reflChipsPicked === 'function' ? cur.reflChipsPicked(sum) : cur.reflChipsPicked;
+  }
+  return cur.reflChipsDefault;
+}
+
+  const list = resolveReflList(c, summary);
   list.forEach(([label], idx) => {
     const b = el('button', 'chip', label); b.type = 'button';
     b.onclick = () => {
@@ -2088,7 +2127,7 @@ function showAfterFlow() {
       setTimeout(() => {
         if (g !== chatGen) return;
         const curSum = (typeof getUnitSummary === 'function') ? getUnitSummary() : null;
-        const curList = (curSum && watched && T().reflChipsPicked) ? T().reflChipsPicked : T().reflChipsDefault;
+        const curList = resolveReflList(T(), curSum);
         const rep = (curList[idx] && curList[idx][1]) ? curList[idx][1] : T().reflFreeReply;
         addMsg('maia', rep);
         setTimeout(() => { if (g === chatGen) addRatingCard(); }, 340);
@@ -2268,13 +2307,14 @@ function getProof(l = lang) {
   return u05ProofIdx >= 0 ? (list[u05ProofIdx] || '') : '';
 }
 function getUnitSummary(l = lang) {
-  const afterVal = u05AfterTouched ? u05After : Math.max(1, u05Before - 3);
+  const afterVal = u05AfterTouched ? u05After : u05Before;
   return {
     gedanke: getThought(l),
     umkehrung: getTurnaround(l),
     beweis: getProof(l),
     vorher: u05Before,
     nachher: afterVal,
+    nachher_geaendert: u05AfterTouched,
   };
 }
 function getSoloSummaryPills(l = lang) {
@@ -2287,8 +2327,8 @@ function getSoloSummaryPills(l = lang) {
 function unitOnLangChange() { u05AiReply = ''; }
 function unitResetState() {
   u05ThoughtIdx = 0; u05ThoughtCustom = '';
-  u05Before = 7; u05After = 3; u05AfterTouched = false;
-  u05Q1 = -1; u05Q2 = -1; u05S3Sub = 'q3';
+  u05Before = 7; u05After = 7; u05AfterTouched = false;
+  u05Q1 = -1; u05Q2 = -1; u05S3Sub = 'q3'; u05S4Sub = 0;
   u05BodyTags = new Set();
   u05TurnIdx = 0; u05TurnCustom = '';
   u05ProofIdx = -1; u05ProofCustom = ''; u05AiReply = '';
@@ -2342,12 +2382,21 @@ function unitLoadScene(idx, preserveState) {
       chips.replaceChildren();
       cur.s2Presets.forEach((lbl, i) => {
         const b = el('button', 'w1-chip' + (u05ThoughtIdx === i ? ' on' : ''), lbl); b.type = 'button';
-        b.onclick = () => { u05ThoughtIdx = i; u05ThoughtCustom = ''; cIn.value = ''; cForm.hidden = true; SFX.pluck(i); renderPresets(); };
+        b.onclick = () => {
+          if (u05ThoughtIdx !== i) {
+            u05Q1 = -1; u05Q2 = -1; u05AiReply = ''; u05AfterTouched = false; u05After = u05Before;
+            if (!u05TurnCustom) u05TurnIdx = i;
+          }
+          u05ThoughtIdx = i; u05ThoughtCustom = ''; cIn.value = ''; cForm.hidden = true; SFX.pluck(i); renderPresets();
+        };
         chips.append(b);
       });
       if (u05ThoughtCustom) {
         const b = el('button', 'w1-chip' + (u05ThoughtIdx === -1 ? ' on' : ''), u05ThoughtCustom); b.type = 'button';
-        b.onclick = () => { u05ThoughtIdx = -1; renderPresets(); };
+        b.onclick = () => {
+          if (u05ThoughtIdx !== -1) { u05Q1 = -1; u05Q2 = -1; u05AiReply = ''; u05AfterTouched = false; u05After = u05Before; }
+          u05ThoughtIdx = -1; renderPresets();
+        };
         chips.append(b);
       } else {
         const add = el('button', 'w1-chip add', cur.s2Add); add.type = 'button'; add.id = 'u05AddThought';
@@ -2359,7 +2408,9 @@ function unitLoadScene(idx, preserveState) {
       e.preventDefault();
       const raw = cIn.value.trim().slice(0, 56);
       if (!raw) return;
-      u05ThoughtCustom = raw; u05ThoughtIdx = -1; cForm.hidden = true; SFX.pluck(2); renderPresets();
+      u05ThoughtCustom = raw; u05ThoughtIdx = -1;
+      u05Q1 = -1; u05Q2 = -1; u05AiReply = ''; u05AfterTouched = false; u05After = u05Before;
+      cForm.hidden = true; SFX.pluck(2); renderPresets();
     };
     cForm.append(cIn, cAdd);
     renderPresets();
@@ -2377,7 +2428,7 @@ function unitLoadScene(idx, preserveState) {
       u05Before = Math.max(1, Math.min(10, parseInt(sl.value, 10) || 7));
       sl.style.setProperty('--pct', (((u05Before - 1) / 9) * 100).toFixed(1) + '%');
       vPill.textContent = `${u05Before} / 10`;
-      if (!u05AfterTouched) u05After = Math.max(1, u05Before - 3);
+      if (!u05AfterTouched) u05After = u05Before;
       SFX.pluck(u05Before - 1);
     };
     rw.append(sl);
@@ -2409,15 +2460,16 @@ function unitLoadScene(idx, preserveState) {
     // Q1
     card.append(el('div', 'w1-card-k', c.s3Q1));
     const q1Row = el('div', 'w1-chips');
-    // Q2 (unlocks smoothly right after Q1 or always visible/highlighted once Q1 tapped)
+    // Q2 (nur bei Q1 = Ja — bei Nein laut Byron Katie direkt weiter!)
     const q2Wrap = el('div', ''); q2Wrap.style.display = 'flex'; q2Wrap.style.flexDirection = 'column'; q2Wrap.style.gap = '6px';
-    q2Wrap.hidden = u05Q1 < 0;
+    q2Wrap.hidden = u05Q1 !== 0;
     q2Wrap.append(el('div', 'w1-card-k mint', c.s3Q2));
     const q2Row = el('div', 'w1-chips');
     q2Wrap.append(q2Row);
+    const fbNote = el('p', 'w1-card-sub', ''); fbNote.hidden = true;
 
     const nextBtn = el('button', 'btn-primary w1-btn', c.s3Next);
-    nextBtn.type = 'button'; nextBtn.id = 'u05S2Next'; nextBtn.hidden = u05Q2 < 0;
+    nextBtn.type = 'button'; nextBtn.id = 'u05S2Next'; nextBtn.hidden = !(u05Q1 === 1 || u05Q2 >= 0);
     nextBtn.onclick = () => loadScene(3);
 
     const renderQ1Q2 = () => {
@@ -2425,7 +2477,16 @@ function unitLoadScene(idx, preserveState) {
       q1Row.replaceChildren();
       cur.s3Q1Opts.forEach((lbl, i) => {
         const b = el('button', 'w1-chip' + (u05Q1 === i ? ' on' : ''), lbl); b.type = 'button';
-        b.onclick = () => { u05Q1 = i; q2Wrap.hidden = false; SFX.pluck(i); renderQ1Q2(); };
+        b.onclick = () => {
+          u05Q1 = i;
+          if (i === 1) {
+            u05Q2 = -1; q2Wrap.hidden = true; nextBtn.hidden = false;
+            AUDIO.unlock(); SFX.swoosh(2); AUDIO.playNow('s03_b_' + lang);
+          } else {
+            q2Wrap.hidden = false; nextBtn.hidden = u05Q2 < 0; SFX.pluck(i);
+          }
+          renderQ1Q2();
+        };
         q1Row.append(b);
       });
       q2Row.replaceChildren();
@@ -2439,9 +2500,12 @@ function unitLoadScene(idx, preserveState) {
         };
         q2Row.append(b);
       });
+      if (u05Q1 === 1) { fbNote.textContent = cur.s3Q1NoNote; fbNote.hidden = false; }
+      else if (u05Q2 >= 0) { fbNote.textContent = cur.s3Q2Notes[u05Q2]; fbNote.hidden = false; }
+      else { fbNote.textContent = ''; fbNote.hidden = true; }
     };
     renderQ1Q2();
-    card.append(q1Row, q2Wrap);
+    card.append(q1Row, q2Wrap, fbNote);
     ui.append(card, nextBtn);
     $('scOverlay').append(ui);
 
@@ -2523,19 +2587,27 @@ function unitLoadScene(idx, preserveState) {
   /* SZENE 4: Umkehrung -> ECHTES Lebens-Gegenbeispiel + aiSlot (Zero-Scroll 2-Schritt-Dialog!) */
   if (idx === 4) {
     $('floorDisc').style.opacity = '0';
-    if (!preserveState) u05S4Sub = 0;
-    setHead(c.s5Kicker, c.s5Title, c.s5Lead);
+    if (!preserveState) {
+      u05S4Sub = 0;
+      if (u05ThoughtIdx >= 0 && !u05TurnCustom) u05TurnIdx = u05ThoughtIdx;
+    }
     setSub('');
     const ui = el('div', 'w1-ui');
     $('scOverlay').append(ui);
 
     const renderS4 = () => {
       const cur = T();
+      setHead(
+        u05S4Sub === 0 ? cur.s5KickerA : cur.s5KickerB,
+        cur.s5Title,
+        u05S4Sub === 0 ? cur.s5LeadA : cur.s5LeadB
+      );
       ui.replaceChildren();
       const card = el('div', 'w1-card');
 
       /* Schritt A: Umkehrung waehlen (1 Screen, 0 Scroll!) */
       if (u05S4Sub === 0) {
+        card.append(el('p', 'w1-card-sub', cur.s5FromFmt(getThought())));
         const tRow = el('div', 'w1-chips');
         const tForm = el('form', 'w1-custom'); tForm.hidden = true;
         const tIn = el('input'); tIn.type = 'text'; tIn.maxLength = 54; tIn.placeholder = cur.s5TurnPh;
@@ -2550,12 +2622,12 @@ function unitLoadScene(idx, preserveState) {
           tRow.replaceChildren();
           nowC.s5Turns.forEach((lbl, i) => {
             const b = el('button', 'w1-chip mint' + (u05TurnIdx === i ? ' on' : ''), lbl); b.type = 'button';
-            b.onclick = () => { u05TurnIdx = i; u05TurnCustom = ''; tIn.value = ''; tForm.hidden = true; SFX.pluck(i); renderTurns(); };
+            b.onclick = () => { if (u05TurnIdx !== i) u05AiReply = ''; u05TurnIdx = i; u05TurnCustom = ''; tIn.value = ''; tForm.hidden = true; SFX.pluck(i); renderTurns(); };
             tRow.append(b);
           });
           if (u05TurnCustom) {
             const b = el('button', 'w1-chip mint' + (u05TurnIdx === -1 ? ' on' : ''), u05TurnCustom); b.type = 'button';
-            b.onclick = () => { u05TurnIdx = -1; renderTurns(); };
+            b.onclick = () => { if (u05TurnIdx !== -1) u05AiReply = ''; u05TurnIdx = -1; renderTurns(); };
             tRow.append(b);
           } else {
             const add = el('button', 'w1-chip add', nowC.s5AddTurn); add.type = 'button';
@@ -2567,13 +2639,18 @@ function unitLoadScene(idx, preserveState) {
           e.preventDefault();
           const raw = tIn.value.trim().slice(0, 54);
           if (!raw) return;
-          u05TurnCustom = raw; u05TurnIdx = -1; tForm.hidden = true; SFX.pluck(2); renderTurns();
+          u05TurnCustom = raw; u05TurnIdx = -1; u05AiReply = ''; tForm.hidden = true; SFX.pluck(2); renderTurns();
         };
         renderTurns();
         card.append(tRow, tForm);
         const toProofBtn = el('button', 'btn-primary w1-btn', cur.s5ToProof);
         toProofBtn.type = 'button'; toProofBtn.id = 'u05ToProofBtn';
-        toProofBtn.onclick = () => { u05S4Sub = 1; SFX.swoosh(2); renderS4(); };
+        toProofBtn.onclick = () => {
+          if (!tForm.hidden && tIn.value.trim()) {
+            u05TurnCustom = tIn.value.trim().slice(0, 54); u05TurnIdx = -1; u05AiReply = '';
+          }
+          u05S4Sub = 1; SFX.swoosh(2); renderS4();
+        };
         ui.append(card, toProofBtn);
         return;
       }
@@ -2643,7 +2720,12 @@ function unitLoadScene(idx, preserveState) {
 
       const nextBtn = el('button', 'btn-primary w1-btn', cur.s5Next);
       nextBtn.type = 'button'; nextBtn.id = 'u05S4Next';
-      nextBtn.onclick = () => loadScene(5);
+      nextBtn.onclick = () => {
+        if (!pForm.hidden && pIn.value.trim()) {
+          u05ProofCustom = pIn.value.trim().slice(0, 54); u05ProofIdx = -1;
+        }
+        loadScene(5);
+      };
       const backL = el('button', 'w1-back-pill', cur.s5Back); backL.type = 'button';
       backL.onclick = () => { cancelAiSlot(); u05S4Sub = 0; renderS4(); };
       const actRow = el('div', 'w1-act-row');
@@ -2666,12 +2748,12 @@ function unitLoadScene(idx, preserveState) {
     figs.append(makeFig('maia', 'mini bob-a', -68, 8, 0.88), makeFig('salma', 'mini bob-b', 68, 8, 0.88));
     $('scVisual').append(figs);
 
-    if (!u05AfterTouched) u05After = Math.max(1, u05Before - 3);
+    if (!u05AfterTouched) u05After = u05Before;
     const ui = el('div', 'w1-ui');
     const ba = el('div', 'w1-ba');
     const cB = el('div', 'w1-ba-card');
     cB.append(el('span', 'w1-ba-k', c.s6Before), el('span', 'w1-ba-v', `${u05Before} / 10`), el('span', 'w1-ba-s', getThought()));
-    const cA = el('div', 'w1-ba-card after');
+    const cA = el('div', 'w1-ba-card' + (u05After < u05Before ? ' after' : ''));
     const aVal = el('span', 'w1-ba-v', `${u05After} / 10`);
     cA.append(el('span', 'w1-ba-k', c.s6After), aVal, el('span', 'w1-ba-s', getTurnaround()));
     ba.append(cB, el('span', 'w1-ba-arr', '→'), cA);
@@ -2686,7 +2768,11 @@ function unitLoadScene(idx, preserveState) {
       const cur = T();
       sl.style.setProperty('--pct', (((v - 1) / 9) * 100).toFixed(1) + '%');
       aVal.textContent = `${v} / 10`;
-      note.textContent = v < u05Before ? cur.s6LighterNote(u05Before - v) : cur.s6SameNote;
+      cA.classList.toggle('after', v < u05Before);
+      if (!u05AfterTouched) note.textContent = cur.s6UntouchedNote;
+      else if (v < u05Before) note.textContent = cur.s6LighterNote(u05Before - v);
+      else if (v > u05Before) note.textContent = cur.s6HeavierNote;
+      else note.textContent = cur.s6SameNote;
     };
     syncAfter(u05After);
     sl.oninput = () => {
@@ -2844,13 +2930,16 @@ let pRaf = 0;
 let pLast = 0;
 let pCleanup = null;
 let activeLongAudio = null;
+let activeLongAudioBtn = null;
 let userTilted = false;
 let tiltX = 0, tiltY = 0, tgtX = 0, tgtY = 0;
 
 function stopLongAudio() {
   if (activeLongAudio) {
     try { activeLongAudio.pause(); activeLongAudio.currentTime = 0; } catch (e) {}
+    if (activeLongAudioBtn) activeLongAudioBtn.innerHTML = iconPlay(true);
     activeLongAudio = null;
+    activeLongAudioBtn = null;
   }
 }
 
@@ -2916,8 +3005,10 @@ function buildLongAudioCard({ src, srcs, title, sub, durLabel }) {
     } else {
       stopLongAudio();
       AUDIO.stopVoice();
+      setSub('');
       AUDIO.setFrozen(true);
       activeLongAudio = a;
+      activeLongAudioBtn = btn;
       btn.innerHTML = iconPlay(false);
       const pr = a.play();
       if (pr && pr.catch) pr.catch(() => { btn.innerHTML = iconPlay(true); AUDIO.setFrozen(false); });
@@ -3184,6 +3275,8 @@ function loop(now) {
     if (pScene === 0 && cap.cid === 's01_' + lang && cap.t < s0QuoteEndT - 0.14) setSub('');
     else if (typeof unitSuppressSub === 'function' && unitSuppressSub()) setSub('');
     else renderKineticSub(cap.cid, cap.t);
+  } else if (!AUDIO.isVoiceBusy()) {
+    setSub('');
   }
 
   tiltX += (tgtX - tiltX) * 0.12;
@@ -3275,9 +3368,25 @@ function closePlayer(completed = false) {
   window.addEventListener('pointerup', () => { drag = false; tgtX = 0; tgtY = 0; });
 })();
 
+function unpausePlayer() {
+  if (!pPaused) return;
+  pPaused = false;
+  AUDIO.setPaused(false);
+  const pb = $('plPlay');
+  if (pb) {
+    pb.innerHTML = iconPlay(false);
+    pb.setAttribute('aria-label', T().aria.pause);
+  }
+}
+
 $('plPlay').onclick = () => {
   AUDIO.unlock(); pPaused = !pPaused;
   AUDIO.setPaused(pPaused);
+  if (pPaused && activeLongAudio && !activeLongAudio.paused) {
+    try { activeLongAudio.pause(); } catch (e) {}
+    if (activeLongAudioBtn) activeLongAudioBtn.innerHTML = iconPlay(true);
+    AUDIO.setFrozen(false);
+  }
   $('plPlay').innerHTML = iconPlay(pPaused);
   $('plPlay').setAttribute('aria-label', pPaused ? T().aria.play : T().aria.pause);
 };
